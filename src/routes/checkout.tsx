@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Separator } from "@/components/ui/separator";
 import { PageHeader } from "@/components/PageHeader";
-import { CAP_SERVITI, FASCE_ORARIE, formatEuro, GIORNI_CONSEGNA } from "@/data/km-zero";
+import { CAP_SERVITI, FASCE_ORARIE, formatEuro, getFrequenza, GIORNI_CONSEGNA } from "@/data/km-zero";
 import { useCart } from "@/lib/cart";
 
 export const Route = createFileRoute("/checkout")({
