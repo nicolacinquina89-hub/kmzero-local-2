@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "@/components/PageHeader";
-import { CAP_SERVITI, DELIVERY_FEE, formatEuro, FREE_SHIPPING_THRESHOLD } from "@/data/km-zero";
+import { COMUNI_SERVITI, DELIVERY_FEE, formatEuro, FREE_SHIPPING_THRESHOLD } from "@/data/km-zero";
 
 export const Route = createFileRoute("/termini")({
   head: () => ({
@@ -24,7 +24,7 @@ function Termini() {
         </p>
         <section>
           <h2 className="text-xl text-foreground">Zone di consegna</h2>
-          <p className="mt-2">{CAP_SERVITI.map((c) => `${c.comune} (${c.cap})`).join(", ")}.</p>
+          <p className="mt-2">{COMUNI_SERVITI.join(" e ")}.</p>
         </section>
         <section>
           <h2 className="text-xl text-foreground">Costi di consegna</h2>

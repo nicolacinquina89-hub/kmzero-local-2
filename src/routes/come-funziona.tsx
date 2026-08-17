@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
 import { CapChecker } from "@/components/CapChecker";
-import { GIORNI_CONSEGNA, FASCE_ORARIE, CAP_SERVITI, NOTA_VARIAZIONI } from "@/data/km-zero";
+import { GIORNI_CONSEGNA, FASCE_ORARIE, COMUNI_SERVITI, NOTA_VARIAZIONI } from "@/data/km-zero";
 
 export const Route = createFileRoute("/come-funziona")({
   head: () => ({
@@ -69,7 +69,7 @@ const sezioni = [
   {
     t: "Quali zone sono servite",
     p: [
-      `Al momento consegniamo a ${CAP_SERVITI.map((c) => `${c.comune} (${c.cap})`).join(" e ")}. Stiamo valutando l'estensione ai comuni vicini in base alle richieste ricevute.`,
+      `Al momento consegniamo a ${COMUNI_SERVITI.join(" e ")}. Stiamo valutando l'estensione ai comuni vicini in base alle richieste ricevute.`,
     ],
   },
 ];
