@@ -1,14 +1,21 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { Minus, Plus, ShoppingBasket, Trash2, Truck, TicketPercent } from "lucide-react";
+import { Minus, Plus, ShoppingBasket, Trash2, Truck, TicketPercent, X, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
 import { PageHeader } from "@/components/PageHeader";
-import { DELIVERY_FEE, formatEuro, FREE_SHIPPING_THRESHOLD, FREQUENZE, PROMO_CODES } from "@/data/km-zero";
+import {
+  DELIVERY_FEE,
+  formatEuro,
+  FREE_SHIPPING_THRESHOLD,
+  FREQUENZE,
+  getCassetta,
+  PROMO_CODES,
+} from "@/data/km-zero";
 import { useCart } from "@/lib/cart";
 
 export const Route = createFileRoute("/carrello")({
@@ -34,7 +41,11 @@ function Carrello() {
     total,
     setQty,
     setFrequenza,
+    setEsclusi,
     remove,
+    detailedExtras,
+    setExtraQty,
+    removeExtra,
     applyPromo,
     promo,
     removePromo,
@@ -47,7 +58,7 @@ function Carrello() {
   const mancante = Math.max(0, FREE_SHIPPING_THRESHOLD - base);
   const progresso = Math.min(100, (base / FREE_SHIPPING_THRESHOLD) * 100);
 
-  if (ready && detailed.length === 0) {
+  if (ready && detailed.length === 0 && detailedExtras.length === 0) {
     return (
       <>
         <PageHeader title="Il tuo carrello" subtitle="Al momento non hai ancora aggiunto nessuna cassetta." />
@@ -108,10 +119,52 @@ function Carrello() {
                       {cassetta.persone} · {cassetta.peso}
                     </p>
                     {item.esclusi && item.esclusi.length > 0 && (
-                      <p className="mt-1 text-xs text-muted-foreground">
-                        Prodotti esclusi: {item.esclusi.join(", ")}
-                      </p>
+                      <div className="mt-2">
+                        <p className="text-xs text-muted-foreground">Prodotti esclusi:</p>
+                        <ul className="mt-1 flex flex-wrap gap-1.5">
+                          {item.esclusi.map((e) => (
+                            <li key={e}>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setEsclusi(item.slug, (item.esclusi ?? []).filter((x) => x !== e))
+                                }
+                                aria-label={`Rimetti ${e} nella cassetta`}
+                                className="flex items-center gap-1 rounded-full border border-dashed border-border px-2.5 py-1 text-xs text-muted-foreground line-through hover:text-foreground"
+                              >
+                                {e}
+                                <RotateCcw className="size-3 no-underline" aria-hidden="true" />
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     )}
+                    {(() => {
+                      const c = getCassetta(item.slug);
+                      const disponibili = (c?.contenuto ?? []).filter((x) => !(item.esclusi ?? []).includes(x));
+                      if (disponibili.length === 0) return null;
+                      return (
+                        <details className="mt-2">
+                          <summary className="cursor-pointer text-xs text-primary">Escludi un prodotto</summary>
+                          <ul className="mt-2 flex flex-wrap gap-1.5">
+                            {disponibili.map((x) => (
+                              <li key={x}>
+                                <button
+                                  type="button"
+                                  onClick={() => setEsclusi(item.slug, [...(item.esclusi ?? []), x])}
+                                  aria-label={`Escludi ${x}`}
+                                  className="flex items-center gap-1 rounded-full bg-secondary/70 px-2.5 py-1 text-xs hover:bg-secondary"
+                                >
+                                  {x}
+                                  <X className="size-3" aria-hidden="true" />
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                      );
+                    })()}
                   </div>
                   <p className="font-semibold text-primary">{formatEuro(cassetta.prezzo * item.qty)}</p>
                 </div>
@@ -172,6 +225,69 @@ function Carrello() {
               </div>
             </article>
           ))}
+
+          {detailedExtras.length > 0 && (
+            <div className="rounded-3xl border border-border bg-card p-5">
+              <h2 className="text-lg">Prodotti extra</h2>
+              <ul className="mt-3 divide-y divide-border">
+                {detailedExtras.map(({ item, extra }) => (
+                  <li key={item.id} className="flex items-center gap-3 py-3">
+                    <span className="text-2xl" aria-hidden="true">{extra.emoji}</span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium">{extra.nome}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {extra.formato} · {formatEuro(extra.prezzo)}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-1 rounded-full border border-border p-1">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="size-8 rounded-full"
+                        aria-label={`Diminuisci ${extra.nome}`}
+                        onClick={() => setExtraQty(item.id, item.qty - 1)}
+                      >
+                        <Minus className="size-4" />
+                      </Button>
+                      <span className="w-7 text-center text-sm font-medium">{item.qty}</span>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="size-8 rounded-full"
+                        aria-label={`Aumenta ${extra.nome}`}
+                        onClick={() => setExtraQty(item.id, item.qty + 1)}
+                      >
+                        <Plus className="size-4" />
+                      </Button>
+                    </div>
+                    <p className="w-20 text-right text-sm font-semibold text-primary">
+                      {formatEuro(extra.prezzo * item.qty)}
+                    </p>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="size-8 rounded-full text-muted-foreground hover:text-destructive"
+                      aria-label={`Rimuovi ${extra.nome}`}
+                      onClick={() => {
+                        removeExtra(item.id);
+                        toast(`${extra.nome} rimosso dal carrello`);
+                      }}
+                    >
+                      <Trash2 className="size-4" />
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div className="rounded-3xl border border-dashed border-border p-5 text-sm text-muted-foreground">
+            Vuoi aggiungere olio, miele, conserve o formaggi?{" "}
+            <Link to="/cassette" className="font-medium text-primary hover:underline">
+              Scegli i prodotti extra
+            </Link>
+            .
+          </div>
         </div>
 
         {/* Riepilogo */}
