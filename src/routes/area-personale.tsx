@@ -142,17 +142,33 @@ function AreaPersonale() {
           </TabsContent>
 
           <TabsContent value="abbonamento" className="mt-8">
-            <div className="max-w-2xl rounded-3xl border border-dashed border-border bg-card/60 p-7">
+            <div className="max-w-2xl rounded-3xl border border-border bg-card p-7">
               <p className="flex items-center gap-2 font-medium">
                 <CalendarClock className="size-4 text-terracotta" aria-hidden="true" /> Consegna ricorrente
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
-                La gestione dell'abbonamento settimanale o quindicinale sarà disponibile in una versione futura. Da
-                qui potrai attivarlo, saltare una consegna o cambiare formato.
+                Interfaccia dimostrativa: da qui gestirai la tua consegna settimanale o quindicinale — saltare una
+                settimana, spostare il giorno, cambiare formato o annullare, senza vincoli.
               </p>
-              <Button disabled variant="secondary" className="mt-5 rounded-full">Prossimamente</Button>
+              <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
+                {["Cadenza: ogni settimana", "Prossima consegna: mercoledì, 9:00 – 13:00", "Cassetta Classica × 1"].map(
+                  (v) => (
+                    <li key={v}>· {v}</li>
+                  ),
+                )}
+              </ul>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <Button variant="secondary" className="rounded-full" disabled>
+                  Salta la prossima consegna
+                </Button>
+                <Button variant="outline" className="rounded-full" disabled>
+                  Annulla la ricorrenza
+                </Button>
+              </div>
+              <p className="mt-3 text-xs text-muted-foreground">Dati dimostrativi, da collegare a un backend.</p>
             </div>
           </TabsContent>
+
         </Tabs>
 
         <div className="mt-10">
