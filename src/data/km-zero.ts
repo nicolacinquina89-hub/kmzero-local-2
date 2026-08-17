@@ -19,7 +19,7 @@ import campiAsset from "@/assets/campo-km-zero.png.asset.json";
 
 export const images = {
   heroCassetta,
-  campi,
+  campi: campiAsset.url,
   cassettaPiccola,
   cassettaClassica,
   cassettaFamiglia,
