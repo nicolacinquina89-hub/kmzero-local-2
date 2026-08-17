@@ -133,40 +133,40 @@ function CassettePage() {
       <section className="container-km pb-12">
         <div className="grid gap-6 md:grid-cols-2">
           <div className="rounded-3xl border-2 border-primary bg-card p-7">
-            <h2 className="text-xl">Ordine singolo</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Ordini quando vuoi, senza rinnovi automatici e senza vincoli.
-            </p>
-            <ul className="mt-5 space-y-2 text-sm">
-              {["Nessun impegno", "Scegli giorno e fascia oraria", "Paghi solo l'ordine effettuato"].map((v) => (
-                <li key={v} className="flex items-center gap-2">
-                  <Check className="size-4 text-primary" aria-hidden="true" /> {v}
-                </li>
-              ))}
-            </ul>
-            <Badge className="mt-6 rounded-full">Disponibile ora</Badge>
-          </div>
-
-          <div className="rounded-3xl border border-dashed border-border bg-card/60 p-7">
             <div className="flex items-center gap-2">
               <CalendarClock className="size-5 text-terracotta" aria-hidden="true" />
               <h2 className="text-xl">Consegna ricorrente</h2>
             </div>
             <p className="mt-2 text-sm text-muted-foreground">
-              Settimanale o quindicinale, con possibilità di saltare una consegna. Funzionalità in preparazione: non
-              è ancora attivabile.
+              La scelta consigliata: ricevi la cassetta ogni settimana (o ogni 15 giorni) con prodotti raccolti nelle
+              24 ore precedenti, senza dover riordinare.
+            </p>
+            <ul className="mt-5 space-y-2 text-sm">
+              {PROMESSE_ABBONAMENTO.map((v) => (
+                <li key={v} className="flex items-center gap-2">
+                  <Check className="size-4 text-primary" aria-hidden="true" /> {v}
+                </li>
+              ))}
+            </ul>
+            <Badge className="mt-6 rounded-full">
+              −{Math.round(SCONTO_ABBONAMENTO * 100)}% su ogni consegna
+            </Badge>
+          </div>
+
+          <div className="rounded-3xl border border-border bg-card/60 p-7">
+            <h2 className="text-xl">Ordine singolo</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Preferisci provare prima? Ordini una volta sola, senza rinnovi automatici.
             </p>
             <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
-              {["Cadenza settimanale o ogni 15 giorni", "Salta o sposta una consegna", "Gestione dall'area personale"].map(
-                (v) => (
-                  <li key={v} className="flex items-center gap-2">
-                    <Check className="size-4" aria-hidden="true" /> {v}
-                  </li>
-                ),
-              )}
+              {["Nessun impegno", "Scegli giorno e fascia oraria", "Paghi solo l'ordine effettuato"].map((v) => (
+                <li key={v} className="flex items-center gap-2">
+                  <Check className="size-4" aria-hidden="true" /> {v}
+                </li>
+              ))}
             </ul>
-            <Button disabled variant="secondary" className="mt-6 rounded-full">
-              Prossimamente
+            <Button asChild variant="secondary" className="mt-6 rounded-full">
+              <Link to="/cassette/classica">Prova una cassetta</Link>
             </Button>
           </div>
         </div>

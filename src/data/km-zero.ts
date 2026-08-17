@@ -303,6 +303,10 @@ export const faq: { d: string; r: string }[] = [
     r: "Sì, fino a due prodotti per cassetta. La sostituzione avviene solo se è disponibile un prodotto equivalente; in caso contrario aumentiamo la quantità degli altri prodotti.",
   },
   {
+    d: "Quanto è fresca la verdura?",
+    r: "I produttori raccolgono in base agli ordini della settimana, nelle 24 ore precedenti alla consegna. Dal campo la cassetta arriva direttamente a casa tua, senza magazzini né passaggi intermedi.",
+  },
+  {
     d: "Da dove provengono i prodotti?",
     r: "Da aziende agricole della zona di Vasto e San Salvo. Per ogni prodotto indichiamo il produttore, il comune e la distanza reale percorsa.",
   },
@@ -319,8 +323,8 @@ export const faq: { d: string; r: string }[] = [
     r: "Sì. Ogni ordine è indipendente: non è previsto alcun rinnovo automatico.",
   },
   {
-    d: "Sarà disponibile un abbonamento?",
-    r: "Stiamo lavorando a una consegna ricorrente settimanale o quindicinale. Al momento non è attivabile: quando sarà disponibile lo comunicheremo via newsletter.",
+    d: "Come funziona la consegna ricorrente?",
+    r: "Scegli la cassetta e la cadenza (ogni settimana oppure ogni 15 giorni): la ricevi sempre nello stesso giorno e nella stessa fascia oraria, senza dover riordinare. Puoi saltare una consegna, cambiare formato o annullare quando vuoi, senza vincoli né penali.",
   },
   {
     d: "Cosa succede se non sono a casa?",
