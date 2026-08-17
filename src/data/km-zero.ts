@@ -62,8 +62,11 @@ export const PROMO_CODES: Record<string, { sconto: number; label: string }> = {
 
 export type FrequenzaId = "settimanale" | "quindicinale" | "singolo";
 
-/** Sconto dimostrativo applicato alle consegne ricorrenti. */
-export const SCONTO_ABBONAMENTO = 0.05;
+/** Sconti dimostrativi applicati alle consegne ricorrenti. */
+export const SCONTO_SETTIMANALE = 0.1;
+export const SCONTO_QUINDICINALE = 0.05;
+/** Sconto massimo (consegna settimanale), usato nei messaggi promozionali. */
+export const SCONTO_ABBONAMENTO = SCONTO_SETTIMANALE;
 
 export const FREQUENZE: {
   id: FrequenzaId;
@@ -77,14 +80,14 @@ export const FREQUENZE: {
     label: "Ogni settimana",
     breve: "settimanale",
     descrizione: "Verdura appena raccolta a casa tua ogni settimana, sempre nello stesso giorno.",
-    sconto: SCONTO_ABBONAMENTO,
+    sconto: SCONTO_SETTIMANALE,
   },
   {
     id: "quindicinale",
     label: "Ogni 2 settimane",
     breve: "ogni 2 settimane",
     descrizione: "La stessa comodità con una cadenza più leggera.",
-    sconto: SCONTO_ABBONAMENTO,
+    sconto: SCONTO_QUINDICINALE,
   },
   {
     id: "singolo",

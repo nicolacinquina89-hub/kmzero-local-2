@@ -28,7 +28,8 @@ import {
   produttori,
   prodottiSettimana,
   PROMESSE_ABBONAMENTO,
-  SCONTO_ABBONAMENTO,
+  SCONTO_SETTIMANALE,
+  SCONTO_QUINDICINALE,
 } from "@/data/km-zero";
 
 export const Route = createFileRoute("/")({
@@ -156,8 +157,8 @@ function Home() {
               </Button>
             </div>
             <p className="mt-4 text-sm text-primary-foreground/70">
-              Con la consegna ricorrente risparmi il {Math.round(SCONTO_ABBONAMENTO * 100)}% su ogni cassetta
-              (sconto dimostrativo, modificabile).
+              Con la consegna ricorrente risparmi il {Math.round(SCONTO_SETTIMANALE * 100)}% ogni settimana o il{" "}
+              {Math.round(SCONTO_QUINDICINALE * 100)}% ogni 2 settimane (sconti dimostrativi, modificabili).
             </p>
           </div>
 

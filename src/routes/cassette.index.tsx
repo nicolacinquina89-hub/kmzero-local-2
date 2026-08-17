@@ -11,7 +11,7 @@ import {
   formatEuro,
   NOTA_VARIAZIONI,
   PROMESSE_ABBONAMENTO,
-  SCONTO_ABBONAMENTO,
+  SCONTO_SETTIMANALE,
 } from "@/data/km-zero";
 
 export const Route = createFileRoute("/cassette/")({
@@ -155,7 +155,7 @@ function CassettePage() {
               ))}
             </ul>
             <Badge className="mt-6 rounded-full">
-              −{Math.round(SCONTO_ABBONAMENTO * 100)}% su ogni consegna
+              Fino a −{Math.round(SCONTO_SETTIMANALE * 100)}% su ogni consegna
             </Badge>
           </div>
 
