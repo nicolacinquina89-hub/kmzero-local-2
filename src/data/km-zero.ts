@@ -1,0 +1,288 @@
+/**
+ * DATI DIMOSTRATIVI — KM Zero
+ * -----------------------------------------------------------------------------
+ * Tutti i contenuti di questo file sono facilmente modificabili.
+ * I nomi delle aziende, i produttori, i prezzi e le distanze sono ESEMPI e
+ * devono essere sostituiti con informazioni reali e verificate prima del lancio.
+ * Non sono indicate certificazioni: vanno aggiunte solo se effettivamente
+ * verificate presso il produttore.
+ */
+
+import cassettaPiccola from "@/assets/cassetta-piccola.jpg";
+import cassettaClassica from "@/assets/cassetta-classica.jpg";
+import cassettaFamiglia from "@/assets/cassetta-famiglia.jpg";
+import heroCassetta from "@/assets/hero-cassetta.jpg";
+import produttore1 from "@/assets/produttore-1.jpg";
+import produttore2 from "@/assets/produttore-2.jpg";
+import produttore3 from "@/assets/produttore-3.jpg";
+import campi from "@/assets/campi-abruzzo.jpg";
+
+export const images = {
+  heroCassetta,
+  campi,
+  cassettaPiccola,
+  cassettaClassica,
+  cassettaFamiglia,
+  produttore1,
+  produttore2,
+  produttore3,
+};
+
+/* ---------------------------------------------------------------- consegna */
+
+/** Soglia per la consegna gratuita — valore dimostrativo, modificabile. */
+export const FREE_SHIPPING_THRESHOLD = 45;
+/** Costo di consegna standard — valore dimostrativo, modificabile. */
+export const DELIVERY_FEE = 3.9;
+
+/** CAP attualmente serviti (Vasto e San Salvo). */
+export const CAP_SERVITI: { cap: string; comune: string }[] = [
+  { cap: "66054", comune: "Vasto" },
+  { cap: "66050", comune: "San Salvo" },
+];
+
+export const GIORNI_CONSEGNA = [
+  { id: "mer", label: "Mercoledì" },
+  { id: "ven", label: "Venerdì" },
+  { id: "sab", label: "Sabato" },
+];
+
+export const FASCE_ORARIE = [
+  { id: "mattina", label: "9:00 – 13:00" },
+  { id: "pomeriggio", label: "15:00 – 19:00" },
+];
+
+/** Codici promozionali dimostrativi. */
+export const PROMO_CODES: Record<string, { sconto: number; label: string }> = {
+  BENVENUTO10: { sconto: 0.1, label: "10% di sconto" },
+  VASTO5: { sconto: 0.05, label: "5% di sconto" },
+};
+
+/* --------------------------------------------------------------- prodotti */
+
+export type Prodotto = {
+  id: string;
+  nome: string;
+  emoji: string;
+  produttoreId: string;
+  comune: string;
+  distanzaKm: number;
+};
+
+export const prodottiSettimana: Prodotto[] = [
+  { id: "pomodori", nome: "Pomodori da insalata", emoji: "🍅", produttoreId: "orto-del-trigno", comune: "San Salvo", distanzaKm: 6 },
+  { id: "zucchine", nome: "Zucchine", emoji: "🥒", produttoreId: "orto-del-trigno", comune: "San Salvo", distanzaKm: 6 },
+  { id: "pesche", nome: "Pesche gialle", emoji: "🍑", produttoreId: "frutteto-marina", comune: "Cupello", distanzaKm: 11 },
+  { id: "insalata", nome: "Insalata mista", emoji: "🥬", produttoreId: "campo-alto", comune: "Monteodorisio", distanzaKm: 9 },
+  { id: "melanzane", nome: "Melanzane", emoji: "🍆", produttoreId: "orto-del-trigno", comune: "San Salvo", distanzaKm: 6 },
+  { id: "peperoni", nome: "Peperoni", emoji: "🫑", produttoreId: "campo-alto", comune: "Monteodorisio", distanzaKm: 9 },
+  { id: "cipolle", nome: "Cipolle", emoji: "🧅", produttoreId: "campo-alto", comune: "Monteodorisio", distanzaKm: 9 },
+  { id: "albicocche", nome: "Albicocche", emoji: "🍊", produttoreId: "frutteto-marina", comune: "Cupello", distanzaKm: 11 },
+];
+
+/* ------------------------------------------------------------- produttori */
+
+export type Produttore = {
+  slug: string;
+  azienda: string;
+  produttore: string;
+  comune: string;
+  distanzaKm: number;
+  distanzaDa: string;
+  tipologie: string[];
+  prodotti: string[];
+  metodo?: string;
+  storiaBreve: string;
+  storia: string[];
+  immagine: string;
+};
+
+export const produttori: Produttore[] = [
+  {
+    slug: "orto-del-trigno",
+    azienda: "Orto del Trigno (nome dimostrativo)",
+    produttore: "Marco D.",
+    comune: "San Salvo",
+    distanzaKm: 6,
+    distanzaDa: "San Salvo",
+    tipologie: ["Verdura"],
+    prodotti: ["Pomodori", "Zucchine", "Melanzane", "Erbe aromatiche"],
+    metodo: "Coltivazione in pieno campo, raccolta manuale",
+    storiaBreve: "Orticoltura in pieno campo nella valle del Trigno, a pochi chilometri dal mare.",
+    storia: [
+      "L'azienda coltiva ortaggi in pieno campo nella valle del Trigno, con una rotazione stagionale che cambia il raccolto ogni poche settimane.",
+      "La raccolta è manuale e viene fatta nei giorni che precedono la consegna, in base agli ordini della settimana.",
+      "Contenuto dimostrativo: sostituire con la storia reale dell'azienda dopo il colloquio con il produttore.",
+    ],
+    immagine: produttore1,
+  },
+  {
+    slug: "frutteto-marina",
+    azienda: "Frutteto Marina (nome dimostrativo)",
+    produttore: "Elisa T.",
+    comune: "Cupello",
+    distanzaKm: 11,
+    distanzaDa: "Vasto",
+    tipologie: ["Frutta"],
+    prodotti: ["Pesche", "Albicocche", "Susine", "Mele"],
+    storiaBreve: "Frutteto familiare sulle colline tra Cupello e la costa adriatica.",
+    storia: [
+      "Un frutteto familiare condotto su poco più di quattro ettari, con varietà scelte per la maturazione scalare durante l'estate.",
+      "La frutta viene raccolta a maturazione e non conservata a lungo in cella: per questo la disponibilità cambia di settimana in settimana.",
+      "Contenuto dimostrativo: verificare i dati con il produttore prima della pubblicazione.",
+    ],
+    immagine: produttore2,
+  },
+  {
+    slug: "campo-alto",
+    azienda: "Campo Alto (nome dimostrativo)",
+    produttore: "Famiglia R.",
+    comune: "Monteodorisio",
+    distanzaKm: 9,
+    distanzaDa: "Vasto",
+    tipologie: ["Verdura", "Legumi"],
+    prodotti: ["Insalate", "Peperoni", "Cipolle", "Legumi secchi"],
+    metodo: "Semina diretta e concimazione organica",
+    storiaBreve: "Azienda familiare che coltiva insalate, ortaggi e legumi sulle colline di Monteodorisio.",
+    storia: [
+      "Tre generazioni della stessa famiglia lavorano gli stessi terreni, con una parte dedicata alle insalate e una ai legumi da essiccare.",
+      "I legumi entreranno nel catalogo KM Zero con l'ampliamento previsto per le prossime stagioni.",
+      "Contenuto dimostrativo: sostituire con testi e fotografie reali.",
+    ],
+    immagine: produttore3,
+  },
+];
+
+export const getProduttore = (slug: string) => produttori.find((p) => p.slug === slug);
+
+/* --------------------------------------------------------------- cassette */
+
+export type Cassetta = {
+  slug: string;
+  nome: string;
+  prezzo: number; // prezzo dimostrativo, modificabile
+  persone: string;
+  personeMin: number;
+  personeMax: number;
+  peso: string;
+  descrizione: string;
+  contenuto: string[];
+  produttori: string[];
+  immagine: string;
+  evidenza?: string;
+};
+
+export const cassette: Cassetta[] = [
+  {
+    slug: "piccola",
+    nome: "Cassetta Piccola",
+    prezzo: 16,
+    persone: "1-2 persone",
+    personeMin: 1,
+    personeMax: 2,
+    peso: "circa 4-5 kg",
+    descrizione: "Una selezione essenziale di frutta e verdura di stagione, pensata per chi cucina per una o due persone.",
+    contenuto: ["Pomodori da insalata", "Zucchine", "Insalata mista", "Pesche gialle", "Cipolle"],
+    produttori: ["orto-del-trigno", "frutteto-marina"],
+    immagine: cassettaPiccola,
+  },
+  {
+    slug: "classica",
+    nome: "Cassetta Classica",
+    prezzo: 24,
+    persone: "2-3 persone",
+    personeMin: 2,
+    personeMax: 3,
+    peso: "circa 7-8 kg",
+    descrizione: "L'equilibrio tra frutta e verdura per la spesa settimanale di due o tre persone.",
+    contenuto: ["Pomodori da insalata", "Zucchine", "Melanzane", "Peperoni", "Insalata mista", "Pesche gialle", "Albicocche"],
+    produttori: ["orto-del-trigno", "frutteto-marina", "campo-alto"],
+    immagine: cassettaClassica,
+    evidenza: "La più scelta",
+  },
+  {
+    slug: "famiglia",
+    nome: "Cassetta Famiglia",
+    prezzo: 34,
+    persone: "3-5 persone",
+    personeMin: 3,
+    personeMax: 5,
+    peso: "circa 11-12 kg",
+    descrizione: "La quantità giusta per una famiglia, con più varietà e formati più grandi.",
+    contenuto: ["Pomodori da insalata", "Zucchine", "Melanzane", "Peperoni", "Cipolle", "Insalata mista", "Pesche gialle", "Albicocche", "Susine"],
+    produttori: ["orto-del-trigno", "frutteto-marina", "campo-alto"],
+    immagine: cassettaFamiglia,
+  },
+];
+
+export const getCassetta = (slug: string) => cassette.find((c) => c.slug === slug);
+
+export const NOTA_VARIAZIONI =
+  "La composizione può variare leggermente in base alla disponibilità e alla qualità del raccolto. In caso di variazioni, riceverai sempre un prodotto di valore equivalente.";
+
+/* ----------------------------------------------------------- prossimamente */
+
+export const categorieFuture = [
+  { nome: "Miele", emoji: "🍯" },
+  { nome: "Olio", emoji: "🫒" },
+  { nome: "Formaggi", emoji: "🧀" },
+  { nome: "Passate e conserve", emoji: "🥫" },
+  { nome: "Farine e legumi", emoji: "🌾" },
+  { nome: "Confetture", emoji: "🍓" },
+];
+
+/* ------------------------------------------------------------------- FAQ */
+
+export const faq: { d: string; r: string }[] = [
+  {
+    d: "Dove consegnate?",
+    r: "Il servizio è attualmente disponibile a Vasto e San Salvo. Puoi verificare la copertura inserendo il tuo CAP nella sezione dedicata. Stiamo valutando l'estensione ai comuni vicini.",
+  },
+  {
+    d: "Quali sono i giorni di consegna?",
+    r: "Al momento consegniamo il mercoledì, il venerdì e il sabato, in fascia mattutina (9:00-13:00) o pomeridiana (15:00-19:00). Scegli giorno e fascia durante il checkout.",
+  },
+  {
+    d: "Posso scegliere tutti i prodotti della cassetta?",
+    r: "No. La cassetta è composta ogni settimana in base al raccolto dei produttori. Puoi però indicare fino a due prodotti che preferisci non ricevere: li sostituiamo quando è disponibile un'alternativa.",
+  },
+  {
+    d: "Perché il contenuto può cambiare?",
+    r: "Perché lavoriamo con quello che i produttori raccolgono in quel momento. Maltempo, maturazione anticipata o una resa più bassa possono modificare la composizione della settimana.",
+  },
+  {
+    d: "Posso indicare prodotti che non gradisco?",
+    r: "Sì, fino a due prodotti per cassetta. La sostituzione avviene solo se è disponibile un prodotto equivalente; in caso contrario aumentiamo la quantità degli altri prodotti.",
+  },
+  {
+    d: "Da dove provengono i prodotti?",
+    r: "Da aziende agricole della zona di Vasto e San Salvo. Per ogni prodotto indichiamo il produttore, il comune e la distanza reale percorsa.",
+  },
+  {
+    d: "I prodotti sono biologici?",
+    r: "Non tutti i prodotti sono biologici e non lo dichiariamo genericamente. KM Zero seleziona produttori locali e mostra per ciascuno solo le caratteristiche e i metodi di produzione verificati. Dove esiste una certificazione, la indichiamo in modo esplicito sulla scheda del produttore.",
+  },
+  {
+    d: "Quanto costa la consegna?",
+    r: `La consegna ha un costo di ${DELIVERY_FEE.toFixed(2).replace(".", ",")} € ed è gratuita sopra i ${FREE_SHIPPING_THRESHOLD} € di ordine. Valori dimostrativi, da confermare.`,
+  },
+  {
+    d: "Posso effettuare un ordine singolo?",
+    r: "Sì. Ogni ordine è indipendente: non è previsto alcun rinnovo automatico.",
+  },
+  {
+    d: "Sarà disponibile un abbonamento?",
+    r: "Stiamo lavorando a una consegna ricorrente settimanale o quindicinale. Al momento non è attivabile: quando sarà disponibile lo comunicheremo via newsletter.",
+  },
+  {
+    d: "Cosa succede se non sono a casa?",
+    r: "Puoi indicare nelle note un luogo sicuro dove lasciare la cassetta o il nominativo di un vicino. Se non è possibile consegnare, ti contattiamo per concordare un nuovo passaggio.",
+  },
+  {
+    d: "Come posso contattarvi?",
+    r: "Dalla pagina Contatti, tramite il modulo oppure ai recapiti indicati. Rispondiamo di norma entro un giorno lavorativo.",
+  },
+];
+
+export const formatEuro = (v: number) =>
+  new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" }).format(v);
