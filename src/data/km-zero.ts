@@ -268,6 +268,50 @@ export const getCassetta = (slug: string) => cassette.find((c) => c.slug === slu
 export const NOTA_VARIAZIONI =
   "La composizione può variare leggermente in base alla disponibilità e alla qualità del raccolto. In caso di variazioni, riceverai sempre un prodotto di valore equivalente.";
 
+
+/* ------------------------------------------------------------------ extra */
+
+export type Extra = {
+  id: string;
+  nome: string;
+  formato: string;
+  prezzo: number;
+  emoji: string;
+  categoria: string;
+  descrizione: string;
+};
+
+/**
+ * Prodotti locali aggiuntivi da inserire nella cassetta.
+ * Prezzi e produttori sono DIMOSTRATIVI: da sostituire con dati reali.
+ */
+export const extras: Extra[] = [
+  { id: "olio-1l", nome: "Olio extravergine di oliva", formato: "bottiglia 1 L", prezzo: 12.5, emoji: "\u{1FAD2}", categoria: "Dispensa", descrizione: "Frantoio locale, raccolta dell'ultima campagna." },
+  { id: "olio-500", nome: "Olio extravergine di oliva", formato: "bottiglia 500 ml", prezzo: 7.0, emoji: "\u{1FAD2}", categoria: "Dispensa", descrizione: "Formato piccolo, ideale per provare." },
+  { id: "miele-300", nome: "Miele di millefiori", formato: "barattolo 300 g", prezzo: 6.5, emoji: "\u{1F36F}", categoria: "Dispensa", descrizione: "Apicoltura della zona, non pastorizzato." },
+  { id: "miele-acacia", nome: "Miele di acacia", formato: "barattolo 300 g", prezzo: 7.5, emoji: "\u{1F36F}", categoria: "Dispensa", descrizione: "Delicato, perfetto a colazione." },
+  { id: "salsa-500", nome: "Salsa di pomodoro", formato: "bottiglia 500 ml", prezzo: 3.8, emoji: "\u{1F345}", categoria: "Conserve", descrizione: "Solo pomodoro e basilico, senza conservanti." },
+  { id: "pomodori-secchi", nome: "Pomodori secchi sott'olio", formato: "vasetto 280 g", prezzo: 5.9, emoji: "\u{1FAD9}", categoria: "Conserve", descrizione: "Essiccati al sole e conservati in olio." },
+  { id: "confettura", nome: "Confettura di albicocche", formato: "vasetto 340 g", prezzo: 5.2, emoji: "\u{1F353}", categoria: "Conserve", descrizione: "Frutta di stagione, poco zucchero." },
+  { id: "melanzane-olio", nome: "Melanzane sott'olio", formato: "vasetto 280 g", prezzo: 6.2, emoji: "\u{1F346}", categoria: "Conserve", descrizione: "Ricetta di casa, preparate a mano." },
+  { id: "uova-6", nome: "Uova fresche", formato: "confezione da 6", prezzo: 3.5, emoji: "\u{1F95A}", categoria: "Fresco", descrizione: "Galline allevate a terra, raccolte in settimana." },
+  { id: "caciotta", nome: "Caciotta fresca", formato: "circa 400 g", prezzo: 8.9, emoji: "\u{1F9C0}", categoria: "Fresco", descrizione: "Latte vaccino, stagionatura breve." },
+  { id: "ricotta", nome: "Ricotta di giornata", formato: "vaschetta 400 g", prezzo: 4.5, emoji: "\u{1F95B}", categoria: "Fresco", descrizione: "Prodotta la mattina della consegna." },
+  { id: "pecorino", nome: "Pecorino stagionato", formato: "circa 300 g", prezzo: 9.8, emoji: "\u{1F9C0}", categoria: "Fresco", descrizione: "Stagionatura 6 mesi." },
+  { id: "pasta-500", nome: "Pasta di grano duro", formato: "pacco 500 g", prezzo: 3.2, emoji: "\u{1F35D}", categoria: "Dispensa", descrizione: "Trafilata al bronzo, grano del territorio." },
+  { id: "farina-1kg", nome: "Farina macinata a pietra", formato: "sacchetto 1 kg", prezzo: 2.9, emoji: "\u{1F33E}", categoria: "Dispensa", descrizione: "Tipo 1, da mulino locale." },
+  { id: "ceci-500", nome: "Ceci secchi", formato: "sacchetto 500 g", prezzo: 4.2, emoji: "\u{1FAD8}", categoria: "Dispensa", descrizione: "Legumi coltivati in collina." },
+  { id: "lenticchie", nome: "Lenticchie", formato: "sacchetto 500 g", prezzo: 4.6, emoji: "\u{1FAD8}", categoria: "Dispensa", descrizione: "Piccole e saporite, cottura rapida." },
+  { id: "vino-rosso", nome: "Vino rosso Montepulciano", formato: "bottiglia 750 ml", prezzo: 9.5, emoji: "\u{1F377}", categoria: "Cantina", descrizione: "Cantina della zona. Vendita solo a maggiorenni." },
+  { id: "vino-bianco", nome: "Vino bianco Trebbiano", formato: "bottiglia 750 ml", prezzo: 8.5, emoji: "\u{1F942}", categoria: "Cantina", descrizione: "Fresco e leggero. Vendita solo a maggiorenni." },
+  { id: "pane", nome: "Pane a lievitazione naturale", formato: "pagnotta 1 kg", prezzo: 4.5, emoji: "\u{1F35E}", categoria: "Forno", descrizione: "Sfornato la mattina della consegna." },
+  { id: "taralli", nome: "Taralli all'olio", formato: "sacchetto 300 g", prezzo: 3.9, emoji: "\u{1F968}", categoria: "Forno", descrizione: "Impasto semplice, cotti in forno." },
+];
+
+export const CATEGORIE_EXTRA = ["Dispensa", "Conserve", "Fresco", "Forno", "Cantina"] as const;
+
+export const getExtra = (id: string) => extras.find((e) => e.id === id);
+
 /* ----------------------------------------------------------- prossimamente */
 
 export const categorieFuture = [

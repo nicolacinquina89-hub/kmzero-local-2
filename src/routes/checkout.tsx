@@ -43,7 +43,7 @@ type Dati = {
 const steps = ["Dati", "Consegna", "Pagamento", "Riepilogo"];
 
 function Checkout() {
-  const { detailed, subtotal, shipping, discount, scontoAbbonamento, ricorrenti, total, clear } = useCart();
+  const { detailed, detailedExtras, subtotal, shipping, discount, scontoAbbonamento, ricorrenti, total, clear } = useCart();
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
   const [ordineFatto, setOrdineFatto] = useState(false);
@@ -123,7 +123,7 @@ function Checkout() {
     );
   }
 
-  if (detailed.length === 0) {
+  if (detailed.length === 0 && detailedExtras.length === 0) {
     return (
       <>
         <PageHeader title="Checkout" subtitle="Il carrello è vuoto: aggiungi una cassetta per procedere." />
@@ -305,6 +305,14 @@ function Checkout() {
                       <span className="font-medium">{formatEuro(cassetta.prezzo * item.qty)}</span>
                     </li>
                   ))}
+                  {detailedExtras.map(({ item, extra }) => (
+                    <li key={item.id} className="flex justify-between">
+                      <span>
+                        {extra.nome} ({extra.formato}) × {item.qty}
+                      </span>
+                      <span className="font-medium">{formatEuro(extra.prezzo * item.qty)}</span>
+                    </li>
+                  ))}
                 </ul>
 
                 <Button
@@ -353,6 +361,18 @@ function Checkout() {
                   </span>
                 </span>
                 <span className="font-medium">{formatEuro(cassetta.prezzo * item.qty)}</span>
+              </li>
+            ))}
+            {detailedExtras.map(({ item, extra }) => (
+              <li key={item.id} className="flex items-center gap-3">
+                <span className="flex size-12 items-center justify-center rounded-xl bg-secondary/70 text-xl" aria-hidden="true">
+                  {extra.emoji}
+                </span>
+                <span className="flex-1">
+                  {extra.nome} × {item.qty}
+                  <span className="block text-xs text-muted-foreground">{extra.formato} · extra</span>
+                </span>
+                <span className="font-medium">{formatEuro(extra.prezzo * item.qty)}</span>
               </li>
             ))}
           </ul>
