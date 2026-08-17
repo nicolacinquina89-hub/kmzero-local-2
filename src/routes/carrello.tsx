@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
 import { PageHeader } from "@/components/PageHeader";
-import { DELIVERY_FEE, formatEuro, FREE_SHIPPING_THRESHOLD, PROMO_CODES } from "@/data/km-zero";
+import { DELIVERY_FEE, formatEuro, FREE_SHIPPING_THRESHOLD, FREQUENZE, PROMO_CODES } from "@/data/km-zero";
 import { useCart } from "@/lib/cart";
 
 export const Route = createFileRoute("/carrello")({
