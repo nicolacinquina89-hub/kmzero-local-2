@@ -106,7 +106,7 @@ export function CassettaCard({ cassetta }: { cassetta: Cassetta }) {
         </fieldset>
 
         <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-          <Button asChild variant="outline" className="flex-1 rounded-full">
+          <Button asChild variant="outline" className="flex-1 rounded-full text-primary hover:text-primary">
             <Link to="/cassette/$slug" params={{ slug: cassetta.slug }}>
               Scopri la cassetta
             </Link>
