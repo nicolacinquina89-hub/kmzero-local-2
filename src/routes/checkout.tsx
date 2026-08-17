@@ -196,11 +196,11 @@ function Checkout() {
                   <Field id="citta" label="Città" value={d.citta} onChange={(v) => set("citta", v)} autoComplete="address-level2" />
                 </div>
 
-                {d.cap.length === 5 && (
-                  <p className={`mt-3 text-sm ${capServito ? "text-primary" : "text-destructive"}`} aria-live="polite">
-                    {capServito
-                      ? "Zona servita: consegniamo al tuo indirizzo."
-                      : "Non consegniamo ancora in questa zona. Al momento serviamo Vasto (66054) e San Salvo (66050)."}
+                {d.citta.trim() && (
+                  <p className={`mt-3 text-sm ${cittaServita ? "text-primary" : "text-destructive"}`} aria-live="polite">
+                    {cittaServita
+                      ? "Consegniamo nel tuo comune."
+                      : `Non consegniamo ancora qui. Serviamo ${COMUNI_SERVITI.join(" e ")}.`}
                   </p>
                 )}
 
