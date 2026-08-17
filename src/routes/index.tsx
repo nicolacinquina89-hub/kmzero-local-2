@@ -11,6 +11,10 @@ import {
   Users,
   Route as RouteIcon,
   Quote,
+  RefreshCw,
+  Sprout,
+  Clock,
+  PauseCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -23,6 +27,8 @@ import {
   images,
   produttori,
   prodottiSettimana,
+  PROMESSE_ABBONAMENTO,
+  SCONTO_ABBONAMENTO,
 } from "@/data/km-zero";
 
 export const Route = createFileRoute("/")({
@@ -46,20 +52,20 @@ export const Route = createFileRoute("/")({
 });
 
 const vantaggi = [
-  { icon: MapPin, titolo: "Prodotti locali", testo: "Aziende agricole della zona di Vasto e San Salvo." },
+  { icon: CalendarCheck, titolo: "Consegna settimanale", testo: "La tua cassetta arriva ogni settimana, sempre nello stesso giorno." },
+  { icon: Clock, titolo: "Raccolta 24h prima", testo: "Frutta e verdura raccolte il giorno prima della consegna." },
+  { icon: RouteIcon, titolo: "Zero passaggi intermedi", testo: "Dal campo a casa tua: niente magazzini, niente centri di smistamento." },
   { icon: Eye, titolo: "Origine trasparente", testo: "Per ogni prodotto: produttore, comune e distanza." },
-  { icon: Leaf, titolo: "Selezione stagionale", testo: "Solo ciò che i produttori raccolgono in questo periodo." },
-  { icon: CalendarCheck, titolo: "Consegna programmata", testo: "Scegli giorno e fascia oraria al momento dell'ordine." },
 ];
 
 const passaggi = [
-  { icon: ShoppingBasket, titolo: "Scegli la tua cassetta", testo: "Trova la quantità più adatta alla tua famiglia." },
-  { icon: ListChecks, titolo: "Scopri cosa contiene", testo: "Controlla i prodotti della settimana e la loro provenienza." },
-  { icon: Truck, titolo: "Ricevila a casa", testo: "Scegli il giorno disponibile e pensiamo noi alla consegna." },
+  { icon: ShoppingBasket, titolo: "Scegli la tua cassetta", testo: "Trova la quantità più adatta alla tua famiglia e la cadenza che preferisci." },
+  { icon: ListChecks, titolo: "Noi la componiamo ogni settimana", testo: "Con quello che i produttori raccolgono nelle 24 ore prima della consegna." },
+  { icon: Truck, titolo: "La ricevi sempre lo stesso giorno", testo: "Senza riordinare: salti, sposti o annulli quando vuoi." },
 ];
 
 const benefici = [
-  { icon: PackageCheck, testo: "Un solo ordine" },
+  { icon: PackageCheck, testo: "Un solo ordine, ogni settimana" },
   { icon: Users, testo: "Più produttori locali" },
   { icon: RouteIcon, testo: "Meno spostamenti" },
   { icon: Eye, testo: "Provenienza sempre visibile" },
@@ -73,16 +79,18 @@ function Home() {
         <div className="container-km grid items-center gap-10 py-12 md:py-20 lg:grid-cols-2 lg:gap-16">
           <div>
             <Badge className="mb-5 rounded-full bg-terracotta px-3 py-1 text-terracotta-foreground hover:bg-terracotta">
-              Il mercato digitale dei produttori locali
+              Consegna settimanale · raccolta 24h prima
             </Badge>
-            <h1 className="text-4xl leading-[1.08] md:text-6xl">La spesa locale, direttamente a casa tua.</h1>
+            <h1 className="text-4xl leading-[1.08] md:text-6xl">
+              Ogni settimana, verdura appena raccolta a casa tua.
+            </h1>
             <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-              Cassette di frutta e verdura di stagione, selezionate dai produttori del territorio e consegnate a
-              Vasto e San Salvo.
+              Attivi la tua cassetta una volta e la ricevi sempre lo stesso giorno: frutta e verdura raccolte nelle
+              24 ore precedenti dai produttori di Vasto e San Salvo. Salti o annulli quando vuoi.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg" className="h-13 rounded-full px-7 text-base">
-                <Link to="/cassette">Scopri le cassette</Link>
+                <Link to="/cassette">Attiva la consegna settimanale</Link>
               </Button>
               <Button asChild variant="outline" size="lg" className="h-13 rounded-full bg-background px-7 text-base">
                 <Link to="/come-funziona">Come funziona</Link>
@@ -121,12 +129,106 @@ function Home() {
         </ul>
       </section>
 
+      {/* ABBONAMENTO SETTIMANALE */}
+      <section className="border-y border-border bg-primary py-14 text-primary-foreground md:py-20">
+        <div className="container-km grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <Badge className="mb-5 rounded-full bg-terracotta px-3 py-1 text-terracotta-foreground hover:bg-terracotta">
+              Il modo migliore di usare KM Zero
+            </Badge>
+            <h2 className="text-3xl md:text-4xl">La spesa di frutta e verdura, risolta per sempre.</h2>
+            <p className="mt-4 max-w-xl text-primary-foreground/80">
+              KM Zero nasce come consegna ricorrente: attivi la cassetta una volta sola e ogni settimana ricevi
+              quello che i produttori hanno appena raccolto. Niente lista della spesa, niente code, niente verdura
+              ferma in magazzino da giorni.
+            </p>
+            <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+              {PROMESSE_ABBONAMENTO.map((v) => (
+                <li key={v} className="flex items-start gap-3 rounded-2xl bg-primary-foreground/10 p-4 text-sm">
+                  <RefreshCw className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                  {v}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button asChild size="lg" variant="secondary" className="h-13 rounded-full px-7 text-base">
+                <Link to="/cassette">Scegli la tua cassetta settimanale</Link>
+              </Button>
+            </div>
+            <p className="mt-4 text-sm text-primary-foreground/70">
+              Con la consegna ricorrente risparmi il {Math.round(SCONTO_ABBONAMENTO * 100)}% su ogni cassetta
+              (sconto dimostrativo, modificabile).
+            </p>
+          </div>
+
+          <ul className="grid gap-4">
+            {[
+              { icon: CalendarCheck, t: "Attivi una volta", d: "Scegli cassetta, giorno e fascia oraria: valgono per tutte le consegne successive." },
+              { icon: Sprout, t: "Ricevi il raccolto della settimana", d: "La composizione segue la stagione e quello che i campi danno in quel momento." },
+              { icon: PauseCircle, t: "Gestisci senza vincoli", d: "Salti una settimana quando sei via, cambi formato o annulli in qualsiasi momento." },
+            ].map((b) => (
+              <li key={b.t} className="flex gap-4 rounded-3xl bg-primary-foreground/10 p-6">
+                <b.icon className="mt-0.5 size-6 shrink-0" aria-hidden="true" />
+                <div>
+                  <h3 className="text-lg text-primary-foreground">{b.t}</h3>
+                  <p className="mt-1 text-sm text-primary-foreground/80">{b.d}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* IMPATTO ZERO */}
+      <section className="container-km py-14 md:py-20">
+        <div className="max-w-2xl">
+          <h2 className="text-3xl md:text-4xl">Perché siamo a impatto (quasi) zero.</h2>
+          <p className="mt-3 text-muted-foreground">
+            Non è uno slogan: dipende da come funziona la filiera. I prodotti passano dal campo direttamente a casa
+            tua, senza passaggi intermedi.
+          </p>
+        </div>
+        <ol className="mt-8 grid gap-4 md:grid-cols-3">
+          {[
+            {
+              icon: Sprout,
+              t: "1. Raccolta 24 ore prima",
+              d: "I produttori raccolgono in base agli ordini della settimana: niente scorte, niente sprechi, verdura davvero fresca.",
+            },
+            {
+              icon: RouteIcon,
+              t: "2. Nessun passaggio intermedio",
+              d: "Niente grossisti, magazzini o centri di smistamento: un solo viaggio di pochi chilometri dal campo alla tua porta.",
+            },
+            {
+              icon: Truck,
+              t: "3. Un giro di consegne unico",
+              d: "Le consegne ricorrenti si concentrano negli stessi giorni e zone: meno viaggi per noi e meno spostamenti per te.",
+            },
+          ].map((s) => (
+            <li key={s.t} className="rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
+              <span className="flex size-11 items-center justify-center rounded-2xl bg-secondary text-primary">
+                <s.icon className="size-5" aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 text-lg">{s.t}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{s.d}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-5 flex gap-2 text-sm text-muted-foreground">
+          <Leaf className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+          Parliamo di impatto ridotto in termini di chilometri percorsi e sprechi evitati: non dichiariamo dati di
+          CO₂ risparmiata perché non sono ancora stati misurati.
+        </p>
+      </section>
+
       {/* CASSETTE IN EVIDENZA */}
       <section className="container-km py-8 md:py-14">
         <div className="max-w-2xl">
-          <h2 className="text-3xl md:text-4xl">La stagione, dentro una cassetta.</h2>
+          <h2 className="text-3xl md:text-4xl">Scegli la cassetta, poi pensiamo noi a ogni settimana.</h2>
           <p className="mt-3 text-muted-foreground">
-            Ogni settimana selezioniamo frutta e verdura fresca in base alla disponibilità dei produttori locali.
+            Ogni consegna contiene frutta e verdura raccolte nelle 24 ore precedenti. Attivi la cadenza settimanale
+            o, se preferisci, ordini una volta sola.
           </p>
         </div>
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
