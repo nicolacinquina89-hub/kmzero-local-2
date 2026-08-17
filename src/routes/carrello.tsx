@@ -25,12 +25,27 @@ export const Route = createFileRoute("/carrello")({
 });
 
 function Carrello() {
-  const { detailed, subtotal, shipping, discount, total, setQty, remove, applyPromo, promo, removePromo, promoError, ready } =
-    useCart();
+  const {
+    detailed,
+    subtotal,
+    shipping,
+    discount,
+    scontoAbbonamento,
+    total,
+    setQty,
+    setFrequenza,
+    remove,
+    applyPromo,
+    promo,
+    removePromo,
+    promoError,
+    ready,
+  } = useCart();
   const [code, setCode] = useState("");
 
-  const mancante = Math.max(0, FREE_SHIPPING_THRESHOLD - (subtotal - discount));
-  const progresso = Math.min(100, ((subtotal - discount) / FREE_SHIPPING_THRESHOLD) * 100);
+  const base = subtotal - discount - scontoAbbonamento;
+  const mancante = Math.max(0, FREE_SHIPPING_THRESHOLD - base);
+  const progresso = Math.min(100, (base / FREE_SHIPPING_THRESHOLD) * 100);
 
   if (ready && detailed.length === 0) {
     return (
@@ -101,6 +116,24 @@ function Carrello() {
                   <p className="font-semibold text-primary">{formatEuro(cassetta.prezzo * item.qty)}</p>
                 </div>
 
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {FREQUENZE.map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      aria-pressed={item.frequenza === f.id}
+                      onClick={() => setFrequenza(item.slug, f.id)}
+                      className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                        item.frequenza === f.id
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-border text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+
                 <div className="mt-4 flex items-center justify-between">
                   <div className="flex items-center gap-1 rounded-full border border-border p-1">
                     <Button
@@ -150,6 +183,12 @@ function Carrello() {
               <span className="text-muted-foreground">Subtotale</span>
               <span className="font-medium">{formatEuro(subtotal)}</span>
             </div>
+            {scontoAbbonamento > 0 && (
+              <div className="flex justify-between text-terracotta">
+                <span>Sconto consegna ricorrente</span>
+                <span className="font-medium">−{formatEuro(scontoAbbonamento)}</span>
+              </div>
+            )}
             {discount > 0 && (
               <div className="flex justify-between text-terracotta">
                 <span>Sconto {promo}</span>
