@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Separator } from "@/components/ui/separator";
 import { PageHeader } from "@/components/PageHeader";
-import { CAP_SERVITI, FASCE_ORARIE, formatEuro, GIORNI_CONSEGNA } from "@/data/km-zero";
+import { CAP_SERVITI, FASCE_ORARIE, formatEuro, getFrequenza, GIORNI_CONSEGNA } from "@/data/km-zero";
 import { useCart } from "@/lib/cart";
 
 export const Route = createFileRoute("/checkout")({
@@ -43,7 +43,7 @@ type Dati = {
 const steps = ["Dati", "Consegna", "Pagamento", "Riepilogo"];
 
 function Checkout() {
-  const { detailed, subtotal, shipping, discount, total, clear } = useCart();
+  const { detailed, subtotal, shipping, discount, scontoAbbonamento, ricorrenti, total, clear } = useCart();
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
   const [ordineFatto, setOrdineFatto] = useState(false);
@@ -348,6 +348,9 @@ function Checkout() {
                 <img src={cassetta.immagine} alt="" loading="lazy" width={100} height={100} className="size-12 rounded-xl object-cover" />
                 <span className="flex-1">
                   {cassetta.nome} × {item.qty}
+                  <span className="block text-xs text-muted-foreground">
+                    Consegna {getFrequenza(item.frequenza).breve}
+                  </span>
                 </span>
                 <span className="font-medium">{formatEuro(cassetta.prezzo * item.qty)}</span>
               </li>
@@ -359,6 +362,12 @@ function Checkout() {
               <span className="text-muted-foreground">Subtotale</span>
               <span>{formatEuro(subtotal)}</span>
             </div>
+            {scontoAbbonamento > 0 && (
+              <div className="flex justify-between text-terracotta">
+                <span>Sconto consegna ricorrente</span>
+                <span>−{formatEuro(scontoAbbonamento)}</span>
+              </div>
+            )}
             {discount > 0 && (
               <div className="flex justify-between text-terracotta">
                 <span>Sconto</span>
@@ -375,6 +384,12 @@ function Checkout() {
             <span className="font-semibold">Totale</span>
             <span className="text-2xl font-semibold text-primary">{formatEuro(total)}</span>
           </div>
+          {ricorrenti > 0 && (
+            <p className="mt-4 rounded-2xl bg-secondary/60 p-4 text-xs text-muted-foreground">
+              Consegna ricorrente attiva: ricevi la cassetta con la cadenza scelta, sempre con prodotti raccolti
+              nelle 24 ore precedenti. Puoi saltare, spostare o annullare quando vuoi dall'area personale.
+            </p>
+          )}
         </aside>
       </section>
     </>

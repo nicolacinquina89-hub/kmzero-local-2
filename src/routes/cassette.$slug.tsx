@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { Minus, Plus, Truck, Snowflake, Info, MapPin } from "lucide-react";
+import { Minus, Plus, Truck, Snowflake, Info, MapPin, RefreshCw, Sprout } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
@@ -17,6 +17,10 @@ import {
   NOTA_VARIAZIONI,
   prodottiSettimana,
   GIORNI_CONSEGNA,
+  FREQUENZE,
+  getFrequenza,
+  PROMESSE_ABBONAMENTO,
+  type FrequenzaId,
 } from "@/data/km-zero";
 import { useCart } from "@/lib/cart";
 
@@ -68,6 +72,9 @@ function DettaglioCassetta() {
   const [qty, setQty] = useState(1);
   const [esclusi, setEsclusi] = useState<string[]>(["", ""]);
   const [attiva, setAttiva] = useState(0);
+  const [frequenza, setFrequenza] = useState<FrequenzaId>("settimanale");
+  const sconto = getFrequenza(frequenza).sconto;
+  const prezzoUnitario = cassetta.prezzo * (1 - sconto);
 
   const gallery = [cassetta.immagine, images.heroCassetta, images.campi];
   const correlate = cassette.filter((c) => c.slug !== cassetta.slug);
@@ -123,8 +130,21 @@ function DettaglioCassetta() {
           <h1 className="mt-4 text-3xl md:text-4xl">{cassetta.nome}</h1>
           <p className="mt-3 text-muted-foreground">{cassetta.descrizione}</p>
 
-          <p className="mt-5 text-3xl font-semibold text-primary">{formatEuro(cassetta.prezzo)}</p>
+          <p className="mt-5 flex items-baseline gap-3">
+            <span className="text-3xl font-semibold text-primary">{formatEuro(prezzoUnitario)}</span>
+            {sconto > 0 && (
+              <span className="text-lg text-muted-foreground line-through">{formatEuro(cassetta.prezzo)}</span>
+            )}
+            <span className="text-sm text-muted-foreground">
+              {frequenza === "singolo" ? "una tantum" : "a consegna"}
+            </span>
+          </p>
           <p className="text-xs text-muted-foreground">Prezzo dimostrativo, modificabile.</p>
+
+          <p className="mt-4 flex gap-3 rounded-3xl bg-secondary/60 p-4 text-sm">
+            <Sprout className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+            Raccolta nelle 24 ore prima della consegna e portata a casa tua senza magazzini né passaggi intermedi.
+          </p>
 
           <dl className="mt-6 grid grid-cols-2 gap-4 rounded-3xl bg-secondary/60 p-5 text-sm">
             <div>
@@ -151,6 +171,45 @@ function DettaglioCassetta() {
               {NOTA_VARIAZIONI}
             </p>
           </div>
+
+          <Separator className="my-7" />
+
+          {/* Frequenza */}
+          <fieldset>
+            <legend className="text-sm font-medium">Ogni quanto vuoi riceverla?</legend>
+            <div className="mt-3 grid gap-3">
+              {FREQUENZE.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  aria-pressed={frequenza === f.id}
+                  onClick={() => setFrequenza(f.id)}
+                  className={`rounded-3xl border-2 p-4 text-left transition-colors ${
+                    frequenza === f.id ? "border-primary bg-secondary/60" : "border-border bg-card hover:border-sage"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-medium">{f.label}</span>
+                    <span className="text-sm font-semibold text-primary">
+                      {f.sconto > 0 ? `−${Math.round(f.sconto * 100)}% · ` : ""}
+                      {formatEuro(cassetta.prezzo * (1 - f.sconto))}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-sm text-muted-foreground">{f.descrizione}</p>
+                </button>
+              ))}
+            </div>
+            {frequenza !== "singolo" && (
+              <ul className="mt-3 grid gap-1.5 text-sm text-muted-foreground sm:grid-cols-2">
+                {PROMESSE_ABBONAMENTO.map((v) => (
+                  <li key={v} className="flex items-start gap-2">
+                    <RefreshCw className="mt-0.5 size-3.5 shrink-0 text-terracotta" aria-hidden="true" />
+                    {v}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </fieldset>
 
           <Separator className="my-7" />
 
@@ -211,12 +270,21 @@ function DettaglioCassetta() {
             size="lg"
             className="mt-7 h-13 w-full rounded-full text-base"
             onClick={() => {
-              add(cassetta.slug, qty, esclusi.filter(Boolean));
-              toast.success(`${cassetta.nome} × ${qty} aggiunta al carrello`);
+              add(cassetta.slug, qty, esclusi.filter(Boolean), frequenza);
+              toast.success(
+                frequenza === "singolo"
+                  ? `${cassetta.nome} × ${qty} aggiunta al carrello`
+                  : `${cassetta.nome} × ${qty} con consegna ${getFrequenza(frequenza).breve}`,
+              );
             }}
           >
-            Aggiungi al carrello
+            {frequenza === "singolo" ? "Aggiungi al carrello" : `Attiva consegna ${getFrequenza(frequenza).breve}`}
           </Button>
+          {frequenza !== "singolo" && (
+            <p className="mt-2 text-center text-xs text-muted-foreground">
+              Nessun vincolo: puoi saltare una consegna o annullare quando vuoi.
+            </p>
+          )}
 
           <div className="mt-6 space-y-3 rounded-3xl border border-border bg-card p-5 text-sm">
             <p className="flex gap-3">

@@ -3,14 +3,17 @@ import {
   cassette,
   DELIVERY_FEE,
   FREE_SHIPPING_THRESHOLD,
+  getFrequenza,
   PROMO_CODES,
   type Cassetta,
+  type FrequenzaId,
 } from "@/data/km-zero";
 
 export type CartItem = {
   slug: string;
   qty: number;
   esclusi?: string[] | undefined;
+  frequenza: FrequenzaId;
 };
 
 type CartContextValue = {
@@ -20,11 +23,14 @@ type CartContextValue = {
   subtotal: number;
   shipping: number;
   discount: number;
+  scontoAbbonamento: number;
+  ricorrenti: number;
   total: number;
   promo: string | null;
   promoError: string | null;
   ready: boolean;
-  add: (slug: string, qty?: number, esclusi?: string[] | undefined) => void;
+  add: (slug: string, qty?: number, esclusi?: string[] | undefined, frequenza?: FrequenzaId) => void;
+  setFrequenza: (slug: string, frequenza: FrequenzaId) => void;
   setQty: (slug: string, qty: number) => void;
   remove: (slug: string) => void;
   clear: () => void;
@@ -47,7 +53,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as { items?: CartItem[]; promo?: string | null };
-        if (Array.isArray(parsed.items)) setItems(parsed.items);
+        if (Array.isArray(parsed.items))
+          setItems(parsed.items.map((i) => ({ ...i, frequenza: i.frequenza ?? "settimanale" })));
         if (parsed.promo) setPromo(parsed.promo);
       }
     } catch {
@@ -65,16 +72,23 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [items, promo, ready]);
 
-  const add = useCallback((slug: string, qty = 1, esclusi?: string[]) => {
-    setItems((prev) => {
-      const found = prev.find((i) => i.slug === slug);
-      if (found) {
-        return prev.map((i) =>
-          i.slug === slug ? { ...i, qty: i.qty + qty, esclusi: esclusi ?? i.esclusi } : i,
-        );
-      }
-      return [...prev, { slug, qty, esclusi }];
-    });
+  const add = useCallback(
+    (slug: string, qty = 1, esclusi?: string[], frequenza: FrequenzaId = "settimanale") => {
+      setItems((prev) => {
+        const found = prev.find((i) => i.slug === slug);
+        if (found) {
+          return prev.map((i) =>
+            i.slug === slug ? { ...i, qty: i.qty + qty, esclusi: esclusi ?? i.esclusi, frequenza } : i,
+          );
+        }
+        return [...prev, { slug, qty, esclusi, frequenza }];
+      });
+    },
+    [],
+  );
+
+  const setFrequenza = useCallback((slug: string, frequenza: FrequenzaId) => {
+    setItems((prev) => prev.map((i) => (i.slug === slug ? { ...i, frequenza } : i)));
   }, []);
 
   const setQty = useCallback((slug: string, qty: number) => {
@@ -117,8 +131,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
       .filter((x): x is { item: CartItem; cassetta: Cassetta } => x !== null);
 
     const subtotal = detailed.reduce((s, d) => s + d.cassetta.prezzo * d.item.qty, 0);
+    const scontoAbbonamento = detailed.reduce(
+      (s, d) => s + d.cassetta.prezzo * d.item.qty * getFrequenza(d.item.frequenza).sconto,
+      0,
+    );
+    const ricorrenti = detailed.filter((d) => d.item.frequenza !== "singolo").length;
     const discount = promo && PROMO_CODES[promo] ? subtotal * PROMO_CODES[promo].sconto : 0;
-    const base = subtotal - discount;
+    const base = subtotal - discount - scontoAbbonamento;
     const shipping = subtotal === 0 || base >= FREE_SHIPPING_THRESHOLD ? 0 : DELIVERY_FEE;
 
     return {
@@ -128,18 +147,21 @@ export function CartProvider({ children }: { children: ReactNode }) {
       subtotal,
       shipping,
       discount,
+      scontoAbbonamento,
+      ricorrenti,
       total: base + shipping,
       promo,
       promoError,
       ready,
       add,
+      setFrequenza,
       setQty,
       remove,
       clear,
       applyPromo,
       removePromo,
     };
-  }, [items, promo, promoError, ready, add, setQty, remove, clear, applyPromo, removePromo]);
+  }, [items, promo, promoError, ready, add, setFrequenza, setQty, remove, clear, applyPromo, removePromo]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
