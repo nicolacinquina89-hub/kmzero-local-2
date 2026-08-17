@@ -3,8 +3,10 @@ import {
   cassette,
   DELIVERY_FEE,
   FREE_SHIPPING_THRESHOLD,
+  getExtra,
   getFrequenza,
   PROMO_CODES,
+  type Extra,
   type Cassetta,
   type FrequenzaId,
 } from "@/data/km-zero";
@@ -16,8 +18,13 @@ export type CartItem = {
   frequenza: FrequenzaId;
 };
 
+export type ExtraItem = { id: string; qty: number };
+
 type CartContextValue = {
   items: CartItem[];
+  extras: ExtraItem[];
+  detailedExtras: { item: ExtraItem; extra: Extra }[];
+  extrasTotal: number;
   detailed: { item: CartItem; cassetta: Cassetta }[];
   count: number;
   subtotal: number;
@@ -34,6 +41,10 @@ type CartContextValue = {
   setQty: (slug: string, qty: number) => void;
   remove: (slug: string) => void;
   clear: () => void;
+  addExtra: (id: string, qty?: number) => void;
+  setExtraQty: (id: string, qty: number) => void;
+  removeExtra: (id: string) => void;
+  setEsclusi: (slug: string, esclusi: string[]) => void;
   applyPromo: (code: string) => boolean;
   removePromo: () => void;
 };
@@ -44,6 +55,7 @@ const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
+  const [extraItems, setExtraItems] = useState<ExtraItem[]>([]);
   const [promo, setPromo] = useState<string | null>(null);
   const [promoError, setPromoError] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
@@ -52,9 +64,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw) as { items?: CartItem[]; promo?: string | null };
+        const parsed = JSON.parse(raw) as { items?: CartItem[]; extras?: ExtraItem[]; promo?: string | null };
         if (Array.isArray(parsed.items))
           setItems(parsed.items.map((i) => ({ ...i, frequenza: i.frequenza ?? "settimanale" })));
+        if (Array.isArray(parsed.extras)) setExtraItems(parsed.extras);
         if (parsed.promo) setPromo(parsed.promo);
       }
     } catch {
@@ -66,11 +79,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!ready) return;
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ items, promo }));
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ items, extras: extraItems, promo }));
     } catch {
       /* storage non disponibile */
     }
-  }, [items, promo, ready]);
+  }, [items, extraItems, promo, ready]);
 
   const add = useCallback(
     (slug: string, qty = 1, esclusi?: string[], frequenza: FrequenzaId = "settimanale") => {
@@ -86,6 +99,28 @@ export function CartProvider({ children }: { children: ReactNode }) {
     },
     [],
   );
+
+  const addExtra = useCallback((id: string, qty = 1) => {
+    setExtraItems((prev) => {
+      const found = prev.find((e) => e.id === id);
+      if (found) return prev.map((e) => (e.id === id ? { ...e, qty: e.qty + qty } : e));
+      return [...prev, { id, qty }];
+    });
+  }, []);
+
+  const setExtraQty = useCallback((id: string, qty: number) => {
+    setExtraItems((prev) =>
+      qty <= 0 ? prev.filter((e) => e.id !== id) : prev.map((e) => (e.id === id ? { ...e, qty } : e)),
+    );
+  }, []);
+
+  const removeExtra = useCallback((id: string) => {
+    setExtraItems((prev) => prev.filter((e) => e.id !== id));
+  }, []);
+
+  const setEsclusi = useCallback((slug: string, esclusi: string[]) => {
+    setItems((prev) => prev.map((i) => (i.slug === slug ? { ...i, esclusi } : i)));
+  }, []);
 
   const setFrequenza = useCallback((slug: string, frequenza: FrequenzaId) => {
     setItems((prev) => prev.map((i) => (i.slug === slug ? { ...i, frequenza } : i)));
@@ -103,6 +138,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const clear = useCallback(() => {
     setItems([]);
+    setExtraItems([]);
     setPromo(null);
   }, []);
 
@@ -130,7 +166,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
       })
       .filter((x): x is { item: CartItem; cassetta: Cassetta } => x !== null);
 
-    const subtotal = detailed.reduce((s, d) => s + d.cassetta.prezzo * d.item.qty, 0);
+    const detailedExtras = extraItems
+      .map((item) => {
+        const e = getExtra(item.id);
+        return e ? { item, extra: e } : null;
+      })
+      .filter((x): x is { item: ExtraItem; extra: Extra } => x !== null);
+
+    const extrasTotal = detailedExtras.reduce((s, d) => s + d.extra.prezzo * d.item.qty, 0);
+    const subtotal = detailed.reduce((s, d) => s + d.cassetta.prezzo * d.item.qty, 0) + extrasTotal;
     const scontoAbbonamento = detailed.reduce(
       (s, d) => s + d.cassetta.prezzo * d.item.qty * getFrequenza(d.item.frequenza).sconto,
       0,
@@ -142,8 +186,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
     return {
       items,
+      extras: extraItems,
+      detailedExtras,
+      extrasTotal,
       detailed,
-      count: items.reduce((s, i) => s + i.qty, 0),
+      count: items.reduce((s, i) => s + i.qty, 0) + extraItems.reduce((s, e) => s + e.qty, 0),
       subtotal,
       shipping,
       discount,
@@ -158,10 +205,31 @@ export function CartProvider({ children }: { children: ReactNode }) {
       setQty,
       remove,
       clear,
+      addExtra,
+      setExtraQty,
+      removeExtra,
+      setEsclusi,
       applyPromo,
       removePromo,
     };
-  }, [items, promo, promoError, ready, add, setFrequenza, setQty, remove, clear, applyPromo, removePromo]);
+  }, [
+    items,
+    extraItems,
+    promo,
+    promoError,
+    ready,
+    add,
+    setFrequenza,
+    setQty,
+    remove,
+    clear,
+    addExtra,
+    setExtraQty,
+    removeExtra,
+    setEsclusi,
+    applyPromo,
+    removePromo,
+  ]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
