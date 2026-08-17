@@ -58,6 +58,54 @@ export const PROMO_CODES: Record<string, { sconto: number; label: string }> = {
   VASTO5: { sconto: 0.05, label: "5% di sconto" },
 };
 
+/* ------------------------------------------------- consegna ricorrente */
+
+export type FrequenzaId = "settimanale" | "quindicinale" | "singolo";
+
+/** Sconto dimostrativo applicato alle consegne ricorrenti. */
+export const SCONTO_ABBONAMENTO = 0.05;
+
+export const FREQUENZE: {
+  id: FrequenzaId;
+  label: string;
+  breve: string;
+  descrizione: string;
+  sconto: number;
+}[] = [
+  {
+    id: "settimanale",
+    label: "Ogni settimana",
+    breve: "settimanale",
+    descrizione: "Verdura appena raccolta a casa tua ogni settimana, sempre nello stesso giorno.",
+    sconto: SCONTO_ABBONAMENTO,
+  },
+  {
+    id: "quindicinale",
+    label: "Ogni 2 settimane",
+    breve: "ogni 2 settimane",
+    descrizione: "La stessa comodità con una cadenza più leggera.",
+    sconto: SCONTO_ABBONAMENTO,
+  },
+  {
+    id: "singolo",
+    label: "Solo una volta",
+    breve: "ordine singolo",
+    descrizione: "Provi la cassetta senza rinnovo automatico.",
+    sconto: 0,
+  },
+];
+
+export const getFrequenza = (id: FrequenzaId) => FREQUENZE.find((f) => f.id === id) ?? FREQUENZE[0]!;
+
+/** Promesse chiave della consegna ricorrente. */
+export const PROMESSE_ABBONAMENTO = [
+  "Raccolta entro 24 ore dalla consegna",
+  "Salti, sposti o annulli quando vuoi",
+  "Nessun vincolo e nessuna penale",
+  "Stesso giorno e stessa fascia oraria ogni volta",
+];
+
+
 /* --------------------------------------------------------------- prodotti */
 
 export type Prodotto = {
