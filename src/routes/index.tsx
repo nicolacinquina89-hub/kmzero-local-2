@@ -1,22 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  MapPin,
-  CalendarCheck,
-  Clock,
-  Route as RouteIcon,
   ShoppingBasket,
   ListChecks,
   Truck,
   Leaf,
   Sprout,
+  Route as RouteIcon,
   PackageCheck,
-  Eye,
-  ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CassettaCard } from "@/components/CassettaCard";
-import { CapChecker } from "@/components/CapChecker";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import {
   cassette,
@@ -48,13 +42,6 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const vantaggi = [
-  { icon: CalendarCheck, titolo: "Consegna ricorrente", testo: "Settimanale o ogni 2 settimane, senza riordinare." },
-  { icon: Clock, titolo: "Raccolta 24h prima", testo: "Frutta e verdura raccolte il giorno prima della consegna." },
-  { icon: RouteIcon, titolo: "Zero passaggi", testo: "Dal campo a casa tua: niente magazzini né grossisti." },
-  { icon: Eye, titolo: "Origine visibile", testo: "Per ogni prodotto: produttore, comune e distanza." },
-];
-
 const passaggi = [
   { icon: ShoppingBasket, titolo: "Scegli la cassetta", testo: "Piccola, Classica o Famiglia. Scegli anche la cadenza." },
   { icon: ListChecks, titolo: "Noi la componiamo", testo: "Con il raccolto delle 24 ore precedenti alla consegna." },
@@ -64,66 +51,30 @@ const passaggi = [
 function Home() {
   return (
     <>
-      {/* HERO */}
+      {/* HERO — diretto e senza verifica comune */}
       <section className="border-b border-border bg-secondary/40">
-        <div className="container-km grid items-center gap-10 py-12 md:py-20 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <Badge className="mb-5 rounded-full bg-terracotta px-3 py-1 text-terracotta-foreground hover:bg-terracotta">
-              Consegna settimanale · raccolta 24h prima
-            </Badge>
-            <h1 className="text-4xl leading-[1.08] md:text-6xl">
-              Verdura fresca a casa tua, ogni settimana.
-            </h1>
-            <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-              Attivi la cassetta una sola volta e ricevi frutta e verdura appena raccolta dai produttori di Vasto e San
-              Salvo. Salti o annulli quando vuoi.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg" className="h-13 rounded-full px-7 text-base">
-                <Link to="/cassette">Scegli la tua cassetta</Link>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="h-13 rounded-full bg-background px-7 text-base">
-                <Link to="/come-funziona">Come funziona</Link>
-              </Button>
-            </div>
-
-            <div className="mt-8 rounded-3xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
-              <p className="mb-3 flex items-center gap-2 text-sm font-medium">
-                <MapPin className="size-4 text-primary" aria-hidden="true" />
-                Consegniamo a casa tua? Inserisci il tuo comune
-              </p>
-              <CapChecker compact />
-            </div>
-          </div>
-
-          <div className="relative">
-            <img
-              src={images.heroCassetta}
-              alt="Una cassetta di legno piena di frutta e verdura fresca consegnata sull'uscio di casa"
-              width={1600}
-              height={1200}
-              className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-[var(--shadow-lift)]"
-            />
+        <div className="container-km py-12 text-center md:py-20">
+          <Badge className="mb-5 rounded-full bg-terracotta px-3 py-1 text-terracotta-foreground hover:bg-terracotta">
+            Consegna settimanale · raccolta 24h prima
+          </Badge>
+          <h1 className="mx-auto max-w-3xl text-4xl leading-[1.08] md:text-6xl">
+            Verdura fresca a casa tua, ogni settimana.
+          </h1>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">
+            Attivi la cassetta una sola volta e ricevi frutta e verdura appena raccolta. Salti o annulli quando vuoi.
+          </p>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Button asChild size="lg" className="h-13 rounded-full px-7 text-base">
+              <Link to="/cassette">Scegli la tua cassetta</Link>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="h-13 rounded-full bg-background px-7 text-base">
+              <Link to="/come-funziona">Come funziona</Link>
+            </Button>
           </div>
         </div>
       </section>
 
-      {/* FIDUCIA */}
-      <section className="container-km py-12 md:py-16">
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {vantaggi.map((v) => (
-            <li key={v.titolo} className="rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
-              <span className="flex size-11 items-center justify-center rounded-2xl bg-secondary text-primary">
-                <v.icon className="size-5" aria-hidden="true" />
-              </span>
-              <h2 className="mt-4 text-base font-semibold">{v.titolo}</h2>
-              <p className="mt-1.5 text-sm text-muted-foreground">{v.testo}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* CASSETTE IN EVIDENZA */}
+      {/* CASSETTE */}
       <section className="border-y border-border bg-primary py-14 text-primary-foreground md:py-20">
         <div className="container-km">
           <div className="max-w-2xl">
@@ -141,14 +92,6 @@ function Home() {
             {cassette.map((c) => (
               <CassettaCard key={c.slug} cassetta={c} />
             ))}
-          </div>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button asChild size="lg" variant="secondary" className="h-13 rounded-full px-7 text-base">
-              <Link to="/cassette">
-                Vedi tutte le cassette
-                <ArrowRight className="ml-2 size-4" aria-hidden="true" />
-              </Link>
-            </Button>
           </div>
         </div>
       </section>
