@@ -234,8 +234,40 @@ export function CartProvider({ children }: { children: ReactNode }) {
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
 
+const EMPTY_CART: CartContextValue = {
+  items: [],
+  extras: [],
+  detailed: [],
+  detailedExtras: [],
+  extrasTotal: 0,
+  count: 0,
+  subtotal: 0,
+  shipping: 0,
+  discount: 0,
+  scontoAbbonamento: 0,
+  ricorrenti: 0,
+  total: 0,
+  promo: null,
+  promoError: null,
+  ready: false,
+  add: () => {},
+  setFrequenza: () => {},
+  setQty: () => {},
+  remove: () => {},
+  clear: () => {},
+  addExtra: () => {},
+  setExtraQty: () => {},
+  removeExtra: () => {},
+  setEsclusi: () => {},
+  applyPromo: () => false,
+  removePromo: () => {},
+};
+
+/**
+ * Restituisce lo stato del carrello. Fuori dal CartProvider (per esempio
+ * durante un ricaricamento parziale in sviluppo) restituisce un carrello
+ * vuoto invece di interrompere il rendering della pagina.
+ */
 export function useCart() {
-  const ctx = useContext(CartContext);
-  if (!ctx) throw new Error("useCart deve essere usato dentro CartProvider");
-  return ctx;
+  return useContext(CartContext) ?? EMPTY_CART;
 }
