@@ -53,9 +53,18 @@ function Contatti() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                if (!form.nome.trim()) return toast.error("Inserisci il tuo nome.");
-                if (!/^\S+@\S+\.\S+$/.test(form.email)) return toast.error("Inserisci un'e-mail valida.");
-                if (form.messaggio.trim().length < 10) return toast.error("Scrivi un messaggio di almeno 10 caratteri.");
+                if (!form.nome.trim()) {
+                  toast.error("Inserisci il tuo nome.");
+                  return;
+                }
+                if (!/^\S+@\S+\.\S+$/.test(form.email)) {
+                  toast.error("Inserisci un'e-mail valida.");
+                  return;
+                }
+                if (form.messaggio.trim().length < 10) {
+                  toast.error("Scrivi un messaggio di almeno 10 caratteri.");
+                  return;
+                }
                 setLoading(true);
                 window.setTimeout(() => {
                   setLoading(false);
