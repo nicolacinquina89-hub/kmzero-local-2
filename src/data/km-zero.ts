@@ -15,7 +15,7 @@ import heroCassetta from "@/assets/hero-cassetta.jpg";
 import produttore1 from "@/assets/produttore-1.jpg";
 import produttore2 from "@/assets/produttore-2.jpg";
 import produttore3 from "@/assets/produttore-3.jpg";
-import campi from "@/assets/campi-abruzzo.jpg";
+import campi from "@/assets/campo-km-zero.png.asset.json";
 
 export const images = {
   heroCassetta,
