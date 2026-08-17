@@ -35,7 +35,14 @@ export const FREE_SHIPPING_THRESHOLD = 45;
 /** Costo di consegna standard — valore dimostrativo, modificabile. */
 export const DELIVERY_FEE = 3.9;
 
-/** CAP attualmente serviti (Vasto e San Salvo). */
+/** Comuni attualmente serviti. Il CAP non basta: 66050 è condiviso da più comuni dell'alto vastese. */
+export const COMUNI_SERVITI: string[] = ["Vasto", "San Salvo"];
+
+/** Verifica se un comune è servito (confronto case-insensitive). */
+export const comuneServito = (comune: string) =>
+  COMUNI_SERVITI.some((c) => c.toLowerCase() === comune.trim().toLowerCase());
+
+/** @deprecated Usare COMUNI_SERVITI/comuneServito: il CAP 66050 è condiviso. */
 export const CAP_SERVITI: { cap: string; comune: string }[] = [
   { cap: "66054", comune: "Vasto" },
   { cap: "66050", comune: "San Salvo" },
