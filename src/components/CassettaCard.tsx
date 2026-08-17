@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import {
   formatEuro,
   getProduttore,
-  SCONTO_ABBONAMENTO,
+  SCONTO_SETTIMANALE,
   type Cassetta,
   type FrequenzaId,
 } from "@/data/km-zero";
@@ -16,7 +16,7 @@ import { useCart } from "@/lib/cart";
 export function CassettaCard({ cassetta }: { cassetta: Cassetta }) {
   const { add } = useCart();
   const [frequenza, setFrequenza] = useState<FrequenzaId>("settimanale");
-  const prezzoRicorrente = cassetta.prezzo * (1 - SCONTO_ABBONAMENTO);
+  const prezzoRicorrente = cassetta.prezzo * (1 - SCONTO_SETTIMANALE);
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-lift)]">
@@ -101,7 +101,7 @@ export function CassettaCard({ cassetta }: { cassetta: Cassetta }) {
             <RefreshCw className="size-3.5 text-terracotta" aria-hidden="true" />
             {frequenza === "singolo"
               ? "Nessun rinnovo automatico."
-              : `Risparmi il ${Math.round(SCONTO_ABBONAMENTO * 100)}% e sospendi quando vuoi.`}
+              : `Risparmi il ${Math.round(SCONTO_SETTIMANALE * 100)}% e sospendi quando vuoi.`}
           </p>
         </fieldset>
 
