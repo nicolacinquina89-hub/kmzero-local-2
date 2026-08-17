@@ -1,12 +1,18 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { CalendarClock, Check } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { CassettaCard } from "@/components/CassettaCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { cassette, formatEuro, NOTA_VARIAZIONI } from "@/data/km-zero";
+import {
+  cassette,
+  formatEuro,
+  NOTA_VARIAZIONI,
+  PROMESSE_ABBONAMENTO,
+  SCONTO_ABBONAMENTO,
+} from "@/data/km-zero";
 
 export const Route = createFileRoute("/cassette/")({
   head: () => ({
