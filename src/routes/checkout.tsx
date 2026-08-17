@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Separator } from "@/components/ui/separator";
 import { PageHeader } from "@/components/PageHeader";
-import { CAP_SERVITI, FASCE_ORARIE, formatEuro, getFrequenza, GIORNI_CONSEGNA } from "@/data/km-zero";
+import { COMUNI_SERVITI, comuneServito, FASCE_ORARIE, formatEuro, getFrequenza, GIORNI_CONSEGNA } from "@/data/km-zero";
 import { useCart } from "@/lib/cart";
 
 export const Route = createFileRoute("/checkout")({
@@ -64,7 +64,7 @@ function Checkout() {
   });
 
   const set = (k: keyof Dati, v: string) => setD((prev) => ({ ...prev, [k]: v }));
-  const capServito = CAP_SERVITI.some((c) => c.cap === d.cap.trim());
+  const cittaServita = comuneServito(d.citta);
 
   const valida = (s: number): string[] => {
     const e: string[] = [];
@@ -78,8 +78,8 @@ function Checkout() {
       if (!d.indirizzo.trim()) e.push("Inserisci l'indirizzo.");
       if (!d.civico.trim()) e.push("Inserisci il numero civico.");
       if (!/^\d{5}$/.test(d.cap.trim())) e.push("Inserisci un CAP di 5 cifre.");
-      else if (!capServito) e.push("Il CAP inserito non rientra nelle zone servite (Vasto e San Salvo).");
       if (!d.citta.trim()) e.push("Inserisci la città.");
+      else if (!cittaServita) e.push(`Consegniamo solo nei comuni di ${COMUNI_SERVITI.join(" e ")}.`);
     }
     return e;
   };
