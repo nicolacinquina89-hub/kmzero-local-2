@@ -10,33 +10,219 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AreaPersonaleRouteImport } from './routes/area-personale'
+import { Route as CarrelloRouteImport } from './routes/carrello'
+import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as ChiSiamoRouteImport } from './routes/chi-siamo'
+import { Route as ComeFunzionaRouteImport } from './routes/come-funziona'
+import { Route as ContattiRouteImport } from './routes/contatti'
+import { Route as CookieRouteImport } from './routes/cookie'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TerminiRouteImport } from './routes/termini'
+import { Route as CassetteIndexRouteImport } from './routes/cassette.index'
+import { Route as CassetteSlugRouteImport } from './routes/cassette.$slug'
+import { Route as ProduttoriIndexRouteImport } from './routes/produttori.index'
+import { Route as ProduttoriSlugRouteImport } from './routes/produttori.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AreaPersonaleRoute = AreaPersonaleRouteImport.update({
+  id: '/area-personale',
+  path: '/area-personale',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarrelloRoute = CarrelloRouteImport.update({
+  id: '/carrello',
+  path: '/carrello',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChiSiamoRoute = ChiSiamoRouteImport.update({
+  id: '/chi-siamo',
+  path: '/chi-siamo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComeFunzionaRoute = ComeFunzionaRouteImport.update({
+  id: '/come-funziona',
+  path: '/come-funziona',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContattiRoute = ContattiRouteImport.update({
+  id: '/contatti',
+  path: '/contatti',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookieRoute = CookieRouteImport.update({
+  id: '/cookie',
+  path: '/cookie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TerminiRoute = TerminiRouteImport.update({
+  id: '/termini',
+  path: '/termini',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CassetteIndexRoute = CassetteIndexRouteImport.update({
+  id: '/cassette/',
+  path: '/cassette/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CassetteSlugRoute = CassetteSlugRouteImport.update({
+  id: '/cassette/$slug',
+  path: '/cassette/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProduttoriIndexRoute = ProduttoriIndexRouteImport.update({
+  id: '/produttori/',
+  path: '/produttori/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProduttoriSlugRoute = ProduttoriSlugRouteImport.update({
+  id: '/produttori/$slug',
+  path: '/produttori/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/area-personale': typeof AreaPersonaleRoute
+  '/carrello': typeof CarrelloRoute
+  '/checkout': typeof CheckoutRoute
+  '/chi-siamo': typeof ChiSiamoRoute
+  '/come-funziona': typeof ComeFunzionaRoute
+  '/contatti': typeof ContattiRoute
+  '/cookie': typeof CookieRoute
+  '/faq': typeof FaqRoute
+  '/privacy': typeof PrivacyRoute
+  '/termini': typeof TerminiRoute
+  '/cassette/$slug': typeof CassetteSlugRoute
+  '/produttori/$slug': typeof ProduttoriSlugRoute
+  '/cassette/': typeof CassetteIndexRoute
+  '/produttori/': typeof ProduttoriIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/area-personale': typeof AreaPersonaleRoute
+  '/carrello': typeof CarrelloRoute
+  '/checkout': typeof CheckoutRoute
+  '/chi-siamo': typeof ChiSiamoRoute
+  '/come-funziona': typeof ComeFunzionaRoute
+  '/contatti': typeof ContattiRoute
+  '/cookie': typeof CookieRoute
+  '/faq': typeof FaqRoute
+  '/privacy': typeof PrivacyRoute
+  '/termini': typeof TerminiRoute
+  '/cassette/$slug': typeof CassetteSlugRoute
+  '/produttori/$slug': typeof ProduttoriSlugRoute
+  '/cassette': typeof CassetteIndexRoute
+  '/produttori': typeof ProduttoriIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/area-personale': typeof AreaPersonaleRoute
+  '/carrello': typeof CarrelloRoute
+  '/checkout': typeof CheckoutRoute
+  '/chi-siamo': typeof ChiSiamoRoute
+  '/come-funziona': typeof ComeFunzionaRoute
+  '/contatti': typeof ContattiRoute
+  '/cookie': typeof CookieRoute
+  '/faq': typeof FaqRoute
+  '/privacy': typeof PrivacyRoute
+  '/termini': typeof TerminiRoute
+  '/cassette/$slug': typeof CassetteSlugRoute
+  '/produttori/$slug': typeof ProduttoriSlugRoute
+  '/cassette/': typeof CassetteIndexRoute
+  '/produttori/': typeof ProduttoriIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/area-personale'
+    | '/carrello'
+    | '/checkout'
+    | '/chi-siamo'
+    | '/come-funziona'
+    | '/contatti'
+    | '/cookie'
+    | '/faq'
+    | '/privacy'
+    | '/termini'
+    | '/cassette/$slug'
+    | '/produttori/$slug'
+    | '/cassette/'
+    | '/produttori/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/area-personale'
+    | '/carrello'
+    | '/checkout'
+    | '/chi-siamo'
+    | '/come-funziona'
+    | '/contatti'
+    | '/cookie'
+    | '/faq'
+    | '/privacy'
+    | '/termini'
+    | '/cassette/$slug'
+    | '/produttori/$slug'
+    | '/cassette'
+    | '/produttori'
+  id:
+    | '__root__'
+    | '/'
+    | '/area-personale'
+    | '/carrello'
+    | '/checkout'
+    | '/chi-siamo'
+    | '/come-funziona'
+    | '/contatti'
+    | '/cookie'
+    | '/faq'
+    | '/privacy'
+    | '/termini'
+    | '/cassette/$slug'
+    | '/produttori/$slug'
+    | '/cassette/'
+    | '/produttori/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AreaPersonaleRoute: typeof AreaPersonaleRoute
+  CarrelloRoute: typeof CarrelloRoute
+  CheckoutRoute: typeof CheckoutRoute
+  ChiSiamoRoute: typeof ChiSiamoRoute
+  ComeFunzionaRoute: typeof ComeFunzionaRoute
+  ContattiRoute: typeof ContattiRoute
+  CookieRoute: typeof CookieRoute
+  FaqRoute: typeof FaqRoute
+  PrivacyRoute: typeof PrivacyRoute
+  TerminiRoute: typeof TerminiRoute
+  CassetteSlugRoute: typeof CassetteSlugRoute
+  ProduttoriSlugRoute: typeof ProduttoriSlugRoute
+  CassetteIndexRoute: typeof CassetteIndexRoute
+  ProduttoriIndexRoute: typeof ProduttoriIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +234,123 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/area-personale': {
+      id: '/area-personale'
+      path: '/area-personale'
+      fullPath: '/area-personale'
+      preLoaderRoute: typeof AreaPersonaleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/carrello': {
+      id: '/carrello'
+      path: '/carrello'
+      fullPath: '/carrello'
+      preLoaderRoute: typeof CarrelloRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chi-siamo': {
+      id: '/chi-siamo'
+      path: '/chi-siamo'
+      fullPath: '/chi-siamo'
+      preLoaderRoute: typeof ChiSiamoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/come-funziona': {
+      id: '/come-funziona'
+      path: '/come-funziona'
+      fullPath: '/come-funziona'
+      preLoaderRoute: typeof ComeFunzionaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contatti': {
+      id: '/contatti'
+      path: '/contatti'
+      fullPath: '/contatti'
+      preLoaderRoute: typeof ContattiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookie': {
+      id: '/cookie'
+      path: '/cookie'
+      fullPath: '/cookie'
+      preLoaderRoute: typeof CookieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/termini': {
+      id: '/termini'
+      path: '/termini'
+      fullPath: '/termini'
+      preLoaderRoute: typeof TerminiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cassette/': {
+      id: '/cassette/'
+      path: '/cassette'
+      fullPath: '/cassette/'
+      preLoaderRoute: typeof CassetteIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cassette/$slug': {
+      id: '/cassette/$slug'
+      path: '/cassette/$slug'
+      fullPath: '/cassette/$slug'
+      preLoaderRoute: typeof CassetteSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produttori/': {
+      id: '/produttori/'
+      path: '/produttori'
+      fullPath: '/produttori/'
+      preLoaderRoute: typeof ProduttoriIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produttori/$slug': {
+      id: '/produttori/$slug'
+      path: '/produttori/$slug'
+      fullPath: '/produttori/$slug'
+      preLoaderRoute: typeof ProduttoriSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AreaPersonaleRoute: AreaPersonaleRoute,
+  CarrelloRoute: CarrelloRoute,
+  CheckoutRoute: CheckoutRoute,
+  ChiSiamoRoute: ChiSiamoRoute,
+  ComeFunzionaRoute: ComeFunzionaRoute,
+  ContattiRoute: ContattiRoute,
+  CookieRoute: CookieRoute,
+  FaqRoute: FaqRoute,
+  PrivacyRoute: PrivacyRoute,
+  TerminiRoute: TerminiRoute,
+  CassetteSlugRoute: CassetteSlugRoute,
+  ProduttoriSlugRoute: ProduttoriSlugRoute,
+  CassetteIndexRoute: CassetteIndexRoute,
+  ProduttoriIndexRoute: ProduttoriIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
