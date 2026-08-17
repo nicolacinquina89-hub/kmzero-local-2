@@ -172,7 +172,9 @@ function CassettePage() {
               ))}
             </ul>
             <Button asChild variant="secondary" className="mt-6 rounded-full">
-              <Link to="/cassette/classica">Prova una cassetta</Link>
+              <Link to="/cassette/$slug" params={{ slug: "classica" }}>
+                Prova una cassetta
+              </Link>
             </Button>
           </div>
         </div>
