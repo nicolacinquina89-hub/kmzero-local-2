@@ -10,7 +10,7 @@ import {
   Leaf,
   Sprout,
   PackageCheck,
-  Users,
+  Eye,
   ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
