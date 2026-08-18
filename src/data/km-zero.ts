@@ -12,7 +12,7 @@ import cassettaPiccola from "@/assets/cassetta-piccola.jpg";
 import cassettaClassica from "@/assets/cassetta-classica.jpg";
 import cassettaFamiglia from "@/assets/cassetta-famiglia.jpg";
 import heroCassetta from "@/assets/hero-cassetta.jpg";
-import produttore1 from "@/assets/produttore-1.jpg";
+import ortoDelTrignoAsset from "@/assets/orto-del-trigno.png.asset.json";
 import produttore2 from "@/assets/produttore-2.jpg";
 import produttore3 from "@/assets/produttore-3.jpg";
 import campiAsset from "@/assets/campo-km-zero.png.asset.json";
@@ -23,7 +23,7 @@ export const images = {
   cassettaPiccola,
   cassettaClassica,
   cassettaFamiglia,
-  produttore1,
+  produttore1: ortoDelTrignoAsset.url,
   produttore2,
   produttore3,
 };
@@ -172,7 +172,7 @@ export const produttori: Produttore[] = [
       "La raccolta è manuale e viene fatta nei giorni che precedono la consegna, in base agli ordini della settimana.",
       "Contenuto dimostrativo: sostituire con la storia reale dell'azienda dopo il colloquio con il produttore.",
     ],
-    immagine: produttore1,
+    immagine: ortoDelTrignoAsset.url,
   },
   {
     slug: "frutteto-marina",
