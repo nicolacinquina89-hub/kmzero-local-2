@@ -12,7 +12,7 @@ import cassettaPiccola from "@/assets/cassetta-piccola.jpg";
 import cassettaClassica from "@/assets/cassetta-classica.jpg";
 import cassettaFamiglia from "@/assets/cassetta-famiglia.jpg";
 import heroCassetta from "@/assets/hero-cassetta.jpg";
-import produttore1 from "@/assets/produttore-1.jpg";
+import ortoDelTrignoAsset from "@/assets/orto-del-trigno.png.asset.json";
 import produttore2 from "@/assets/produttore-2.jpg";
 import produttore3 from "@/assets/produttore-3.jpg";
 import campiAsset from "@/assets/campo-km-zero.png.asset.json";
