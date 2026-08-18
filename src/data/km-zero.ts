@@ -23,7 +23,7 @@ export const images = {
   cassettaPiccola,
   cassettaClassica,
   cassettaFamiglia,
-  produttore1,
+  produttore1: ortoDelTrignoAsset.url,
   produttore2,
   produttore3,
 };
