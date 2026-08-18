@@ -172,7 +172,7 @@ export const produttori: Produttore[] = [
       "La raccolta è manuale e viene fatta nei giorni che precedono la consegna, in base agli ordini della settimana.",
       "Contenuto dimostrativo: sostituire con la storia reale dell'azienda dopo il colloquio con il produttore.",
     ],
-    immagine: produttore1,
+    immagine: ortoDelTrignoAsset.url,
   },
   {
     slug: "frutteto-marina",
