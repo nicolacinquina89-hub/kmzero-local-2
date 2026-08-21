@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Sprout, MapPin, Truck, CalendarX2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CassettaCardCompact } from "@/components/CassettaCardCompact";
+import { EditorialSection } from "@/components/EditorialSection";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import {
   cassette,
@@ -58,41 +59,29 @@ function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="bg-secondary/50">
-        <div className="container-km grid items-center gap-10 py-10 lg:grid-cols-[1.05fr_1fr] lg:py-16">
-          <div className="min-w-0">
-            <p className="text-sm font-semibold tracking-wide text-terracotta uppercase">Il buono di qui, a casa tua.</p>
-            <h1 className="mt-4 text-4xl leading-[1.06] md:text-6xl">La tua spesa settimanale, fresca di raccolto.</h1>
-            <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-              Frutta e verdura di stagione dai produttori locali, raccolta entro 24 ore e consegnata a casa a{" "}
-              {COMUNI_SERVITI.join(" e ")}.
-            </p>
-            <p className="mt-3 text-sm font-medium">Scegli una volta. Salta quando vuoi.</p>
+      <EditorialSection image={images.heroRaccolta} alt="Un produttore locale tiene una cassetta di verdura appena raccolta nel campo" className="py-10 lg:py-16">
+        <p className="text-sm font-semibold tracking-wide text-terracotta uppercase">Il buono di qui, a casa tua.</p>
+        <h1 className="mt-4 text-4xl leading-[1.06] md:text-6xl">La tua spesa settimanale, fresca di raccolto.</h1>
+        <p className="mt-5 max-w-xl text-lg text-muted-foreground">
+          Frutta e verdura di stagione dai produttori locali, raccolta entro 24 ore e consegnata a casa a{" "}
+          {COMUNI_SERVITI.join(" e ")}.
+        </p>
+        <p className="mt-3 text-sm font-medium">Scegli una volta. Salta quando vuoi.</p>
 
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg" className="h-13 rounded-full px-7 text-base">
-                <Link to="/cassette">Trova la cassetta giusta</Link>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="h-13 rounded-full bg-background px-7 text-base text-primary hover:text-primary">
-                <a href="#raccolta">Guarda cosa raccogliamo questa settimana</a>
-              </Button>
-            </div>
-
-            <p className="mt-5 text-sm text-muted-foreground">
-              Da 16 € · Produttori locali · Consegna il {GIORNI_CONSEGNA[0]!.label.toLowerCase()}{" "}
-              {FASCE_ORARIE[0]!.label}
-            </p>
-          </div>
-
-          <img
-            src={images.heroRaccolta}
-            alt="Un produttore locale tiene una cassetta di verdura appena raccolta nel campo"
-            width={1408}
-            height={1056}
-            className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-[var(--shadow-card)]"
-          />
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <Button asChild size="lg" className="h-13 rounded-full px-7 text-base">
+            <Link to="/cassette">Trova la cassetta giusta</Link>
+          </Button>
+          <Button asChild variant="outline" size="lg" className="h-13 rounded-full bg-background px-7 text-base text-primary hover:text-primary">
+            <a href="#raccolta">Guarda cosa raccogliamo questa settimana</a>
+          </Button>
         </div>
-      </section>
+
+        <p className="mt-5 text-sm text-muted-foreground">
+          Da 16 € · Produttori locali · Consegna il {GIORNI_CONSEGNA[0]!.label.toLowerCase()}{" "}
+          {FASCE_ORARIE[0]!.label}
+        </p>
+      </EditorialSection>
 
       {/* BARRA DELLE PROVE */}
       <section aria-label="Perché KM Zero" className="border-y border-border bg-primary text-primary-foreground">
@@ -123,41 +112,35 @@ function Home() {
       </section>
 
       {/* RACCOLTA DELLA SETTIMANA */}
-      <section id="raccolta" className="scroll-mt-24 bg-[#28302A] text-background">
-        <div className="container-km grid items-center gap-10 py-14 lg:grid-cols-2 md:py-20">
-          <img
-            src={images.raccoltaSettimana}
-            alt="Cassetta aperta con pomodori, zucchine, peperoni, melanzana, insalata e pesche appena raccolti"
-            loading="lazy"
-            width={1600}
-            height={1104}
-            className="aspect-[4/3] w-full rounded-[2rem] object-cover"
-          />
-          <div className="min-w-0">
-            <h2 className="text-3xl md:text-4xl">Questa settimana arriva questo.</h2>
-            <p className="mt-3 text-background/75">
-              La composizione segue il raccolto: cambia con le stagioni, non con un catalogo industriale.
-            </p>
-            <ul className="mt-7 flex flex-wrap gap-2">
-              {prodottiVisibili.map((p) => (
-                <li
-                  key={p.id}
-                  className="rounded-full border border-background/25 px-3.5 py-1.5 text-sm transition-colors hover:border-terracotta"
-                >
-                  <span className="font-medium">{p.nome}</span>
-                  <span className="text-background/60"> · {p.comune}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 text-sm text-background/75">
-              Prossima consegna disponibile: <span className="font-semibold text-background">{formatData(prima)}</span>
-            </p>
-            <Button asChild size="lg" className="mt-6 h-13 rounded-full bg-terracotta px-7 text-base text-terracotta-foreground hover:bg-terracotta/90">
-              <Link to="/cassette">Prenota questa raccolta</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      <EditorialSection
+        id="raccolta"
+        image={images.raccoltaSettimana}
+        alt="Cassetta aperta con pomodori, zucchine, peperoni, melanzana, insalata e pesche appena raccolti"
+        reverse
+        className="scroll-mt-24"
+      >
+        <h2 className="text-3xl md:text-4xl">Questa settimana arriva questo.</h2>
+        <p className="mt-3 text-muted-foreground">
+          La composizione segue il raccolto: cambia con le stagioni, non con un catalogo industriale.
+        </p>
+        <ul className="mt-7 flex flex-wrap gap-2">
+          {prodottiVisibili.map((p) => (
+            <li
+              key={p.id}
+              className="rounded-full border border-border px-3.5 py-1.5 text-sm transition-colors hover:border-terracotta"
+            >
+              <span className="font-medium">{p.nome}</span>
+              <span className="text-muted-foreground"> · {p.comune}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-sm text-muted-foreground">
+          Prossima consegna disponibile: <span className="font-semibold text-foreground">{formatData(prima)}</span>
+        </p>
+        <Button asChild size="lg" className="mt-6 h-13 rounded-full bg-terracotta px-7 text-base text-terracotta-foreground hover:bg-terracotta/90">
+          <Link to="/cassette">Prenota questa raccolta</Link>
+        </Button>
+      </EditorialSection>
 
       {/* STORIA DEL PRODUTTORE */}
       <section className="container-km py-14 md:py-20">
@@ -213,25 +196,17 @@ function Home() {
       </section>
 
       {/* SOSTENIBILITÀ */}
-      <section className="border-y border-border bg-secondary/50 py-14 md:py-20">
-        <div className="container-km grid items-center gap-10 lg:grid-cols-2">
-          <div>
-            <h2 className="text-3xl md:text-4xl">Più locale, meno passaggi.</h2>
-            <p className="mt-4 text-muted-foreground">
-              I prodotti vengono raccolti nella zona, riuniti in un'unica consegna e portati direttamente a casa, senza
-              lunghi passaggi di distribuzione.
-            </p>
-          </div>
-          <img
-            src={images.campi}
-            alt="Filari di melanzane e pomodori in un campo coltivato dell'alto vastese"
-            loading="lazy"
-            width={1600}
-            height={900}
-            className="aspect-[16/10] w-full rounded-[2rem] object-cover shadow-[var(--shadow-card)]"
-          />
-        </div>
-      </section>
+      <EditorialSection
+        image={images.campi}
+        alt="Consegna a domicilio di una cassetta di frutta e verdura locale a Vasto"
+        className="border-y border-border"
+      >
+        <h2 className="text-3xl md:text-4xl">Più locale, meno passaggi.</h2>
+        <p className="mt-4 text-muted-foreground">
+          I prodotti vengono raccolti nella zona, riuniti in un'unica consegna e portati direttamente a casa, senza
+          lunghi passaggi di distribuzione.
+        </p>
+      </EditorialSection>
 
       {/* PROVA SOCIALE — solo con recensioni reali */}
       {recensioni.length > 0 && (
