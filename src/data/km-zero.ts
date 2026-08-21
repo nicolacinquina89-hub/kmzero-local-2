@@ -115,10 +115,9 @@ export const getFrequenza = (id: FrequenzaId) => FREQUENZE.find((f) => f.id === 
 
 /** Promesse chiave della consegna ricorrente. */
 export const PROMESSE_ABBONAMENTO = [
-  "Raccolta entro 24 ore dalla consegna",
-  "Salti, sposti o annulli quando vuoi",
-  "Nessun vincolo e nessuna penale",
-  "Stesso giorno e stessa fascia oraria ogni volta",
+  "Ricevi la cassetta nel giorno che scegli",
+  "Salti una consegna in un tocco",
+  "Cambi giorno, formato o frequenza",
 ];
 
 
@@ -377,7 +376,7 @@ export const faq: { d: string; r: string }[] = [
   },
   {
     d: "Quanto costa la consegna?",
-    r: `La consegna ha un costo di ${DELIVERY_FEE.toFixed(2).replace(".", ",")} € ed è gratuita sopra i ${FREE_SHIPPING_THRESHOLD} € di ordine. Valori dimostrativi, da confermare.`,
+    r: `La consegna ha un costo di ${DELIVERY_FEE.toFixed(2).replace(".", ",")} € ed è gratuita sopra i ${FREE_SHIPPING_THRESHOLD} € di ordine.`,
   },
   {
     d: "Posso effettuare un ordine singolo?",
@@ -399,3 +398,89 @@ export const faq: { d: string; r: string }[] = [
 
 export const formatEuro = (v: number) =>
   new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" }).format(v);
+
+
+/* ------------------------------------------------- scadenza e prossime date */
+
+/**
+ * Configurazione unica della scadenza ordine e delle consegne.
+ * Modificando questi valori cambiano header, homepage, carrello e checkout.
+ */
+export const CONFIG_ORDINE = {
+  /** 0 = domenica … 2 = martedì */
+  giornoScadenza: 2,
+  oraScadenza: 18,
+  labelScadenza: "martedì alle 18:00",
+} as const;
+
+const GIORNI_SETTIMANA = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+/** Mercoledì, venerdì, sabato → indici JS. */
+const GIORNI_CONSEGNA_INDEX = [3, 5, 6];
+
+/** Prossima data di consegna disponibile, calcolata da una data di riferimento. */
+export function prossimaConsegna(da: Date = new Date()): Date {
+  const d = new Date(da);
+  d.setHours(0, 0, 0, 0);
+  for (let i = 1; i <= 10; i++) {
+    const c = new Date(d);
+    c.setDate(d.getDate() + i);
+    if (GIORNI_CONSEGNA_INDEX.includes(c.getDay())) return c;
+  }
+  return d;
+}
+
+export const formatData = (d: Date) =>
+  `${GIORNI_SETTIMANA[d.getDay()]} ${d.getDate()} ${
+    ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"][d.getMonth()]
+  }`;
+
+/** Data della consegna successiva, in base alla frequenza scelta. */
+export function consegnaSuccessiva(prima: Date, frequenza: FrequenzaId): Date | null {
+  if (frequenza === "singolo") return null;
+  const d = new Date(prima);
+  d.setDate(d.getDate() + (frequenza === "settimanale" ? 7 : 14));
+  return d;
+}
+
+/* ------------------------------------------------------------------ prezzi */
+
+export type Prezzi = {
+  /** Prezzo della prima consegna: sempre pieno. */
+  oggi: number;
+  /** Prezzo dalla seconda consegna (uguale a oggi per l'ordine singolo). */
+  successive: number;
+  sconto: number;
+  ricorrente: boolean;
+};
+
+/** Fonte unica dei prezzi: prima consegna a prezzo pieno, sconto dalla seconda. */
+export function calcolaPrezzi(prezzo: number, frequenza: FrequenzaId): Prezzi {
+  const sconto = getFrequenza(frequenza).sconto;
+  return {
+    oggi: prezzo,
+    successive: Math.round(prezzo * (1 - sconto) * 100) / 100,
+    sconto,
+    ricorrente: frequenza !== "singolo",
+  };
+}
+
+/* -------------------------------------------------------------- recensioni */
+
+export type Recensione = {
+  nome: string;
+  comune: string;
+  testo: string;
+  valutazione: number;
+  foto?: string;
+};
+
+/**
+ * Recensioni reali dei clienti. Nessun contenuto inventato:
+ * la sezione in homepage compare solo quando l'array non è vuoto.
+ */
+export const recensioni: Recensione[] = [];
+
+/** Metriche reali del servizio: valorizzare solo con numeri verificati. */
+export const metriche: { cassetteConsegnate?: number; produttoriCoinvolti?: number } = {
+  produttoriCoinvolti: produttori.length,
+};
