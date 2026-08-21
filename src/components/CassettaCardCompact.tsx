@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { Users, Weight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PrezzoRicorrente } from "@/components/PrezzoRicorrente";
-import { DELIVERY_FEE, formatEuro } from "@/data/km-zero";
 import type { Cassetta } from "@/data/km-zero";
 
 /** Card cassetta essenziale: foto, nome, persone, peso, prezzo, una sola CTA. */
@@ -44,7 +43,6 @@ export function CassettaCardCompact({ cassetta }: { cassetta: Cassetta }) {
         </div>
 
         <PrezzoRicorrente prezzo={cassetta.prezzo} compatto className="mt-4" />
-        <p className="mt-2 text-xs text-muted-foreground">+ {formatEuro(DELIVERY_FEE)} consegna</p>
 
         <Button asChild className="mt-5 h-12 w-full rounded-full">
           <Link to="/cassette/$slug" params={{ slug: cassetta.slug }}>
