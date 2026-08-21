@@ -75,7 +75,7 @@ export function Header() {
 
         <nav
           aria-label="Navigazione principale"
-          className="ml-4 hidden flex-1 items-center gap-3 overflow-x-auto md:flex lg:ml-8 lg:gap-6"
+          className="ml-4 hidden flex-1 items-center gap-3 overflow-x-auto lg:flex lg:ml-8 lg:gap-6"
         >
           {nav.map((l) => (
             <Link
@@ -89,14 +89,14 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex flex-1 md:hidden" aria-hidden="true" />
+        <div className="flex flex-1 lg:hidden" aria-hidden="true" />
 
         <Sheet>
           <SheetTrigger asChild>
             <Button
               variant="ghost"
               size="icon"
-              className="h-11 w-11 rounded-full md:hidden"
+              className="h-11 w-11 rounded-full lg:hidden"
               aria-label="Apri menu"
             >
               <Menu className="size-5" />
