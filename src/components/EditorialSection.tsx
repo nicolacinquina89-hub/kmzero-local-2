@@ -15,11 +15,11 @@ export function EditorialSection({ id, image, alt, reverse = false, className, c
       <div
         className={cn(
           "container-km grid items-center gap-10",
-          reverse ? "lg:grid-cols-[1.05fr_1fr]" : "lg:grid-cols-[1fr_1.05fr]"
+          reverse ? "md:grid-cols-[1.05fr_1fr]" : "md:grid-cols-[1fr_1.05fr]"
         )}
       >
-        <div className={cn("min-w-0", reverse ? "lg:order-2" : "lg:order-1")}>{children}</div>
-        <div className={cn("relative", reverse ? "lg:order-1" : "lg:order-2")}>
+        <div className={cn("min-w-0", reverse ? "md:order-2" : "md:order-1")}>{children}</div>
+        <div className={cn("relative", reverse ? "md:order-1" : "md:order-2")}>
           <img
             src={image}
             alt={alt}
