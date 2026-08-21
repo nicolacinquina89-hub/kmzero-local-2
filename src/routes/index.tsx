@@ -8,6 +8,7 @@ import {
   COMUNI_SERVITI,
   CONFIG_ORDINE,
   formatData,
+  FASCE_ORARIE,
   GIORNI_CONSEGNA,
   images,
   prodottiSettimana,

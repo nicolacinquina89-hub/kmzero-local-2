@@ -19,6 +19,7 @@ import {
   getCassetta,
   getFrequenza,
   getProduttore,
+  FASCE_ORARIE,
   GIORNI_CONSEGNA,
   images,
   NOTA_VARIAZIONI,
