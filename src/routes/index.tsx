@@ -144,7 +144,7 @@ function Home() {
 
       {/* STORIA DEL PRODUTTORE */}
       <section className="container-km py-14 md:py-20">
-        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
+        <div className="grid items-center gap-10 md:grid-cols-[1fr_1.05fr]">
           <img
             src={produttoreInEvidenza.immagine}
             alt={`${produttoreInEvidenza.produttore} dell'azienda ${produttoreInEvidenza.azienda}, a ${produttoreInEvidenza.comune}`}
