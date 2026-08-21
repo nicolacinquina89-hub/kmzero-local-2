@@ -1,28 +1,35 @@
 import { useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { Minus, Plus, Truck, Snowflake, Info, MapPin, RefreshCw, Sprout, X, RotateCcw, Check } from "lucide-react";
+import { Minus, Plus, Truck, Snowflake, Info, MapPin, Sprout, X, RotateCcw, Check, CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { CassettaCard } from "@/components/CassettaCard";
+import { CassettaCardCompact } from "@/components/CassettaCardCompact";
+import { FrequenzaSelector } from "@/components/FrequenzaSelector";
+import { PrezzoRicorrente } from "@/components/PrezzoRicorrente";
 import {
+  calcolaPrezzi,
   cassette,
+  CATEGORIE_EXTRA,
+  CONFIG_ORDINE,
+  EXTRA_DISPONIBILI,
+  formatData,
   formatEuro,
   getCassetta,
+  getFrequenza,
   getProduttore,
+  GIORNI_CONSEGNA,
   images,
   NOTA_VARIAZIONI,
   prodottiSettimana,
+  prossimaConsegna,
   extras as tuttiExtra,
-  CATEGORIE_EXTRA,
-  GIORNI_CONSEGNA,
-  FREQUENZE,
-  getFrequenza,
-  PROMESSE_ABBONAMENTO,
   type FrequenzaId,
 } from "@/data/km-zero";
 import { useCart } from "@/lib/cart";
+
+const MAX_ESCLUSIONI = 2;
 
 export const Route = createFileRoute("/cassette/$slug")({
   loader: ({ params }) => {
@@ -75,17 +82,33 @@ function DettaglioCassetta() {
   const [categoria, setCategoria] = useState<string>("Tutti");
   const [attiva, setAttiva] = useState(0);
   const [frequenza, setFrequenza] = useState<FrequenzaId>("settimanale");
-  const sconto = getFrequenza(frequenza).sconto;
-  const prezzoUnitario = cassetta.prezzo * (1 - sconto);
+  const prezzi = calcolaPrezzi(cassetta.prezzo, frequenza);
+  const prima = prossimaConsegna();
 
   const totaleExtra = Object.entries(extraScelti).reduce(
     (sum, [id, n]) => sum + (tuttiExtra.find((e) => e.id === id)?.prezzo ?? 0) * n,
     0,
   );
 
-  const gallery = [cassetta.immagine, images.heroCassetta, images.campi];
+  const gallery = [cassetta.immagine, images.raccoltaSettimana, images.campi];
   const correlate = cassette.filter((c) => c.slug !== cassetta.slug);
   const prodotti = prodottiSettimana.filter((p) => cassetta.contenuto.includes(p.nome));
+  const limiteRaggiunto = esclusi.length >= MAX_ESCLUSIONI;
+
+  function aggiungiAlCarrello() {
+    add(cassetta.slug, qty, esclusi, frequenza);
+    Object.entries(extraScelti).forEach(([id, n]) => addExtra(id, n));
+    toast.success(
+      frequenza === "singolo"
+        ? `${cassetta.nome} × ${qty} aggiunta al carrello`
+        : `${cassetta.nome} × ${qty} con consegna ${getFrequenza(frequenza).breve}`,
+    );
+  }
+
+  const etichettaCta =
+    frequenza === "singolo"
+      ? "Aggiungi al carrello"
+      : `Attiva consegna ${getFrequenza(frequenza).breve}`;
 
   return (
     <>
@@ -100,7 +123,7 @@ function DettaglioCassetta() {
       </div>
 
       <section className="container-km grid gap-10 py-8 lg:grid-cols-2 lg:py-12">
-        <div>
+        <div className="lg:sticky lg:top-28 lg:h-fit">
           <img
             src={gallery[attiva]}
             alt={`${cassetta.nome} — fotografia ${attiva + 1} di ${gallery.length}`}
@@ -124,7 +147,8 @@ function DettaglioCassetta() {
           </div>
         </div>
 
-        <div>
+        <div className="min-w-0">
+          {/* 1. Identità */}
           <div className="flex flex-wrap items-center gap-2">
             <Badge className="rounded-full">Prodotti di stagione</Badge>
             {cassetta.evidenza && (
@@ -135,140 +159,29 @@ function DettaglioCassetta() {
           </div>
 
           <h1 className="mt-4 text-3xl md:text-4xl">{cassetta.nome}</h1>
-          <p className="mt-3 text-muted-foreground">{cassetta.descrizione}</p>
-
-          <p className="mt-5 flex items-baseline gap-3">
-            <span className="text-3xl font-semibold text-primary">{formatEuro(prezzoUnitario)}</span>
-            {sconto > 0 && (
-              <span className="text-lg text-muted-foreground line-through">{formatEuro(cassetta.prezzo)}</span>
-            )}
-            <span className="text-sm text-muted-foreground">
-              {frequenza === "singolo" ? "una tantum" : "a consegna"}
-            </span>
-          </p>
-          <p className="text-xs text-muted-foreground">Prezzo dimostrativo, modificabile.</p>
-
-          <p className="mt-4 flex gap-3 rounded-3xl bg-secondary/60 p-4 text-sm">
-            <Sprout className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-            Raccolta nelle 24 ore prima della consegna e portata a casa tua senza magazzini né passaggi intermedi.
+          <p className="mt-2 text-muted-foreground">
+            Per {cassetta.persone} · {cassetta.peso}
           </p>
 
-          <dl className="mt-6 grid grid-cols-2 gap-4 rounded-3xl bg-secondary/60 p-5 text-sm">
-            <div>
-              <dt className="text-muted-foreground">Indicata per</dt>
-              <dd className="font-medium">{cassetta.persone}</dd>
-            </div>
-            <div>
-              <dt className="text-muted-foreground">Quantità indicativa</dt>
-              <dd className="font-medium">{cassetta.peso}</dd>
-            </div>
-          </dl>
+          {/* 2. Prezzo trasparente */}
+          <PrezzoRicorrente prezzo={cassetta.prezzo} frequenza={frequenza} className="mt-5" />
 
+          {/* 3. Frequenza */}
           <div className="mt-6">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-lg">Contenuto di questa settimana</h2>
-              {esclusi.length > 0 && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="rounded-full text-muted-foreground"
-                  onClick={() => setEsclusi([])}
-                >
-                  <RotateCcw className="mr-1.5 size-3.5" aria-hidden="true" />
-                  Ripristina tutto
-                </Button>
-              )}
-            </div>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Tocca la <span aria-hidden="true">✕</span> per escludere un prodotto che non vuoi ricevere: lo
-              sostituiamo con un'alternativa di valore equivalente.
-            </p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {cassetta.contenuto.map((c) => {
-                const escluso = esclusi.includes(c);
-                return (
-                  <li key={c}>
-                    <button
-                      type="button"
-                      aria-pressed={escluso}
-                      aria-label={escluso ? `Rimetti ${c} nella cassetta` : `Escludi ${c} dalla cassetta`}
-                      onClick={() =>
-                        setEsclusi((prev) => (escluso ? prev.filter((x) => x !== c) : [...prev, c]))
-                      }
-                      className={`group flex items-center gap-2 rounded-full px-3 py-1.5 text-sm transition-colors ${
-                        escluso
-                          ? "border border-dashed border-border bg-transparent text-muted-foreground line-through"
-                          : "bg-card shadow-[var(--shadow-soft)] hover:bg-secondary/60"
-                      }`}
-                    >
-                      {c}
-                      <span
-                        className={`flex size-5 items-center justify-center rounded-full ${
-                          escluso ? "bg-secondary text-foreground" : "bg-secondary text-muted-foreground group-hover:bg-terracotta group-hover:text-terracotta-foreground"
-                        }`}
-                        aria-hidden="true"
-                      >
-                        {escluso ? <RotateCcw className="size-3" /> : <X className="size-3" />}
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-            {esclusi.length > 0 && (
-              <p className="mt-3 rounded-2xl bg-secondary/60 p-3 text-sm">
-                Escludi: <strong>{esclusi.join(", ")}</strong>. Riceverai al loro posto altri prodotti di stagione.
-              </p>
-            )}
-            <p className="mt-3 flex gap-2 text-sm text-muted-foreground">
-              <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-              {NOTA_VARIAZIONI}
-            </p>
+            <FrequenzaSelector value={frequenza} onChange={setFrequenza} />
           </div>
 
-          <Separator className="my-7" />
+          {/* 4. Prossima consegna */}
+          <p className="mt-4 flex gap-3 rounded-2xl bg-secondary/60 p-4 text-sm">
+            <CalendarDays className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+            <span>
+              Prima consegna <strong>{formatData(prima)}</strong>. Ordina entro {CONFIG_ORDINE.labelScadenza}; giorno e
+              fascia oraria si scelgono al checkout.
+            </span>
+          </p>
 
-          {/* Frequenza */}
-          <fieldset>
-            <legend className="text-sm font-medium">Ogni quanto vuoi riceverla?</legend>
-            <div className="mt-3 grid gap-3">
-              {FREQUENZE.map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  aria-pressed={frequenza === f.id}
-                  onClick={() => setFrequenza(f.id)}
-                  className={`rounded-3xl border-2 p-4 text-left transition-colors ${
-                    frequenza === f.id ? "border-primary bg-secondary/60" : "border-border bg-card hover:border-sage"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-medium">{f.label}</span>
-                    <span className="text-sm font-semibold text-primary">
-                      {f.sconto > 0 ? `−${Math.round(f.sconto * 100)}% · ` : ""}
-                      {formatEuro(cassetta.prezzo * (1 - f.sconto))}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-sm text-muted-foreground">{f.descrizione}</p>
-                </button>
-              ))}
-            </div>
-            {frequenza !== "singolo" && (
-              <ul className="mt-3 grid gap-1.5 text-sm text-muted-foreground sm:grid-cols-2">
-                {PROMESSE_ABBONAMENTO.map((v) => (
-                  <li key={v} className="flex items-start gap-2">
-                    <RefreshCw className="mt-0.5 size-3.5 shrink-0 text-terracotta" aria-hidden="true" />
-                    {v}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </fieldset>
-
-          <Separator className="my-7" />
-
-          {/* Quantità + esclusioni */}
-          <div className="flex items-center gap-4">
+          {/* 5. Quantità + CTA */}
+          <div className="mt-6 flex flex-wrap items-center gap-4">
             <span className="text-sm font-medium">Quantità</span>
             <div className="flex items-center gap-1 rounded-full border border-border bg-card p-1">
               <Button
@@ -295,133 +208,196 @@ function DettaglioCassetta() {
             </div>
           </div>
 
-          {/* Extra */}
-          <div className="mt-8">
-            <h2 className="text-lg">Aggiungi prodotti extra</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Altri prodotti locali da mettere nella stessa cassetta: arrivano insieme alla consegna.
-            </p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {["Tutti", ...CATEGORIE_EXTRA].map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  aria-pressed={categoria === cat}
-                  onClick={() => setCategoria(cat)}
-                  className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
-                    categoria === cat
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-
-            <ul className="mt-4 grid max-h-96 gap-2 overflow-y-auto pr-1">
-              {tuttiExtra
-                .filter((e) => categoria === "Tutti" || e.categoria === categoria)
-                .map((e) => {
-                  const n = extraScelti[e.id] ?? 0;
-                  return (
-                    <li
-                      key={e.id}
-                      className={`flex items-center gap-3 rounded-2xl border p-3 ${
-                        n > 0 ? "border-primary bg-secondary/50" : "border-border bg-card"
-                      }`}
-                    >
-                      <span className="text-2xl" aria-hidden="true">{e.emoji}</span>
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-medium">{e.nome}</p>
-                        <p className="text-xs text-muted-foreground">
-                          {e.formato} · {formatEuro(e.prezzo)}
-                        </p>
-                      </div>
-                      {n > 0 ? (
-                        <div className="flex items-center gap-1 rounded-full border border-border bg-card p-1">
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="size-7 rounded-full"
-                            aria-label={`Togli ${e.nome}`}
-                            onClick={() =>
-                              setExtraScelti((prev) => {
-                                const next = { ...prev };
-                                if ((next[e.id] ?? 0) <= 1) delete next[e.id];
-                                else next[e.id] = (next[e.id] ?? 0) - 1;
-                                return next;
-                              })
-                            }
-                          >
-                            <Minus className="size-3.5" />
-                          </Button>
-                          <span className="w-5 text-center text-sm font-medium">{n}</span>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="size-7 rounded-full"
-                            aria-label={`Aggiungi ${e.nome}`}
-                            onClick={() => setExtraScelti((prev) => ({ ...prev, [e.id]: n + 1 }))}
-                          >
-                            <Plus className="size-3.5" />
-                          </Button>
-                        </div>
-                      ) : (
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="rounded-full bg-card"
-                          onClick={() => setExtraScelti((prev) => ({ ...prev, [e.id]: 1 }))}
-                        >
-                          <Plus className="mr-1 size-3.5" aria-hidden="true" />
-                          Aggiungi
-                        </Button>
-                      )}
-                    </li>
-                  );
-                })}
-            </ul>
-            {totaleExtra > 0 && (
-              <p className="mt-3 flex items-center gap-2 text-sm">
-                <Check className="size-4 text-primary" aria-hidden="true" />
-                Extra selezionati: <strong>{formatEuro(totaleExtra)}</strong>
-              </p>
-            )}
-          </div>
-
-          <Button
-            size="lg"
-            className="mt-7 h-13 w-full rounded-full text-base"
-            onClick={() => {
-              add(cassetta.slug, qty, esclusi, frequenza);
-              Object.entries(extraScelti).forEach(([id, n]) => addExtra(id, n));
-              toast.success(
-                frequenza === "singolo"
-                  ? `${cassetta.nome} × ${qty} aggiunta al carrello`
-                  : `${cassetta.nome} × ${qty} con consegna ${getFrequenza(frequenza).breve}`,
-              );
-            }}
-          >
-            {frequenza === "singolo" ? "Aggiungi al carrello" : `Attiva consegna ${getFrequenza(frequenza).breve}`}
+          <Button size="lg" className="mt-5 h-13 w-full rounded-full text-base" onClick={aggiungiAlCarrello}>
+            {etichettaCta}
             {totaleExtra > 0 ? ` · +${formatEuro(totaleExtra)} extra` : ""}
           </Button>
-          {frequenza !== "singolo" && (
-            <p className="mt-2 text-center text-xs text-muted-foreground">
-              Nessun vincolo: puoi saltare una consegna o annullare quando vuoi.
+          <p className="mt-2 text-center text-xs text-muted-foreground">
+            {frequenza === "singolo"
+              ? "Nessun rinnovo automatico."
+              : "Salti una consegna, cambi giorno o interrompi quando vuoi."}
+          </p>
+
+          <Separator className="my-8" />
+
+          {/* 6. Contenuto ed esclusioni */}
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-lg">Contenuto di questa settimana</h2>
+              {esclusi.length > 0 && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="rounded-full text-muted-foreground"
+                  onClick={() => setEsclusi([])}
+                >
+                  <RotateCcw className="mr-1.5 size-3.5" aria-hidden="true" />
+                  Ripristina tutto
+                </Button>
+              )}
+            </div>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Puoi escludere fino a {MAX_ESCLUSIONI} prodotti: li sostituiamo con alternative di valore equivalente.
             </p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {cassetta.contenuto.map((c) => {
+                const escluso = esclusi.includes(c);
+                const bloccato = !escluso && limiteRaggiunto;
+                return (
+                  <li key={c}>
+                    <button
+                      type="button"
+                      aria-pressed={escluso}
+                      disabled={bloccato}
+                      aria-label={escluso ? `Rimetti ${c} nella cassetta` : `Escludi ${c} dalla cassetta`}
+                      onClick={() =>
+                        setEsclusi((prev) => (escluso ? prev.filter((x) => x !== c) : [...prev, c]))
+                      }
+                      className={`group flex items-center gap-2 rounded-full px-3 py-1.5 text-sm transition-colors ${
+                        escluso
+                          ? "border border-dashed border-border bg-transparent text-muted-foreground line-through"
+                          : bloccato
+                            ? "cursor-not-allowed bg-card/60 text-muted-foreground"
+                            : "bg-card shadow-[var(--shadow-soft)] hover:bg-secondary/60"
+                      }`}
+                    >
+                      {c}
+                      <span
+                        className={`flex size-5 items-center justify-center rounded-full ${
+                          escluso
+                            ? "bg-secondary text-foreground"
+                            : "bg-secondary text-muted-foreground group-hover:bg-terracotta group-hover:text-terracotta-foreground"
+                        }`}
+                        aria-hidden="true"
+                      >
+                        {escluso ? <RotateCcw className="size-3" /> : <X className="size-3" />}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            {limiteRaggiunto && (
+              <p className="mt-3 text-sm text-muted-foreground">
+                Hai raggiunto il massimo di {MAX_ESCLUSIONI} esclusioni: la cassetta resta equilibrata.
+              </p>
+            )}
+            <p className="mt-3 flex gap-2 text-sm text-muted-foreground">
+              <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+              {NOTA_VARIAZIONI}
+            </p>
+          </div>
+
+          {/* 7. Extra (solo se attivi) */}
+          {EXTRA_DISPONIBILI && (
+            <div className="mt-8">
+              <h2 className="text-lg">Aggiungi prodotti extra</h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Altri prodotti locali che arrivano insieme alla consegna.
+              </p>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {["Tutti", ...CATEGORIE_EXTRA].map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    aria-pressed={categoria === cat}
+                    onClick={() => setCategoria(cat)}
+                    className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                      categoria === cat
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
+              <ul className="mt-4 grid max-h-96 gap-2 overflow-y-auto pr-1">
+                {tuttiExtra
+                  .filter((e) => categoria === "Tutti" || e.categoria === categoria)
+                  .map((e) => {
+                    const n = extraScelti[e.id] ?? 0;
+                    return (
+                      <li
+                        key={e.id}
+                        className={`flex items-center gap-3 rounded-2xl border p-3 ${
+                          n > 0 ? "border-primary bg-secondary/50" : "border-border bg-card"
+                        }`}
+                      >
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-sm font-medium">{e.nome}</p>
+                          <p className="text-xs text-muted-foreground">
+                            {e.formato} · {formatEuro(e.prezzo)}
+                          </p>
+                        </div>
+                        {n > 0 ? (
+                          <div className="flex items-center gap-1 rounded-full border border-border bg-card p-1">
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="size-7 rounded-full"
+                              aria-label={`Togli ${e.nome}`}
+                              onClick={() =>
+                                setExtraScelti((prev) => {
+                                  const next = { ...prev };
+                                  if ((next[e.id] ?? 0) <= 1) delete next[e.id];
+                                  else next[e.id] = (next[e.id] ?? 0) - 1;
+                                  return next;
+                                })
+                              }
+                            >
+                              <Minus className="size-3.5" />
+                            </Button>
+                            <span className="w-5 text-center text-sm font-medium">{n}</span>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="size-7 rounded-full"
+                              aria-label={`Aggiungi ${e.nome}`}
+                              onClick={() => setExtraScelti((prev) => ({ ...prev, [e.id]: n + 1 }))}
+                            >
+                              <Plus className="size-3.5" />
+                            </Button>
+                          </div>
+                        ) : (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="rounded-full bg-card text-primary hover:text-primary"
+                            onClick={() => setExtraScelti((prev) => ({ ...prev, [e.id]: 1 }))}
+                          >
+                            <Plus className="mr-1 size-3.5" aria-hidden="true" />
+                            Aggiungi
+                          </Button>
+                        )}
+                      </li>
+                    );
+                  })}
+              </ul>
+              {totaleExtra > 0 && (
+                <p className="mt-3 flex items-center gap-2 text-sm">
+                  <Check className="size-4 text-primary" aria-hidden="true" />
+                  Extra selezionati: <strong>{formatEuro(totaleExtra)}</strong>
+                </p>
+              )}
+            </div>
           )}
 
-          <div className="mt-6 space-y-3 rounded-3xl border border-border bg-card p-5 text-sm">
+          {/* 8. Freschezza e logistica */}
+          <div className="mt-8 space-y-3 rounded-3xl border border-border bg-card p-5 text-sm">
+            <p className="flex gap-3">
+              <Sprout className="size-4 shrink-0 text-primary" aria-hidden="true" />
+              Raccolta entro le 24 ore precedenti la consegna, senza magazzini né passaggi intermedi.
+            </p>
             <p className="flex gap-3">
               <Truck className="size-4 shrink-0 text-primary" aria-hidden="true" />
-              Consegna a Vasto e San Salvo il {GIORNI_CONSEGNA.map((g) => g.label.toLowerCase()).join(", ")}. Giorno e
-              fascia oraria si scelgono al checkout.
+              Consegna a Vasto e San Salvo il {GIORNI_CONSEGNA.map((g) => g.label.toLowerCase()).join(", ")}.
             </p>
             <p className="flex gap-3">
               <Snowflake className="size-4 shrink-0 text-primary" aria-hidden="true" />
-              Conservazione: verdura a foglia e insalate in frigorifero; frutta a temperatura ambiente fino a
-              maturazione; ortaggi da radice in luogo fresco e asciutto.
+              Conservazione: foglie e insalate in frigorifero, frutta a temperatura ambiente, ortaggi da radice in luogo
+              fresco e asciutto.
             </p>
           </div>
         </div>
@@ -435,14 +411,11 @@ function DettaglioCassetta() {
             {prodotti.map((p) => {
               const prod = getProduttore(p.produttoreId);
               return (
-                <li key={p.id} className="flex items-center gap-4 rounded-3xl bg-card p-5 shadow-[var(--shadow-soft)]">
-                  <span className="text-3xl" aria-hidden="true">{p.emoji}</span>
-                  <div>
-                    <p className="font-medium">{p.nome}</p>
-                    <p className="text-sm text-muted-foreground">
-                      {prod?.azienda.replace(" (nome dimostrativo)", "")} · {p.comune} · {p.distanzaKm} km
-                    </p>
-                  </div>
+                <li key={p.id} className="rounded-2xl bg-card p-5 shadow-[var(--shadow-soft)]">
+                  <p className="font-medium">{p.nome}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {prod?.azienda} · {p.comune} · {p.distanzaKm} km
+                  </p>
                 </li>
               );
             })}
@@ -461,7 +434,7 @@ function DettaglioCassetta() {
                   className="flex items-center gap-2 rounded-full bg-card px-4 py-2 text-sm shadow-[var(--shadow-soft)] transition-colors hover:bg-card/70"
                 >
                   <MapPin className="size-4 text-terracotta" aria-hidden="true" />
-                  {p.azienda.replace(" (nome dimostrativo)", "")} — {p.comune}
+                  {p.azienda} — {p.comune}
                 </Link>
               );
             })}
@@ -470,14 +443,36 @@ function DettaglioCassetta() {
       </section>
 
       {/* CORRELATE */}
-      <section className="container-km py-14">
+      <section className="container-km py-14 pb-28 lg:pb-14">
         <h2 className="text-2xl md:text-3xl">Anche queste potrebbero interessarti</h2>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           {correlate.map((c) => (
-            <CassettaCard key={c.slug} cassetta={c} />
+            <CassettaCardCompact key={c.slug} cassetta={c} />
           ))}
         </div>
       </section>
+
+      {/* CTA STICKY MOBILE */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 p-3 backdrop-blur lg:hidden">
+        <div className="container-km flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-semibold text-primary">
+              {formatEuro(prezzi.oggi * qty)}
+              <span className="ml-1 text-xs font-normal text-muted-foreground">
+                {prezzi.ricorrente ? "la prima consegna" : "una volta"}
+              </span>
+            </p>
+            {prezzi.ricorrente && (
+              <p className="truncate text-xs text-muted-foreground">
+                poi {formatEuro(prezzi.successive * qty)} a consegna
+              </p>
+            )}
+          </div>
+          <Button className="h-12 shrink-0 rounded-full px-6" onClick={aggiungiAlCarrello}>
+            {frequenza === "singolo" ? "Aggiungi" : "Attiva"}
+          </Button>
+        </div>
+      </div>
     </>
   );
 }
