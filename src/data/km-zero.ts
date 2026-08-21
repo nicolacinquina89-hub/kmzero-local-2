@@ -17,8 +17,10 @@ const cassettaClassica = cassettaClassicaAsset.url;
 const cassettaFamiglia = cassettaFamigliaAsset.url;
 import heroCassetta from "@/assets/hero-cassetta.jpg";
 import heroRaccolta from "@/assets/hero-raccolta.jpg";
-import raccoltaSettimana from "@/assets/raccolta-settimana.jpg";
+import raccoltaSettimanaAsset from "@/assets/raccolta-settimana.png.asset.json";
 import tavolaTerritorio from "@/assets/tavola-territorio.jpg";
+
+const raccoltaSettimana = raccoltaSettimanaAsset.url;
 import ortoDelTrignoAsset from "@/assets/orto-del-trigno.png.asset.json";
 import produttore2 from "@/assets/produttore-2.jpg";
 import produttore3 from "@/assets/produttore-3.jpg";
