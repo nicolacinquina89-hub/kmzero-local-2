@@ -75,7 +75,7 @@ export function Header() {
 
         <nav
           aria-label="Navigazione principale"
-          className="ml-4 flex flex-1 items-center gap-3 overflow-x-auto lg:ml-8 lg:gap-6"
+          className="ml-4 hidden flex-1 items-center gap-3 overflow-x-auto md:flex lg:ml-8 lg:gap-6"
         >
           {nav.map((l) => (
             <Link
@@ -88,6 +88,44 @@ export function Header() {
             </Link>
           ))}
         </nav>
+
+        <div className="flex flex-1 md:hidden" aria-hidden="true" />
+
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-11 w-11 rounded-full md:hidden"
+              aria-label="Apri menu"
+            >
+              <Menu className="size-5" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="right" className="w-3/4 max-w-xs">
+            <SheetHeader>
+              <SheetTitle className="text-left font-heading text-xl">Menu</SheetTitle>
+            </SheetHeader>
+            <nav aria-label="Navigazione mobile" className="mt-8 flex flex-col gap-2">
+              {nav.map((l) => (
+                <SheetClose asChild key={l.to}>
+                  <Link
+                    to={l.to}
+                    className="rounded-xl px-3 py-3 text-base font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-primary"
+                    activeProps={{ className: "bg-primary/10 text-primary font-semibold" }}
+                  >
+                    {l.label}
+                  </Link>
+                </SheetClose>
+              ))}
+              <SheetClose asChild>
+                <Button asChild className="mt-4 h-12 w-full rounded-full">
+                  <Link to="/cassette">Ordina ora</Link>
+                </Button>
+              </SheetClose>
+            </nav>
+          </SheetContent>
+        </Sheet>
 
         <div className="flex items-center gap-1">
           <Button asChild variant="ghost" className="hidden h-11 rounded-full px-3 sm:inline-flex">
