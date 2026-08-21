@@ -73,14 +73,9 @@ function Home() {
             <Link to="/cassette">Trova la cassetta giusta</Link>
           </Button>
           <Button asChild variant="outline" size="lg" className="h-13 w-fit rounded-full bg-background px-7 text-base text-primary hover:text-primary">
-            <a href="#raccolta">Scopri la raccolta</a>
+            <a href="#raccolta">Scopri la raccolta settimanale</a>
           </Button>
         </div>
-
-        <p className="mt-5 text-sm text-muted-foreground">
-          Da {formatEuro(cassette[0]!.prezzo)} · Produttori locali · Consegna il {GIORNI_CONSEGNA[0]!.label.toLowerCase()}{" "}
-          {FASCE_ORARIE[0]!.label}
-        </p>
       </EditorialSection>
 
       {/* BARRA DELLE PROVE */}
