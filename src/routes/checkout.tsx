@@ -366,7 +366,6 @@ function Checkout() {
             {detailedExtras.map(({ item, extra }) => (
               <li key={item.id} className="flex items-center gap-3">
                 <span className="flex size-12 items-center justify-center rounded-xl bg-secondary/70 text-xl" aria-hidden="true">
-                  {extra.emoji}
                 </span>
                 <span className="flex-1">
                   {extra.nome} × {item.qty}
@@ -382,7 +381,7 @@ function Checkout() {
               <span className="text-muted-foreground">Subtotale</span>
               <span>{formatEuro(subtotal)}</span>
             </div>
-            {scontoAbbonamento > 0 && (
+            {false && scontoAbbonamento > 0 && (
               <div className="flex justify-between text-terracotta">
                 <span>Sconto consegna ricorrente</span>
                 <span>−{formatEuro(scontoAbbonamento)}</span>
@@ -401,7 +400,7 @@ function Checkout() {
           </div>
           <Separator className="my-5" />
           <div className="flex items-baseline justify-between">
-            <span className="font-semibold">Totale</span>
+            <span className="font-semibold">Paghi oggi</span>
             <span className="text-2xl font-semibold text-primary">{formatEuro(total)}</span>
           </div>
           {ricorrenti > 0 && (

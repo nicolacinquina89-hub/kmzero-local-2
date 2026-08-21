@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -131,6 +132,9 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // Checkout senza distrazioni: niente navigazione né footer.
+  const chrome = !pathname.startsWith("/checkout");
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -142,12 +146,12 @@ function RootComponent() {
           Vai al contenuto
         </a>
         <div className="flex min-h-screen flex-col">
-          <Header />
+          {chrome && <Header />}
           <main id="contenuto" className="flex-1">
             {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
             <Outlet />
           </main>
-          <Footer />
+          {chrome && <Footer />}
         </div>
         <Toaster position="top-center" />
       </CartProvider>
