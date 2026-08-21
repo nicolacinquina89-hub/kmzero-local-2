@@ -112,41 +112,35 @@ function Home() {
       </section>
 
       {/* RACCOLTA DELLA SETTIMANA */}
-      <section id="raccolta" className="scroll-mt-24 bg-[#28302A] text-background">
-        <div className="container-km grid items-center gap-10 py-14 lg:grid-cols-2 md:py-20">
-          <img
-            src={images.raccoltaSettimana}
-            alt="Cassetta aperta con pomodori, zucchine, peperoni, melanzana, insalata e pesche appena raccolti"
-            loading="lazy"
-            width={1600}
-            height={1104}
-            className="aspect-[4/3] w-full rounded-[2rem] object-cover"
-          />
-          <div className="min-w-0">
-            <h2 className="text-3xl md:text-4xl">Questa settimana arriva questo.</h2>
-            <p className="mt-3 text-background/75">
-              La composizione segue il raccolto: cambia con le stagioni, non con un catalogo industriale.
-            </p>
-            <ul className="mt-7 flex flex-wrap gap-2">
-              {prodottiVisibili.map((p) => (
-                <li
-                  key={p.id}
-                  className="rounded-full border border-background/25 px-3.5 py-1.5 text-sm transition-colors hover:border-terracotta"
-                >
-                  <span className="font-medium">{p.nome}</span>
-                  <span className="text-background/60"> · {p.comune}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 text-sm text-background/75">
-              Prossima consegna disponibile: <span className="font-semibold text-background">{formatData(prima)}</span>
-            </p>
-            <Button asChild size="lg" className="mt-6 h-13 rounded-full bg-terracotta px-7 text-base text-terracotta-foreground hover:bg-terracotta/90">
-              <Link to="/cassette">Prenota questa raccolta</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      <EditorialSection
+        id="raccolta"
+        image={images.raccoltaSettimana}
+        alt="Cassetta aperta con pomodori, zucchine, peperoni, melanzana, insalata e pesche appena raccolti"
+        reverse
+        className="scroll-mt-24"
+      >
+        <h2 className="text-3xl md:text-4xl">Questa settimana arriva questo.</h2>
+        <p className="mt-3 text-muted-foreground">
+          La composizione segue il raccolto: cambia con le stagioni, non con un catalogo industriale.
+        </p>
+        <ul className="mt-7 flex flex-wrap gap-2">
+          {prodottiVisibili.map((p) => (
+            <li
+              key={p.id}
+              className="rounded-full border border-border px-3.5 py-1.5 text-sm transition-colors hover:border-terracotta"
+            >
+              <span className="font-medium">{p.nome}</span>
+              <span className="text-muted-foreground"> · {p.comune}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-sm text-muted-foreground">
+          Prossima consegna disponibile: <span className="font-semibold text-foreground">{formatData(prima)}</span>
+        </p>
+        <Button asChild size="lg" className="mt-6 h-13 rounded-full bg-terracotta px-7 text-base text-terracotta-foreground hover:bg-terracotta/90">
+          <Link to="/cassette">Prenota questa raccolta</Link>
+        </Button>
+      </EditorialSection>
 
       {/* STORIA DEL PRODUTTORE */}
       <section className="container-km py-14 md:py-20">
