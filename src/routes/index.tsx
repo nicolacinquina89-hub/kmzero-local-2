@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Sprout, MapPin, Truck, CalendarX2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CassettaCardCompact } from "@/components/CassettaCardCompact";
+import { EditorialSection } from "@/components/EditorialSection";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import {
   cassette,
