@@ -13,6 +13,7 @@ import {
   cassette,
   CATEGORIE_EXTRA,
   CONFIG_ORDINE,
+  DELIVERY_FEE,
   EXTRA_DISPONIBILI,
   formatData,
   formatEuro,
@@ -166,6 +167,9 @@ function DettaglioCassetta() {
 
           {/* 2. Prezzo trasparente */}
           <PrezzoRicorrente prezzo={cassetta.prezzo} frequenza={frequenza} className="mt-5" />
+          <p className="mt-2 text-sm text-muted-foreground">
+            Consegna a Vasto e San Salvo: +{formatEuro(DELIVERY_FEE)}
+          </p>
 
           {/* 3. Frequenza */}
           <div className="mt-6">

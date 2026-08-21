@@ -45,7 +45,7 @@ export const images = {
 /** Soglia per la consegna gratuita. */
 export const FREE_SHIPPING_THRESHOLD = 45;
 /** Costo di consegna standard. */
-export const DELIVERY_FEE = 3.9;
+export const DELIVERY_FEE = 1.99;
 
 /** Comuni attualmente serviti. Il CAP non basta: 66050 è condiviso da più comuni dell'alto vastese. */
 export const COMUNI_SERVITI: string[] = ["Vasto", "San Salvo"];
@@ -235,11 +235,11 @@ export const cassette: Cassetta[] = [
   {
     slug: "piccola",
     nome: "Cassetta Piccola",
-    prezzo: 16,
+    prezzo: 9.99,
     persone: "1-2 persone",
     personeMin: 1,
     personeMax: 2,
-    peso: "circa 4-5 kg",
+    peso: "3-4 kg",
     descrizione: "Una selezione essenziale di frutta e verdura di stagione, pensata per chi cucina per una o due persone.",
     contenuto: ["Pomodori da insalata", "Zucchine", "Insalata mista", "Pesche gialle", "Cipolle"],
     produttori: ["orto-del-trigno", "frutteto-marina"],
@@ -248,11 +248,11 @@ export const cassette: Cassetta[] = [
   {
     slug: "classica",
     nome: "Cassetta Classica",
-    prezzo: 24,
+    prezzo: 13.99,
     persone: "2-3 persone",
     personeMin: 2,
     personeMax: 3,
-    peso: "circa 7-8 kg",
+    peso: "5-6 kg",
     descrizione: "L'equilibrio tra frutta e verdura per la spesa settimanale di due o tre persone.",
     contenuto: ["Pomodori da insalata", "Zucchine", "Melanzane", "Peperoni", "Insalata mista", "Pesche gialle", "Albicocche"],
     produttori: ["orto-del-trigno", "frutteto-marina", "campo-alto"],
@@ -262,11 +262,11 @@ export const cassette: Cassetta[] = [
   {
     slug: "famiglia",
     nome: "Cassetta Famiglia",
-    prezzo: 34,
+    prezzo: 18.99,
     persone: "3-5 persone",
     personeMin: 3,
     personeMax: 5,
-    peso: "circa 11-12 kg",
+    peso: "7-8 kg",
     descrizione: "La quantità giusta per una famiglia, con più varietà e formati più grandi.",
     contenuto: ["Pomodori da insalata", "Zucchine", "Melanzane", "Peperoni", "Cipolle", "Insalata mista", "Pesche gialle", "Albicocche", "Susine"],
     produttori: ["orto-del-trigno", "frutteto-marina", "campo-alto"],
