@@ -1,8 +1,16 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ShoppingBasket, User, MapPin } from "lucide-react";
+import { ShoppingBasket, User, MapPin, Menu } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  SheetClose,
+} from "@/components/ui/sheet";
 import { useCart } from "@/lib/cart";
 import { COMUNI_SERVITI, CONFIG_ORDINE } from "@/data/km-zero";
 
