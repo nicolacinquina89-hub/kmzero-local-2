@@ -31,13 +31,11 @@ function ProduttoriPage() {
 
   const [comune, setComune] = useState("Tutti");
   const [tipo, setTipo] = useState("Tutte");
-  const [maxKm, setMaxKm] = useState(30);
 
   const visibili = produttori.filter(
     (p) =>
       (comune === "Tutti" || p.comune === comune) &&
-      (tipo === "Tutte" || p.tipologie.includes(tipo)) &&
-      p.distanzaKm <= maxKm,
+      (tipo === "Tutte" || p.tipologie.includes(tipo)),
   );
 
   return (
@@ -49,7 +47,7 @@ function ProduttoriPage() {
       />
 
       <section className="container-km py-10 md:py-14">
-        <div className="grid gap-5 rounded-3xl border border-border bg-card p-6 md:grid-cols-3">
+        <div className="grid gap-5 rounded-3xl border border-border bg-card p-6 md:grid-cols-2">
           <div>
             <p className="mb-2 text-sm font-medium">Comune</p>
             <div className="flex flex-wrap gap-2">
@@ -84,21 +82,6 @@ function ProduttoriPage() {
               ))}
             </div>
           </div>
-          <div>
-            <label htmlFor="distanza" className="mb-2 block text-sm font-medium">
-              Distanza massima: {maxKm} km
-            </label>
-            <input
-              id="distanza"
-              type="range"
-              min={5}
-              max={30}
-              step={1}
-              value={maxKm}
-              onChange={(e) => setMaxKm(Number(e.target.value))}
-              className="w-full accent-[var(--color-primary)]"
-            />
-          </div>
         </div>
 
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -116,7 +99,7 @@ function ProduttoriPage() {
                 <h2 className="text-lg">{p.azienda}</h2>
                 <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
                   <MapPin className="size-4 text-terracotta" aria-hidden="true" />
-                  {p.comune} · {p.distanzaKm} km da {p.distanzaDa}
+                  {p.comune}
                 </p>
                 <p className="mt-3 text-sm">{p.storiaBreve}</p>
                 <div className="mt-4 flex flex-wrap gap-2">

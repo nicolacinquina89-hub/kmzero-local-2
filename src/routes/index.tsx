@@ -149,7 +149,7 @@ function Home() {
                   className="rounded-full border border-background/25 px-3.5 py-1.5 text-sm transition-colors hover:border-terracotta"
                 >
                   <span className="font-medium">{p.nome}</span>
-                  <span className="text-background/60"> · {p.comune} · {p.distanzaKm} km</span>
+                  <span className="text-background/60"> · {p.comune}</span>
                 </li>
               ))}
             </ul>
@@ -178,7 +178,7 @@ function Home() {
             <p className="text-sm font-semibold tracking-wide text-terracotta uppercase">Chi coltiva</p>
             <h2 className="mt-3 text-3xl md:text-4xl">
               Le zucchine di questa settimana arrivano dall'{produttoreInEvidenza.azienda}, a{" "}
-              {produttoreInEvidenza.distanzaKm} km.
+              {produttoreInEvidenza.comune}.
             </h2>
             <p className="mt-4 text-muted-foreground">{produttoreInEvidenza.storiaBreve}</p>
             <p className="mt-3 text-muted-foreground">
