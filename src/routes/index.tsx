@@ -78,7 +78,7 @@ function Home() {
         </div>
 
         <p className="mt-5 text-sm text-muted-foreground">
-          Da 16 € · Produttori locali · Consegna il {GIORNI_CONSEGNA[0]!.label.toLowerCase()}{" "}
+          Da {formatEuro(cassette[0]!.prezzo)} · Produttori locali · Consegna il {GIORNI_CONSEGNA[0]!.label.toLowerCase()}{" "}
           {FASCE_ORARIE[0]!.label}
         </p>
       </EditorialSection>
