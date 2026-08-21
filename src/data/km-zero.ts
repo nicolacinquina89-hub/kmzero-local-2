@@ -23,6 +23,7 @@ import tavolaTerritorio from "@/assets/tavola-territorio.jpg";
 const raccoltaSettimana = raccoltaSettimanaAsset.url;
 import ortoDelTrignoAsset from "@/assets/orto-del-trigno.png.asset.json";
 import fruttetoMarinaAsset from "@/assets/frutteto-marina.png.asset.json";
+import cynaraAsset from "@/assets/cynara.png.asset.json";
 import produttore3 from "@/assets/produttore-3.jpg";
 import campiAsset from "@/assets/consegna-km-zero.png.asset.json";
 
@@ -140,6 +141,9 @@ export const prodottiSettimana: Prodotto[] = [
   { id: "peperoni", nome: "Peperoni", emoji: "🫑", produttoreId: "campo-alto", comune: "Monteodorisio", distanzaKm: 9 },
   { id: "cipolle", nome: "Cipolle", emoji: "🧅", produttoreId: "campo-alto", comune: "Monteodorisio", distanzaKm: 9 },
   { id: "albicocche", nome: "Albicocche", emoji: "🍊", produttoreId: "frutteto-marina", comune: "Monteodorisio", distanzaKm: 11 },
+  { id: "carciofi", nome: "Carciofi", emoji: "🌿", produttoreId: "cynara", comune: "Cupello", distanzaKm: 10 },
+  { id: "meloni-gialli", nome: "Meloni gialli", emoji: "🍈", produttoreId: "cynara", comune: "Cupello", distanzaKm: 10 },
+  { id: "cocomeri", nome: "Cocomeri", emoji: "🍉", produttoreId: "cynara", comune: "Cupello", distanzaKm: 10 },
 ];
 
 /* ------------------------------------------------------------- produttori */
@@ -209,6 +213,23 @@ export const produttori: Produttore[] = [
       "I legumi entreranno nel catalogo KM Zero con l'ampliamento previsto per le prossime stagioni.",
     ],
     immagine: produttore3,
+  },
+  {
+    slug: "cynara",
+    azienda: "Cynara",
+    produttore: "Famiglia C.",
+    comune: "Cupello",
+    distanzaKm: 10,
+    distanzaDa: "Vasto",
+    tipologie: ["Verdura", "Frutta"],
+    prodotti: ["Carciofi", "Meloni gialli", "Cocomeri"],
+    metodo: "Rotazione tra carciofi primaverili e meloni estivi",
+    storiaBreve: "Azienda di Cupello specializzata in carciofi, meloni gialli e cocomeri.",
+    storia: [
+      "A Cupello, tra le colline e il mare, l'azienda segue la rotazione naturale delle stagioni: carciofi in primavera e meloni estivi.",
+      "La raccolta è manuale e avviene quando il frutto ha raggiunto la giusta maturazione, senza anticipare i tempi.",
+    ],
+    immagine: cynaraAsset.url,
   },
 ];
 
