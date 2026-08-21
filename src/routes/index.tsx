@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Sprout, MapPin, Truck, CalendarX2 } from "lucide-react";
+import { Sprout, MapPin, Truck, CalendarX2, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CassettaCardCompact } from "@/components/CassettaCardCompact";
 import { EditorialSection } from "@/components/EditorialSection";
@@ -107,9 +107,13 @@ function Home() {
             <CassettaCardCompact key={c.slug} cassetta={c} />
           ))}
         </div>
-        <p className="mt-5 text-sm text-muted-foreground">
-          Prezzo con consegna settimanale. Puoi modificare la frequenza quando vuoi.
-        </p>
+        <div className="mt-6 flex gap-3 rounded-2xl bg-primary p-5 text-primary-foreground">
+          <AlertCircle className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+          <p className="text-sm">
+            L'Organizzazione Mondiale della Sanità consiglia ogni settimana circa 2,8 kg di frutta e verdura per adulto,
+            2,45 kg per i bambini dai 6 ai 9 anni e 1,75 kg per i bambini dai 2 ai 5 anni.
+          </p>
+        </div>
       </section>
 
       {/* RACCOLTA DELLA SETTIMANA */}
