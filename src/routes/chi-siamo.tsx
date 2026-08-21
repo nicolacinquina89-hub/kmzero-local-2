@@ -54,10 +54,6 @@ function ChiSiamo() {
             Iniziamo con frutta e verdura di stagione. Man mano che i rapporti con i produttori crescono, aggiungeremo
             miele, olio, formaggi, conserve, passate, confetture, farine e legumi.
           </p>
-          <p className="text-sm">
-            Nota: i contenuti di questa pagina sono dimostrativi e vanno completati con le informazioni reali del
-            progetto (ragione sociale, sede, referenti).
-          </p>
         </div>
       </section>
 
