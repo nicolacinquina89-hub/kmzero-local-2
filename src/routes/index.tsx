@@ -58,41 +58,29 @@ function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="bg-secondary/50">
-        <div className="container-km grid items-center gap-10 py-10 lg:grid-cols-[1.05fr_1fr] lg:py-16">
-          <div className="min-w-0">
-            <p className="text-sm font-semibold tracking-wide text-terracotta uppercase">Il buono di qui, a casa tua.</p>
-            <h1 className="mt-4 text-4xl leading-[1.06] md:text-6xl">La tua spesa settimanale, fresca di raccolto.</h1>
-            <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-              Frutta e verdura di stagione dai produttori locali, raccolta entro 24 ore e consegnata a casa a{" "}
-              {COMUNI_SERVITI.join(" e ")}.
-            </p>
-            <p className="mt-3 text-sm font-medium">Scegli una volta. Salta quando vuoi.</p>
+      <EditorialSection image={images.heroRaccolta} alt="Un produttore locale tiene una cassetta di verdura appena raccolta nel campo" className="py-10 lg:py-16">
+        <p className="text-sm font-semibold tracking-wide text-terracotta uppercase">Il buono di qui, a casa tua.</p>
+        <h1 className="mt-4 text-4xl leading-[1.06] md:text-6xl">La tua spesa settimanale, fresca di raccolto.</h1>
+        <p className="mt-5 max-w-xl text-lg text-muted-foreground">
+          Frutta e verdura di stagione dai produttori locali, raccolta entro 24 ore e consegnata a casa a{" "}
+          {COMUNI_SERVITI.join(" e ")}.
+        </p>
+        <p className="mt-3 text-sm font-medium">Scegli una volta. Salta quando vuoi.</p>
 
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg" className="h-13 rounded-full px-7 text-base">
-                <Link to="/cassette">Trova la cassetta giusta</Link>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="h-13 rounded-full bg-background px-7 text-base text-primary hover:text-primary">
-                <a href="#raccolta">Guarda cosa raccogliamo questa settimana</a>
-              </Button>
-            </div>
-
-            <p className="mt-5 text-sm text-muted-foreground">
-              Da 16 € · Produttori locali · Consegna il {GIORNI_CONSEGNA[0]!.label.toLowerCase()}{" "}
-              {FASCE_ORARIE[0]!.label}
-            </p>
-          </div>
-
-          <img
-            src={images.heroRaccolta}
-            alt="Un produttore locale tiene una cassetta di verdura appena raccolta nel campo"
-            width={1408}
-            height={1056}
-            className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-[var(--shadow-card)]"
-          />
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <Button asChild size="lg" className="h-13 rounded-full px-7 text-base">
+            <Link to="/cassette">Trova la cassetta giusta</Link>
+          </Button>
+          <Button asChild variant="outline" size="lg" className="h-13 rounded-full bg-background px-7 text-base text-primary hover:text-primary">
+            <a href="#raccolta">Guarda cosa raccogliamo questa settimana</a>
+          </Button>
         </div>
-      </section>
+
+        <p className="mt-5 text-sm text-muted-foreground">
+          Da 16 € · Produttori locali · Consegna il {GIORNI_CONSEGNA[0]!.label.toLowerCase()}{" "}
+          {FASCE_ORARIE[0]!.label}
+        </p>
+      </EditorialSection>
 
       {/* BARRA DELLE PROVE */}
       <section aria-label="Perché KM Zero" className="border-y border-border bg-primary text-primary-foreground">
