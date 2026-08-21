@@ -186,9 +186,7 @@ function Home() {
               ordini della settimana: quello che arriva a casa tua è quello che c'è nel campo in questo momento.
             </p>
             <Button asChild variant="outline" size="lg" className="mt-7 h-12 rounded-full bg-card text-primary hover:text-primary">
-              <Link to="/produttori/$slug" params={{ slug: produttoreInEvidenza.slug }}>
-                Conosci chi le coltiva
-              </Link>
+              <Link to="/produttori">Conosci chi coltiva</Link>
             </Button>
           </div>
         </div>
