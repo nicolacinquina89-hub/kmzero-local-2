@@ -15,7 +15,7 @@ export const Route = createFileRoute("/produttori/$slug")({
       return { meta: [{ title: "Produttore non disponibile | KM Zero" }, { name: "robots", content: "noindex" }] };
     }
     const p = loaderData.produttore;
-    const descr = `${p.azienda} a ${p.comune}, a ${p.distanzaKm} km da ${p.distanzaDa}. ${p.storiaBreve}`;
+    const descr = `${p.azienda} a ${p.comune}. ${p.storiaBreve}`;
     return {
       meta: [
         { title: `${p.azienda} — produttore locale a ${p.comune} | KM Zero` },
@@ -69,7 +69,7 @@ function DettaglioProduttore() {
           <p className="mt-2 text-lg text-muted-foreground">{p.produttore}</p>
           <p className="mt-4 flex items-center gap-2 text-sm">
             <MapPin className="size-4 text-terracotta" aria-hidden="true" />
-            {p.comune} — {p.distanzaKm} km da {p.distanzaDa}
+            {p.comune}
           </p>
 
           <div className="mt-6 space-y-3 text-muted-foreground">

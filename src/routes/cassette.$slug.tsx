@@ -414,7 +414,7 @@ function DettaglioCassetta() {
                 <li key={p.id} className="rounded-2xl bg-card p-5 shadow-[var(--shadow-soft)]">
                   <p className="font-medium">{p.nome}</p>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    {prod?.azienda} · {p.comune} · {p.distanzaKm} km
+                    {prod?.azienda} · {p.comune}
                   </p>
                 </li>
               );

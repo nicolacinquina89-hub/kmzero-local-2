@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
 import { images } from "@/data/km-zero";
+import { MappaItalia } from "@/components/MappaItalia";
 
 export const Route = createFileRoute("/chi-siamo")({
   head: () => ({
@@ -28,7 +29,7 @@ function ChiSiamo() {
       <PageHeader
         eyebrow="Chi siamo"
         title="Il mercato digitale dei produttori locali."
-        subtitle="KM Zero riunisce i prodotti dei produttori locali in un'unica spesa semplice e comoda, consegnata direttamente a casa. Frutta, verdura e specialità del territorio, con provenienza trasparente e distanze reali."
+        subtitle="KM Zero riunisce i prodotti dei produttori locali in un'unica spesa semplice e comoda, consegnata direttamente a casa. Frutta, verdura e specialità del territorio, con provenienza trasparente."
       />
 
       <section className="container-km grid items-center gap-10 py-12 lg:grid-cols-2 lg:py-16">
@@ -57,11 +58,15 @@ function ChiSiamo() {
         </div>
       </section>
 
-      <section className="container-km pb-16">
+      <section className="container-km pb-4">
+        <MappaItalia />
+      </section>
+
+      <section className="container-km py-12">
         <div className="grid gap-6 md:grid-cols-3">
           {[
             { t: "La nostra promessa", d: "La qualità dei produttori locali, in un unico ordine e direttamente a casa tua." },
-            { t: "Trasparenza", d: "Mostriamo produttore, comune e distanza reale. Non dichiariamo caratteristiche non verificate." },
+            { t: "Trasparenza", d: "Mostriamo sempre il produttore e il comune di provenienza. Non dichiariamo caratteristiche non verificate." },
             { t: "Stagionalità", d: "Vendiamo quello che viene raccolto adesso, non quello che sarebbe comodo avere sempre." },
           ].map((c) => (
             <article key={c.t} className="rounded-3xl border border-border bg-card p-7 shadow-[var(--shadow-soft)]">
