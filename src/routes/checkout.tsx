@@ -43,7 +43,7 @@ type Dati = {
 const steps = ["Dati", "Consegna", "Pagamento", "Riepilogo"];
 
 function Checkout() {
-  const { detailed, detailedExtras, subtotal, shipping, discount, scontoAbbonamento, ricorrenti, total, clear } = useCart();
+  const { detailed, detailedExtras, subtotal, shipping, discount, scontoAbbonamento, ricorrenti, total, totaleRicorrente, clear } = useCart();
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
   const [ordineFatto, setOrdineFatto] = useState(false);
@@ -365,8 +365,6 @@ function Checkout() {
             ))}
             {detailedExtras.map(({ item, extra }) => (
               <li key={item.id} className="flex items-center gap-3">
-                <span className="flex size-12 items-center justify-center rounded-xl bg-secondary/70 text-xl" aria-hidden="true">
-                </span>
                 <span className="flex-1">
                   {extra.nome} × {item.qty}
                   <span className="block text-xs text-muted-foreground">{extra.formato} · extra</span>
@@ -381,12 +379,6 @@ function Checkout() {
               <span className="text-muted-foreground">Subtotale</span>
               <span>{formatEuro(subtotal)}</span>
             </div>
-            {false && scontoAbbonamento > 0 && (
-              <div className="flex justify-between text-terracotta">
-                <span>Sconto consegna ricorrente</span>
-                <span>−{formatEuro(scontoAbbonamento)}</span>
-              </div>
-            )}
             {discount > 0 && (
               <div className="flex justify-between text-terracotta">
                 <span>Sconto</span>
@@ -404,10 +396,18 @@ function Checkout() {
             <span className="text-2xl font-semibold text-primary">{formatEuro(total)}</span>
           </div>
           {ricorrenti > 0 && (
-            <p className="mt-4 rounded-2xl bg-secondary/60 p-4 text-xs text-muted-foreground">
-              Consegna ricorrente attiva: ricevi la cassetta con la cadenza scelta, sempre con prodotti raccolti
-              nelle 24 ore precedenti. Puoi saltare, spostare o annullare quando vuoi dall'area personale.
-            </p>
+            <>
+              {totaleRicorrente > 0 && (
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Dalla seconda consegna <strong className="text-foreground">{formatEuro(totaleRicorrente)}</strong>{" "}
+                  a consegna (risparmi {formatEuro(scontoAbbonamento)}).
+                </p>
+              )}
+              <p className="mt-4 rounded-2xl bg-secondary/60 p-4 text-xs text-muted-foreground">
+                Consegna ricorrente attiva: ricevi la cassetta con la cadenza scelta, sempre con prodotti raccolti
+                nelle 24 ore precedenti. Puoi saltare, spostare o annullare quando vuoi dall'area personale.
+              </p>
+            </>
           )}
         </aside>
       </section>
