@@ -43,7 +43,7 @@ export const images = {
 /* ---------------------------------------------------------------- consegna */
 
 /** Soglia per la consegna gratuita. */
-export const FREE_SHIPPING_THRESHOLD = 45;
+export const FREE_SHIPPING_THRESHOLD = 30;
 /** Costo di consegna standard. */
 export const DELIVERY_FEE = 1.99;
 
