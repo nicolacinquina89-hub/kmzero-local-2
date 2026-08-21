@@ -22,16 +22,16 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "KM Zero — La spesa settimanale fresca di raccolto a Vasto e San Salvo" },
+      { title: "KM Zero — La spesa settimanale fresca di raccolto" },
       {
         name: "description",
         content:
-          "Frutta e verdura di stagione dai produttori locali, raccolta entro 24 ore e consegnata a casa a Vasto e San Salvo. Scegli una volta, salti quando vuoi.",
+          "Frutta e verdura di stagione dai produttori locali, raccolta entro 24 ore e consegnata a casa. Scegli una volta, salti quando vuoi.",
       },
       { property: "og:title", content: "KM Zero — La tua spesa settimanale, fresca di raccolto." },
       {
         property: "og:description",
-        content: "Cassette di frutta e verdura locale consegnate a casa a Vasto e San Salvo.",
+        content: "Cassette di frutta e verdura locale consegnate a casa.",
       },
     ],
   }),
@@ -64,8 +64,7 @@ function Home() {
         <p className="text-sm font-semibold tracking-wide text-terracotta uppercase">Il buono di qui, a casa tua.</p>
         <h1 className="mt-4 text-4xl leading-[1.06] md:text-6xl">La tua spesa settimanale, fresca di raccolto.</h1>
         <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-          Frutta e verdura di stagione dai produttori locali, raccolta entro 24 ore e consegnata a casa a{" "}
-          {COMUNI_SERVITI.join(" e ")}.
+          Frutta e verdura di stagione dai produttori locali, raccolta entro 24 ore e consegnata a casa.
         </p>
         <p className="mt-3 text-sm font-medium">Scegli una volta. Salta quando vuoi.</p>
 
@@ -73,8 +72,8 @@ function Home() {
           <Button asChild size="lg" className="h-13 rounded-full px-7 text-base">
             <Link to="/cassette">Trova la cassetta giusta</Link>
           </Button>
-          <Button asChild variant="outline" size="lg" className="h-13 rounded-full bg-background px-7 text-base text-primary hover:text-primary">
-            <a href="#raccolta">Guarda cosa raccogliamo questa settimana</a>
+          <Button asChild variant="outline" size="lg" className="h-13 w-fit rounded-full bg-background px-7 text-base text-primary hover:text-primary">
+            <a href="#raccolta">Scopri la raccolta</a>
           </Button>
         </div>
 
