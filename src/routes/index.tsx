@@ -196,25 +196,17 @@ function Home() {
       </section>
 
       {/* SOSTENIBILITÀ */}
-      <section className="border-y border-border bg-secondary/50 py-14 md:py-20">
-        <div className="container-km grid items-center gap-10 lg:grid-cols-2">
-          <div>
-            <h2 className="text-3xl md:text-4xl">Più locale, meno passaggi.</h2>
-            <p className="mt-4 text-muted-foreground">
-              I prodotti vengono raccolti nella zona, riuniti in un'unica consegna e portati direttamente a casa, senza
-              lunghi passaggi di distribuzione.
-            </p>
-          </div>
-          <img
-            src={images.campi}
-            alt="Filari di melanzane e pomodori in un campo coltivato dell'alto vastese"
-            loading="lazy"
-            width={1600}
-            height={900}
-            className="aspect-[16/10] w-full rounded-[2rem] object-cover shadow-[var(--shadow-card)]"
-          />
-        </div>
-      </section>
+      <EditorialSection
+        image={images.campi}
+        alt="Consegna a domicilio di una cassetta di frutta e verdura locale a Vasto"
+        className="border-y border-border"
+      >
+        <h2 className="text-3xl md:text-4xl">Più locale, meno passaggi.</h2>
+        <p className="mt-4 text-muted-foreground">
+          I prodotti vengono raccolti nella zona, riuniti in un'unica consegna e portati direttamente a casa, senza
+          lunghi passaggi di distribuzione.
+        </p>
+      </EditorialSection>
 
       {/* PROVA SOCIALE — solo con recensioni reali */}
       {recensioni.length > 0 && (
