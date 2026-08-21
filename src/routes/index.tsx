@@ -25,8 +25,8 @@ export const Route = createFileRoute("/")({
       { title: "KM Zero — La spesa settimanale fresca di raccolto" },
       {
         name: "description",
-        content:
-          "Frutta e verdura di stagione dai produttori locali, raccolta entro 24 ore e consegnata a casa. Scegli una volta, salti quando vuoi.",
+          content:
+            "Frutta e verdura di stagione dai produttori locali, raccolta entro 24 ore e consegnata a casa.",
       },
       { property: "og:title", content: "KM Zero — La tua spesa settimanale, fresca di raccolto." },
       {
