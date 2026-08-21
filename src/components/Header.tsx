@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, ShoppingBasket, User, MapPin } from "lucide-react";
+import { ShoppingBasket, User, MapPin } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useCart } from "@/lib/cart";
 import { COMUNI_SERVITI, CONFIG_ORDINE } from "@/data/km-zero";
 
@@ -12,6 +11,8 @@ const nav = [
   { to: "/produttori", label: "Produttori" },
   { to: "/come-funziona", label: "Come funziona" },
   { to: "/chi-siamo", label: "Chi siamo" },
+  { to: "/faq", label: "FAQ" },
+  { to: "/contatti", label: "Contatti" },
 ] as const;
 
 function CartButton() {
@@ -32,7 +33,6 @@ function CartButton() {
 }
 
 export function Header() {
-  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -59,18 +59,21 @@ export function Header() {
       </div>
 
       <div
-        className={`container-km flex items-center gap-3 transition-all duration-300 ${
+        className={`container-km flex items-center gap-2 transition-all duration-300 ${
           scrolled ? "h-14" : "h-16 md:h-20"
         }`}
       >
         <Logo />
 
-        <nav aria-label="Navigazione principale" className="ml-8 hidden items-center gap-6 lg:flex">
+        <nav
+          aria-label="Navigazione principale"
+          className="ml-4 flex flex-1 items-center gap-3 overflow-x-auto lg:ml-8 lg:gap-6"
+        >
           {nav.map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className="text-sm font-medium text-foreground/80 transition-colors hover:text-primary"
+              className="shrink-0 text-sm font-medium text-foreground/80 transition-colors hover:text-primary lg:text-base"
               activeProps={{ className: "text-primary font-semibold" }}
             >
               {l.label}
@@ -78,7 +81,7 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-1">
+        <div className="flex items-center gap-1">
           <Button asChild variant="ghost" className="hidden h-11 rounded-full px-3 sm:inline-flex">
             <Link to="/area-personale" aria-label="Area personale">
               <User className="size-5" />
@@ -88,47 +91,9 @@ export function Header() {
 
           <CartButton />
 
-          <Button asChild className="ml-1 hidden h-11 rounded-full sm:inline-flex">
+          <Button asChild className="ml-1 hidden h-11 rounded-full md:inline-flex">
             <Link to="/cassette">Ordina ora</Link>
           </Button>
-
-          <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="size-11 rounded-full lg:hidden" aria-label="Apri il menu">
-                <Menu className="size-5" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[86vw] max-w-sm">
-              <SheetHeader>
-                <SheetTitle className="text-left">
-                  <Logo />
-                </SheetTitle>
-              </SheetHeader>
-              <nav aria-label="Navigazione mobile" className="mt-2 flex flex-col gap-1 px-4">
-                {[
-                  ...nav,
-                  { to: "/faq", label: "FAQ" },
-                  { to: "/contatti", label: "Contatti" },
-                  { to: "/area-personale", label: "Area personale" },
-                ].map((l) => (
-                  <Link
-                    key={l.to}
-                    to={l.to}
-                    onClick={() => setOpen(false)}
-                    className="rounded-xl px-3 py-3 text-base font-medium transition-colors hover:bg-secondary"
-                    activeProps={{ className: "bg-secondary text-primary" }}
-                  >
-                    {l.label}
-                  </Link>
-                ))}
-                <Button asChild className="mt-4 h-12 w-full rounded-full">
-                  <Link to="/cassette" onClick={() => setOpen(false)}>
-                    Ordina ora
-                  </Link>
-                </Button>
-              </nav>
-            </SheetContent>
-          </Sheet>
         </div>
       </div>
     </header>
