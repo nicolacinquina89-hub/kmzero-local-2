@@ -9,7 +9,6 @@ import {
   CONFIG_ORDINE,
   formatData,
   GIORNI_CONSEGNA,
-  getProduttore,
   images,
   prodottiSettimana,
   produttori,
