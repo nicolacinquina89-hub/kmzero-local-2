@@ -171,7 +171,7 @@ export const produttori: Produttore[] = [
     tipologie: ["Verdura"],
     prodotti: ["Pomodori", "Zucchine", "Melanzane", "Erbe aromatiche"],
     metodo: "Coltivazione in pieno campo, raccolta manuale",
-    storiaBreve: "Orticoltura in pieno campo nella valle del Trigno, a pochi chilometri dal mare.",
+    storiaBreve: "Orticoltura in pieno campo nella valle del Trigno, a due passi dal mare.",
     storia: [
       "L'azienda coltiva ortaggi in pieno campo nella valle del Trigno, con una rotazione stagionale che cambia il raccolto ogni poche settimane.",
       "La raccolta è manuale e viene fatta nei giorni che precedono la consegna, in base agli ordini della settimana.",
