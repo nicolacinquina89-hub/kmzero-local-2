@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Sprout, MapPin, Truck, CalendarX2, PackageCheck, SkipForward, Settings2 } from "lucide-react";
+import { Sprout, MapPin, Truck, CalendarX2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CassettaCardCompact } from "@/components/CassettaCardCompact";
 import { NewsletterForm } from "@/components/NewsletterForm";
@@ -44,15 +44,10 @@ const prove = [
 ];
 
 const passaggi = [
-  { titolo: "Scegli la cassetta", testo: "Piccola, Classica o Famiglia: trovi subito quella adatta a te." },
+  { titolo: "Scegli la cassetta", testo: "Piccola, Classica o Famiglia. Puoi anche togliere fino a 2 verdure che non desideri." },
   { titolo: "Raccogliamo e componiamo", testo: "I produttori preparano ciò che è disponibile e di qualità." },
   { titolo: "Ricevi a casa", testo: `Consegna il ${GIORNI_CONSEGNA[0]!.label.toLowerCase()} ${FASCE_ORARIE[0]!.label}.` },
-];
-
-const gestione = [
-  { icon: PackageCheck, titolo: "Ricevi", testo: `La cassetta arriva il ${GIORNI_CONSEGNA[0]!.label.toLowerCase()} ${FASCE_ORARIE[0]!.label}.` },
-  { icon: SkipForward, titolo: "Salta", testo: "Sei via? Salti la consegna in un tocco." },
-  { icon: Settings2, titolo: "Modifica", testo: "Cambi formato o frequenza quando vuoi." },
+  { titolo: "Salta", testo: "Sei via? Salti la consegna in un tocco, senza costi aggiuntivi." },
 ];
 
 function Home() {
@@ -202,7 +197,7 @@ function Home() {
               Ogni settimana, solo quando vuoi. Ricevi automaticamente la tua cassetta e gestisci tutto dall'area personale.
             </p>
           </div>
-          <ol className="mt-8 grid gap-8 md:grid-cols-3">
+          <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {passaggi.map((p, i) => (
               <li key={p.titolo} className="border-t-2 border-primary/25 pt-5">
                 <span className="text-sm font-semibold text-terracotta">0{i + 1}</span>
@@ -211,15 +206,6 @@ function Home() {
               </li>
             ))}
           </ol>
-          <ul className="mt-10 grid gap-6 sm:grid-cols-3">
-            {gestione.map((g) => (
-              <li key={g.titolo} className="border-l-2 border-terracotta/60 pl-5">
-                <g.icon className="size-6 text-terracotta" aria-hidden="true" />
-                <h3 className="mt-3 text-lg">{g.titolo}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{g.testo}</p>
-              </li>
-            ))}
-          </ul>
           <Button asChild variant="outline" className="mt-8 h-12 rounded-full bg-card text-primary hover:text-primary">
             <Link to="/come-funziona">Scopri come funziona</Link>
           </Button>
