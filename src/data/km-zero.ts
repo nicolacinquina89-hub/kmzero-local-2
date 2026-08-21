@@ -58,16 +58,9 @@ export const CAP_SERVITI: { cap: string; comune: string }[] = [
   { cap: "66050", comune: "San Salvo" },
 ];
 
-export const GIORNI_CONSEGNA = [
-  { id: "mer", label: "Mercoledì" },
-  { id: "ven", label: "Venerdì" },
-  { id: "sab", label: "Sabato" },
-];
+export const GIORNI_CONSEGNA = [{ id: "lun", label: "Lunedì" }];
 
-export const FASCE_ORARIE = [
-  { id: "mattina", label: "9:00 – 13:00" },
-  { id: "pomeriggio", label: "15:00 – 19:00" },
-];
+export const FASCE_ORARIE = [{ id: "sera", label: "dalle 17:00" }];
 
 /** Codici promozionali. */
 export const PROMO_CODES: Record<string, { sconto: number; label: string }> = {
@@ -411,24 +404,32 @@ export const formatEuro = (v: number) =>
  * Modificando questi valori cambiano header, homepage, carrello e checkout.
  */
 export const CONFIG_ORDINE = {
-  /** 0 = domenica … 2 = martedì */
-  giornoScadenza: 2,
+  /** 0 = domenica */
+  giornoScadenza: 0,
   oraScadenza: 18,
-  labelScadenza: "martedì alle 18:00",
+  labelScadenza: "domenica alle 18:00",
 } as const;
 
 const GIORNI_SETTIMANA = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
-/** Mercoledì, venerdì, sabato → indici JS. */
-const GIORNI_CONSEGNA_INDEX = [3, 5, 6];
+/** Lunedì → indice JS. */
+const GIORNO_CONSEGNA_INDEX = 1;
 
-/** Prossima data di consegna disponibile, calcolata da una data di riferimento. */
+/**
+ * Prossima consegna: il lunedì successivo, salvo che l'ordine arrivi dopo la
+ * scadenza di domenica alle 18:00 (in quel caso si slitta al lunedì dopo).
+ */
 export function prossimaConsegna(da: Date = new Date()): Date {
+  const oltreScadenza =
+    da.getDay() === CONFIG_ORDINE.giornoScadenza && da.getHours() >= CONFIG_ORDINE.oraScadenza;
   const d = new Date(da);
   d.setHours(0, 0, 0, 0);
-  for (let i = 1; i <= 10; i++) {
+  for (let i = 1; i <= 14; i++) {
     const c = new Date(d);
     c.setDate(d.getDate() + i);
-    if (GIORNI_CONSEGNA_INDEX.includes(c.getDay())) return c;
+    if (c.getDay() === GIORNO_CONSEGNA_INDEX) {
+      if (oltreScadenza) c.setDate(c.getDate() + 7);
+      return c;
+    }
   }
   return d;
 }

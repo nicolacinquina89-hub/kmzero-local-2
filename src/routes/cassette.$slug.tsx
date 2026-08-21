@@ -19,6 +19,7 @@ import {
   getCassetta,
   getFrequenza,
   getProduttore,
+  FASCE_ORARIE,
   GIORNI_CONSEGNA,
   images,
   NOTA_VARIAZIONI,
@@ -392,7 +393,7 @@ function DettaglioCassetta() {
             </p>
             <p className="flex gap-3">
               <Truck className="size-4 shrink-0 text-primary" aria-hidden="true" />
-              Consegna a Vasto e San Salvo il {GIORNI_CONSEGNA.map((g) => g.label.toLowerCase()).join(", ")}.
+              Consegna a Vasto e San Salvo il {GIORNI_CONSEGNA[0]!.label.toLowerCase()} {FASCE_ORARIE[0]!.label}.
             </p>
             <p className="flex gap-3">
               <Snowflake className="size-4 shrink-0 text-primary" aria-hidden="true" />

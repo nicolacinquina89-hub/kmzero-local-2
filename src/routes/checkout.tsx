@@ -223,29 +223,12 @@ function Checkout() {
                   />
                 </div>
 
-                <div className="mt-6 grid gap-6 sm:grid-cols-2">
-                  <fieldset>
-                    <legend className="mb-3 text-sm font-medium">Giorno di consegna</legend>
-                    <RadioGroup value={d.giorno} onValueChange={(v) => set("giorno", v)} className="gap-2">
-                      {GIORNI_CONSEGNA.map((g) => (
-                        <label key={g.id} className="flex cursor-pointer items-center gap-3 rounded-2xl border border-border p-3 text-sm hover:bg-secondary/60">
-                          <RadioGroupItem value={g.id} id={`g-${g.id}`} />
-                          <span>{g.label}</span>
-                        </label>
-                      ))}
-                    </RadioGroup>
-                  </fieldset>
-                  <fieldset>
-                    <legend className="mb-3 text-sm font-medium">Fascia oraria</legend>
-                    <RadioGroup value={d.fascia} onValueChange={(v) => set("fascia", v)} className="gap-2">
-                      {FASCE_ORARIE.map((f) => (
-                        <label key={f.id} className="flex cursor-pointer items-center gap-3 rounded-2xl border border-border p-3 text-sm hover:bg-secondary/60">
-                          <RadioGroupItem value={f.id} id={`f-${f.id}`} />
-                          <span>{f.label}</span>
-                        </label>
-                      ))}
-                    </RadioGroup>
-                  </fieldset>
+                <div className="mt-6 rounded-2xl border border-border bg-secondary/40 p-4 text-sm">
+                  <p className="font-medium">Consegna il {GIORNI_CONSEGNA[0]!.label.toLowerCase()} {FASCE_ORARIE[0]!.label}</p>
+                  <p className="mt-1 text-muted-foreground">
+                    Consegniamo una volta a settimana, il lunedì dalle 17:00 in poi. Gli ordini si chiudono la domenica
+                    alle 18:00.
+                  </p>
                 </div>
               </fieldset>
             )}

@@ -8,6 +8,7 @@ import {
   COMUNI_SERVITI,
   CONFIG_ORDINE,
   formatData,
+  FASCE_ORARIE,
   GIORNI_CONSEGNA,
   images,
   prodottiSettimana,
@@ -83,8 +84,8 @@ function Home() {
             </div>
 
             <p className="mt-5 text-sm text-muted-foreground">
-              Da 16 € · Produttori locali · Consegna{" "}
-              {GIORNI_CONSEGNA.map((g) => g.label.toLowerCase()).join(", ")}
+              Da 16 € · Produttori locali · Consegna il {GIORNI_CONSEGNA[0]!.label.toLowerCase()}{" "}
+              {FASCE_ORARIE[0]!.label}
             </p>
           </div>
 
