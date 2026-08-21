@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Facebook, CreditCard, Truck } from "lucide-react";
+import { CreditCard, Truck } from "lucide-react";
 import { LogoMark } from "@/components/Logo";
 
 const colonne = [
@@ -72,27 +72,10 @@ export function Footer() {
               <CreditCard className="size-4" aria-hidden="true" />
               Carta · PayPal · Contanti alla consegna
             </span>
-            <div className="flex items-center gap-2">
-              <a
-                href="https://instagram.com"
-                aria-label="KM Zero su Instagram"
-                className="rounded-full p-2 transition-colors hover:bg-primary-foreground/10"
-              >
-                <Instagram className="size-4" />
-              </a>
-              <a
-                href="https://facebook.com"
-                aria-label="KM Zero su Facebook"
-                className="rounded-full p-2 transition-colors hover:bg-primary-foreground/10"
-              >
-                <Facebook className="size-4" />
-              </a>
-            </div>
           </div>
         </div>
         <div className="container-km pb-8 text-xs text-primary-foreground/60">
-          © {new Date().getFullYear()} KM Zero. Contenuti dimostrativi: dati aziendali, prezzi e recapiti sono da
-          sostituire con informazioni reali.
+          © {new Date().getFullYear()} KM Zero — Il buono di qui, a casa tua.
         </div>
       </div>
     </footer>
