@@ -176,8 +176,8 @@ function DettaglioCassetta() {
           <p className="mt-4 flex gap-3 rounded-2xl bg-secondary/60 p-4 text-sm">
             <CalendarDays className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
             <span>
-              Prima consegna <strong>{formatData(prima)}</strong>. Ordina entro {CONFIG_ORDINE.labelScadenza}; giorno e
-              fascia oraria si scelgono al checkout.
+              Prima consegna <strong>{formatData(prima)}</strong>. Ordina entro {CONFIG_ORDINE.labelScadenza}: consegna
+              il {GIORNI_CONSEGNA[0]!.label.toLowerCase()} {FASCE_ORARIE[0]!.label}.
             </span>
           </p>
 
