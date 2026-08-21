@@ -39,6 +39,7 @@ function Carrello() {
     discount,
     scontoAbbonamento,
     total,
+    totaleRicorrente,
     setQty,
     setFrequenza,
     setEsclusi,
@@ -93,7 +94,7 @@ function Carrello() {
             </p>
             <Progress value={progresso} className="mt-3 h-2" />
             <p className="mt-2 text-xs text-muted-foreground">
-              Soglia dimostrativa: {formatEuro(FREE_SHIPPING_THRESHOLD)} — facilmente modificabile.
+              Consegna gratuita sopra {formatEuro(FREE_SHIPPING_THRESHOLD)}.
             </p>
           </div>
 
@@ -232,7 +233,6 @@ function Carrello() {
               <ul className="mt-3 divide-y divide-border">
                 {detailedExtras.map(({ item, extra }) => (
                   <li key={item.id} className="flex items-center gap-3 py-3">
-                    <span className="text-2xl" aria-hidden="true">{extra.emoji}</span>
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-medium">{extra.nome}</p>
                       <p className="text-xs text-muted-foreground">
@@ -281,13 +281,6 @@ function Carrello() {
             </div>
           )}
 
-          <div className="rounded-3xl border border-dashed border-border p-5 text-sm text-muted-foreground">
-            Vuoi aggiungere olio, miele, conserve o formaggi?{" "}
-            <Link to="/cassette" className="font-medium text-primary hover:underline">
-              Scegli i prodotti extra
-            </Link>
-            .
-          </div>
         </div>
 
         {/* Riepilogo */}
@@ -299,12 +292,6 @@ function Carrello() {
               <span className="text-muted-foreground">Subtotale</span>
               <span className="font-medium">{formatEuro(subtotal)}</span>
             </div>
-            {scontoAbbonamento > 0 && (
-              <div className="flex justify-between text-terracotta">
-                <span>Sconto consegna ricorrente</span>
-                <span className="font-medium">−{formatEuro(scontoAbbonamento)}</span>
-              </div>
-            )}
             {discount > 0 && (
               <div className="flex justify-between text-terracotta">
                 <span>Sconto {promo}</span>
@@ -320,9 +307,15 @@ function Carrello() {
           <Separator className="my-5" />
 
           <div className="flex items-baseline justify-between">
-            <span className="text-base font-semibold">Totale</span>
+            <span className="text-base font-semibold">Paghi oggi</span>
             <span className="text-2xl font-semibold text-primary">{formatEuro(total)}</span>
           </div>
+          {totaleRicorrente > 0 && (
+            <p className="mt-2 text-sm text-muted-foreground">
+              Dalla seconda consegna <strong className="text-foreground">{formatEuro(totaleRicorrente)}</strong> a
+              consegna (risparmi {formatEuro(scontoAbbonamento)}). Salti o interrompi quando vuoi.
+            </p>
+          )}
 
           <div className="mt-6">
             <Label htmlFor="promo" className="mb-2 flex items-center gap-2 text-sm font-medium">
@@ -372,8 +365,8 @@ function Carrello() {
           </Button>
 
           <p className="mt-4 text-xs text-muted-foreground">
-            Consegna {formatEuro(DELIVERY_FEE)}, gratuita sopra {formatEuro(FREE_SHIPPING_THRESHOLD)}. Valori
-            dimostrativi. Il carrello viene salvato sul tuo dispositivo.
+            Consegna {formatEuro(DELIVERY_FEE)}, gratuita sopra {formatEuro(FREE_SHIPPING_THRESHOLD)}. Il carrello
+            resta salvato sul tuo dispositivo.
           </p>
         </aside>
       </section>
