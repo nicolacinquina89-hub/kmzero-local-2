@@ -22,7 +22,7 @@ import tavolaTerritorio from "@/assets/tavola-territorio.jpg";
 
 const raccoltaSettimana = raccoltaSettimanaAsset.url;
 import ortoDelTrignoAsset from "@/assets/orto-del-trigno.png.asset.json";
-import produttore2 from "@/assets/produttore-2.jpg";
+import fruttetoMarinaAsset from "@/assets/frutteto-marina.png.asset.json";
 import produttore3 from "@/assets/produttore-3.jpg";
 import campiAsset from "@/assets/consegna-km-zero.png.asset.json";
 
@@ -36,7 +36,7 @@ export const images = {
   cassettaClassica,
   cassettaFamiglia,
   produttore1: ortoDelTrignoAsset.url,
-  produttore2,
+  produttore2: fruttetoMarinaAsset.url,
   produttore3,
 };
 
@@ -134,12 +134,12 @@ export type Prodotto = {
 export const prodottiSettimana: Prodotto[] = [
   { id: "pomodori", nome: "Pomodori da insalata", emoji: "🍅", produttoreId: "orto-del-trigno", comune: "San Salvo", distanzaKm: 6 },
   { id: "zucchine", nome: "Zucchine", emoji: "🥒", produttoreId: "orto-del-trigno", comune: "San Salvo", distanzaKm: 6 },
-  { id: "pesche", nome: "Pesche gialle", emoji: "🍑", produttoreId: "frutteto-marina", comune: "Cupello", distanzaKm: 11 },
+  { id: "pesche", nome: "Pesche gialle", emoji: "🍑", produttoreId: "frutteto-marina", comune: "Monteodorisio", distanzaKm: 11 },
   { id: "insalata", nome: "Insalata mista", emoji: "🥬", produttoreId: "campo-alto", comune: "Monteodorisio", distanzaKm: 9 },
   { id: "melanzane", nome: "Melanzane", emoji: "🍆", produttoreId: "orto-del-trigno", comune: "San Salvo", distanzaKm: 6 },
   { id: "peperoni", nome: "Peperoni", emoji: "🫑", produttoreId: "campo-alto", comune: "Monteodorisio", distanzaKm: 9 },
   { id: "cipolle", nome: "Cipolle", emoji: "🧅", produttoreId: "campo-alto", comune: "Monteodorisio", distanzaKm: 9 },
-  { id: "albicocche", nome: "Albicocche", emoji: "🍊", produttoreId: "frutteto-marina", comune: "Cupello", distanzaKm: 11 },
+  { id: "albicocche", nome: "Albicocche", emoji: "🍊", produttoreId: "frutteto-marina", comune: "Monteodorisio", distanzaKm: 11 },
 ];
 
 /* ------------------------------------------------------------- produttori */
@@ -181,17 +181,17 @@ export const produttori: Produttore[] = [
     slug: "frutteto-marina",
     azienda: "Frutteto Marina",
     produttore: "Elisa T.",
-    comune: "Cupello",
+    comune: "Monteodorisio",
     distanzaKm: 11,
     distanzaDa: "Vasto",
     tipologie: ["Frutta"],
     prodotti: ["Pesche", "Albicocche", "Susine", "Mele"],
-    storiaBreve: "Frutteto familiare sulle colline tra Cupello e la costa adriatica.",
+    storiaBreve: "Frutteto familiare sulle colline di Monteodorisio, a due passi dalla costa adriatica.",
     storia: [
       "Un frutteto familiare condotto su poco più di quattro ettari, con varietà scelte per la maturazione scalare durante l'estate.",
       "La frutta viene raccolta a maturazione e non conservata a lungo in cella: per questo la disponibilità cambia di settimana in settimana.",
     ],
-    immagine: produttore2,
+    immagine: fruttetoMarinaAsset.url,
   },
   {
     slug: "campo-alto",
