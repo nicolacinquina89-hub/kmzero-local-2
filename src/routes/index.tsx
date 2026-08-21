@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Frutta e verdura di stagione dai produttori locali, raccolta entro 24 ore e consegnata a casa a Vasto e San Salvo. Scegli una volta, salti o modifichi quando vuoi.",
+          "Frutta e verdura di stagione dai produttori locali, raccolta entro 24 ore e consegnata a casa a Vasto e San Salvo. Scegli una volta, salti quando vuoi.",
       },
       { property: "og:title", content: "KM Zero — La tua spesa settimanale, fresca di raccolto." },
       {
@@ -72,7 +72,7 @@ function Home() {
               Frutta e verdura di stagione dai produttori locali, raccolta entro 24 ore e consegnata a casa a{" "}
               {COMUNI_SERVITI.join(" e ")}.
             </p>
-            <p className="mt-3 text-sm font-medium">Scegli una volta. Salta o modifica quando vuoi.</p>
+            <p className="mt-3 text-sm font-medium">Scegli una volta. Salta quando vuoi.</p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg" className="h-13 rounded-full px-7 text-base">
@@ -217,8 +217,8 @@ function Home() {
         <div className="max-w-2xl">
           <h2 className="text-3xl md:text-4xl">Ogni settimana, solo quando vuoi.</h2>
           <p className="mt-3 text-muted-foreground">
-            Ricevi automaticamente la tua cassetta e gestisci tutto dall'area personale. Puoi saltare una consegna,
-            cambiare giorno o interrompere in qualsiasi momento.
+            Ricevi automaticamente la tua cassetta e gestisci tutto dall'area personale. Puoi saltare una consegna
+            o interrompere in qualsiasi momento.
           </p>
         </div>
         <ul className="mt-8 grid gap-6 sm:grid-cols-3">

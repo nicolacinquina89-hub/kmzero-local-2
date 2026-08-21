@@ -148,7 +148,7 @@ function AreaPersonale() {
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
                 Interfaccia dimostrativa: da qui gestirai la tua consegna settimanale o quindicinale — saltare una
-                settimana, spostare il giorno, cambiare formato o annullare, senza vincoli.
+                settimana, cambiare formato o annullare, senza vincoli.
               </p>
               <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
                 {["Cadenza: ogni settimana", "Prossima consegna: mercoledì, 9:00 – 13:00", "Cassetta Classica × 1"].map(

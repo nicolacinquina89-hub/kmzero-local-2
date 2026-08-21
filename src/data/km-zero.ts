@@ -345,7 +345,7 @@ export const faq: { d: string; r: string }[] = [
   },
   {
     d: "Quali sono i giorni di consegna?",
-    r: "Al momento consegniamo il mercoledì, il venerdì e il sabato, in fascia mattutina (9:00-13:00) o pomeridiana (15:00-19:00). Scegli giorno e fascia durante il checkout.",
+    r: "Al momento consegniamo una volta a settimana, il lunedì dalle 17:00 in poi. Gli ordini si chiudono la domenica alle 18:00.",
   },
   {
     d: "Posso scegliere tutti i prodotti della cassetta?",

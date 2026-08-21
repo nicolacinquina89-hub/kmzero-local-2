@@ -394,7 +394,7 @@ function Checkout() {
               )}
               <p className="mt-4 rounded-2xl bg-secondary/60 p-4 text-xs text-muted-foreground">
                 Consegna ricorrente attiva: ricevi la cassetta con la cadenza scelta, sempre con prodotti raccolti
-                nelle 24 ore precedenti. Puoi saltare, spostare o annullare quando vuoi dall'area personale.
+                nelle 24 ore precedenti. Puoi saltare una consegna o annullare quando vuoi dall'area personale.
               </p>
             </>
           )}
