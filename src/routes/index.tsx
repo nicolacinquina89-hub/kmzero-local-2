@@ -44,15 +44,10 @@ const prove = [
 ];
 
 const passaggi = [
-  { titolo: "Scegli la cassetta", testo: "Piccola, Classica o Famiglia: trovi subito quella adatta a te." },
+  { titolo: "Scegli la cassetta", testo: "Piccola, Classica o Famiglia. Puoi anche togliere fino a 2 verdure che non desideri." },
   { titolo: "Raccogliamo e componiamo", testo: "I produttori preparano ciò che è disponibile e di qualità." },
   { titolo: "Ricevi a casa", testo: `Consegna il ${GIORNI_CONSEGNA[0]!.label.toLowerCase()} ${FASCE_ORARIE[0]!.label}.` },
-];
-
-const gestione = [
-  { icon: PackageCheck, titolo: "Ricevi", testo: `La cassetta arriva il ${GIORNI_CONSEGNA[0]!.label.toLowerCase()} ${FASCE_ORARIE[0]!.label}.` },
-  { icon: SkipForward, titolo: "Salta", testo: "Sei via? Salti la consegna in un tocco." },
-  { icon: Settings2, titolo: "Modifica", testo: "Cambi formato o frequenza quando vuoi." },
+  { titolo: "Salta", testo: "Sei via? Salti la consegna in un tocco, senza costi aggiuntivi." },
 ];
 
 function Home() {
