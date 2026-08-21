@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Separator } from "@/components/ui/separator";
 import { PageHeader } from "@/components/PageHeader";
+import { Logo } from "@/components/Logo";
 import { COMUNI_SERVITI, comuneServito, FASCE_ORARIE, formatEuro, getFrequenza, GIORNI_CONSEGNA } from "@/data/km-zero";
 import { useCart } from "@/lib/cart";
 
@@ -104,6 +105,8 @@ function Checkout() {
 
   if (ordineFatto) {
     return (
+      <>
+      <BarraCheckout />
       <div className="container-km py-20 text-center">
         <CheckCircle2 className="mx-auto size-14 text-primary" aria-hidden="true" />
         <h1 className="mt-6 text-3xl">Ordine confermato</h1>
@@ -115,17 +118,19 @@ function Checkout() {
           <Button asChild className="rounded-full">
             <Link to="/area-personale">Vai all'area personale</Link>
           </Button>
-          <Button asChild variant="outline" className="rounded-full">
+          <Button asChild variant="outline" className="rounded-full text-primary hover:text-primary">
             <Link to="/cassette">Torna alle cassette</Link>
           </Button>
         </div>
       </div>
+      </>
     );
   }
 
   if (detailed.length === 0 && detailedExtras.length === 0) {
     return (
       <>
+        <BarraCheckout />
         <PageHeader title="Checkout" subtitle="Il carrello è vuoto: aggiungi una cassetta per procedere." />
         <div className="container-km py-14 text-center">
           <Button asChild size="lg" className="rounded-full">
@@ -138,6 +143,7 @@ function Checkout() {
 
   return (
     <>
+      <BarraCheckout />
       <PageHeader title="Completa il tuo ordine" subtitle="Pochi passaggi: dati, consegna, pagamento e conferma." />
 
       <section className="container-km grid gap-8 py-10 lg:grid-cols-[1.5fr_1fr] lg:py-14">
@@ -458,6 +464,19 @@ function Field({
         onChange={(e) => onChange(e.target.value)}
         className="h-12 rounded-full px-5"
       />
+    </div>
+  );
+}
+
+function BarraCheckout() {
+  return (
+    <div className="border-b border-border bg-background">
+      <div className="container-km flex h-16 items-center justify-between gap-3">
+        <Logo />
+        <Link to="/carrello" className="text-sm font-medium text-primary hover:underline">
+          Torna al carrello
+        </Link>
+      </div>
     </div>
   );
 }
