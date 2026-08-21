@@ -48,7 +48,7 @@ const sezioni = [
   {
     t: "Come funziona la consegna",
     p: [
-      `Consegniamo il ${GIORNI_CONSEGNA.map((g) => g.label.toLowerCase()).join(", ")}, nella fascia ${FASCE_ORARIE.map((f) => f.label).join(" o ")}. Giorno e fascia si scelgono durante il checkout.`,
+      `Consegniamo una volta a settimana, il ${GIORNI_CONSEGNA[0]!.label.toLowerCase()} ${FASCE_ORARIE[0]!.label}. Gli ordini si chiudono la domenica alle 18:00.`,
       "Prepariamo la cassetta il giorno stesso della consegna. Se non sei in casa puoi indicare nelle note un luogo sicuro o il nominativo di un vicino.",
     ],
   },
