@@ -62,9 +62,13 @@ function Home() {
       {/* HERO */}
       <EditorialSection image={images.heroRaccolta} alt="Un produttore locale tiene una cassetta di verdura appena raccolta nel campo" className="py-10 lg:py-16">
         <p className="text-sm font-semibold tracking-wide text-terracotta uppercase">Il buono di qui, a casa tua.</p>
-        <h1 className="mt-4 text-4xl leading-[1.06] md:text-6xl">La tua spesa settimanale, fresca di raccolto.</h1>
+        <h1 className="mt-4 text-4xl leading-[1.06] md:text-6xl">
+          Il meglio del territorio.
+          <br />
+          Ogni settimana, a casa tua.
+        </h1>
         <p className="mt-5 max-w-xl text-lg text-muted-foreground">
-          Frutta e verdura di stagione dai produttori locali, raccolta entro 24 ore e consegnata a casa.
+          Frutta e verdura di stagione dai produttori locali, raccolta entro 24 ore.
         </p>
         <p className="mt-3 text-sm font-medium">Scegli una volta. Salta quando vuoi.</p>
 
