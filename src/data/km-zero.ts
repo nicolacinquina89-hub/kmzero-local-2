@@ -22,7 +22,7 @@ import tavolaTerritorio from "@/assets/tavola-territorio.jpg";
 import ortoDelTrignoAsset from "@/assets/orto-del-trigno.png.asset.json";
 import produttore2 from "@/assets/produttore-2.jpg";
 import produttore3 from "@/assets/produttore-3.jpg";
-import campiAsset from "@/assets/campo-km-zero.png.asset.json";
+import campiAsset from "@/assets/consegna-km-zero.png.asset.json";
 
 export const images = {
   heroCassetta,
