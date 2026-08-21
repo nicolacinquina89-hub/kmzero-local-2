@@ -8,9 +8,13 @@
  * verificate presso il produttore.
  */
 
-import cassettaPiccola from "@/assets/cassetta-piccola.jpg";
-import cassettaClassica from "@/assets/cassetta-classica.jpg";
-import cassettaFamiglia from "@/assets/cassetta-famiglia.jpg";
+import cassettaPiccolaAsset from "@/assets/cassetta-piccola.png.asset.json";
+import cassettaClassicaAsset from "@/assets/cassetta-classica.png.asset.json";
+import cassettaFamigliaAsset from "@/assets/cassetta-famiglia.png.asset.json";
+
+const cassettaPiccola = cassettaPiccolaAsset.url;
+const cassettaClassica = cassettaClassicaAsset.url;
+const cassettaFamiglia = cassettaFamigliaAsset.url;
 import heroCassetta from "@/assets/hero-cassetta.jpg";
 import heroRaccolta from "@/assets/hero-raccolta.jpg";
 import raccoltaSettimana from "@/assets/raccolta-settimana.jpg";
