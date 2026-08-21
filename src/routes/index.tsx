@@ -70,7 +70,6 @@ function Home() {
         <p className="mt-5 max-w-xl text-lg text-muted-foreground">
           Frutta e verdura di stagione dai produttori locali, raccolta entro 24 ore.
         </p>
-        <p className="mt-3 text-sm font-medium">Scegli una volta. Salta quando vuoi.</p>
 
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
           <Button asChild size="lg" className="h-13 rounded-full px-7 text-base">
