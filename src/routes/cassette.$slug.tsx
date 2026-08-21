@@ -216,7 +216,7 @@ function DettaglioCassetta() {
           <p className="mt-2 text-center text-xs text-muted-foreground">
             {frequenza === "singolo"
               ? "Nessun rinnovo automatico."
-              : "Salti una consegna, cambi giorno o interrompi quando vuoi."}
+              : "Salti una consegna o interrompi quando vuoi."}
           </p>
 
           <Separator className="my-8" />

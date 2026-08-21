@@ -48,7 +48,7 @@ const faqCassette = [
   },
   {
     d: "Posso saltare una consegna?",
-    r: "Sì. Dall'area personale puoi saltare una consegna, cambiare giorno o formato e interrompere quando vuoi.",
+    r: "Sì. Dall'area personale puoi saltare una consegna, cambiare formato e interrompere quando vuoi.",
   },
 ];
 

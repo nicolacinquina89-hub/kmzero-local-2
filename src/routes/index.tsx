@@ -217,8 +217,8 @@ function Home() {
         <div className="max-w-2xl">
           <h2 className="text-3xl md:text-4xl">Ogni settimana, solo quando vuoi.</h2>
           <p className="mt-3 text-muted-foreground">
-            Ricevi automaticamente la tua cassetta e gestisci tutto dall'area personale. Puoi saltare una consegna,
-            cambiare giorno o interrompere in qualsiasi momento.
+            Ricevi automaticamente la tua cassetta e gestisci tutto dall'area personale. Puoi saltare una consegna
+            o interrompere in qualsiasi momento.
           </p>
         </div>
         <ul className="mt-8 grid gap-6 sm:grid-cols-3">
