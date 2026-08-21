@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Frutta e verdura di stagione dai produttori locali, raccolta entro 24 ore e consegnata a casa a Vasto e San Salvo. Scegli una volta, salti o modifichi quando vuoi.",
+          "Frutta e verdura di stagione dai produttori locali, raccolta entro 24 ore e consegnata a casa a Vasto e San Salvo. Scegli una volta, salti quando vuoi.",
       },
       { property: "og:title", content: "KM Zero — La tua spesa settimanale, fresca di raccolto." },
       {
@@ -72,7 +72,7 @@ function Home() {
               Frutta e verdura di stagione dai produttori locali, raccolta entro 24 ore e consegnata a casa a{" "}
               {COMUNI_SERVITI.join(" e ")}.
             </p>
-            <p className="mt-3 text-sm font-medium">Scegli una volta. Salta o modifica quando vuoi.</p>
+            <p className="mt-3 text-sm font-medium">Scegli una volta. Salta quando vuoi.</p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg" className="h-13 rounded-full px-7 text-base">
