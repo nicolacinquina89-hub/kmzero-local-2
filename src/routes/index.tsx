@@ -9,6 +9,7 @@ import {
   COMUNI_SERVITI,
   CONFIG_ORDINE,
   formatData,
+  formatEuro,
   FASCE_ORARIE,
   GIORNI_CONSEGNA,
   images,
