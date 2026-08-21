@@ -30,9 +30,13 @@ type CartContextValue = {
   subtotal: number;
   shipping: number;
   discount: number;
+  /** Risparmio applicato dalla seconda consegna in poi. */
   scontoAbbonamento: number;
   ricorrenti: number;
+  /** Totale da pagare oggi: prima consegna a prezzo pieno. */
   total: number;
+  /** Totale di ogni consegna successiva, sconto ricorrente incluso. */
+  totaleRicorrente: number;
   promo: string | null;
   promoError: string | null;
   ready: boolean;
@@ -181,8 +185,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
     );
     const ricorrenti = detailed.filter((d) => d.item.frequenza !== "singolo").length;
     const discount = promo && PROMO_CODES[promo] ? subtotal * PROMO_CODES[promo].sconto : 0;
-    const base = subtotal - discount - scontoAbbonamento;
+    // La prima consegna è sempre a prezzo pieno: lo sconto ricorrente parte dalla seconda.
+    const base = subtotal - discount;
     const shipping = subtotal === 0 || base >= FREE_SHIPPING_THRESHOLD ? 0 : DELIVERY_FEE;
+    const baseRicorrente = subtotal - scontoAbbonamento;
+    const shippingRicorrente =
+      subtotal === 0 || baseRicorrente >= FREE_SHIPPING_THRESHOLD ? 0 : DELIVERY_FEE;
 
     return {
       items,
@@ -197,6 +205,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       scontoAbbonamento,
       ricorrenti,
       total: base + shipping,
+      totaleRicorrente: ricorrenti > 0 ? baseRicorrente + shippingRicorrente : 0,
       promo,
       promoError,
       ready,
@@ -245,6 +254,7 @@ const EMPTY_CART: CartContextValue = {
   shipping: 0,
   discount: 0,
   scontoAbbonamento: 0,
+  totaleRicorrente: 0,
   ricorrenti: 0,
   total: 0,
   promo: null,

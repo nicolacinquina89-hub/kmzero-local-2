@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Separator } from "@/components/ui/separator";
 import { PageHeader } from "@/components/PageHeader";
+import { Logo } from "@/components/Logo";
 import { COMUNI_SERVITI, comuneServito, FASCE_ORARIE, formatEuro, getFrequenza, GIORNI_CONSEGNA } from "@/data/km-zero";
 import { useCart } from "@/lib/cart";
 
@@ -43,7 +44,7 @@ type Dati = {
 const steps = ["Dati", "Consegna", "Pagamento", "Riepilogo"];
 
 function Checkout() {
-  const { detailed, detailedExtras, subtotal, shipping, discount, scontoAbbonamento, ricorrenti, total, clear } = useCart();
+  const { detailed, detailedExtras, subtotal, shipping, discount, scontoAbbonamento, ricorrenti, total, totaleRicorrente, clear } = useCart();
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
   const [ordineFatto, setOrdineFatto] = useState(false);
@@ -104,6 +105,8 @@ function Checkout() {
 
   if (ordineFatto) {
     return (
+      <>
+      <BarraCheckout />
       <div className="container-km py-20 text-center">
         <CheckCircle2 className="mx-auto size-14 text-primary" aria-hidden="true" />
         <h1 className="mt-6 text-3xl">Ordine confermato</h1>
@@ -115,17 +118,19 @@ function Checkout() {
           <Button asChild className="rounded-full">
             <Link to="/area-personale">Vai all'area personale</Link>
           </Button>
-          <Button asChild variant="outline" className="rounded-full">
+          <Button asChild variant="outline" className="rounded-full text-primary hover:text-primary">
             <Link to="/cassette">Torna alle cassette</Link>
           </Button>
         </div>
       </div>
+      </>
     );
   }
 
   if (detailed.length === 0 && detailedExtras.length === 0) {
     return (
       <>
+        <BarraCheckout />
         <PageHeader title="Checkout" subtitle="Il carrello è vuoto: aggiungi una cassetta per procedere." />
         <div className="container-km py-14 text-center">
           <Button asChild size="lg" className="rounded-full">
@@ -138,6 +143,7 @@ function Checkout() {
 
   return (
     <>
+      <BarraCheckout />
       <PageHeader title="Completa il tuo ordine" subtitle="Pochi passaggi: dati, consegna, pagamento e conferma." />
 
       <section className="container-km grid gap-8 py-10 lg:grid-cols-[1.5fr_1fr] lg:py-14">
@@ -365,9 +371,6 @@ function Checkout() {
             ))}
             {detailedExtras.map(({ item, extra }) => (
               <li key={item.id} className="flex items-center gap-3">
-                <span className="flex size-12 items-center justify-center rounded-xl bg-secondary/70 text-xl" aria-hidden="true">
-                  {extra.emoji}
-                </span>
                 <span className="flex-1">
                   {extra.nome} × {item.qty}
                   <span className="block text-xs text-muted-foreground">{extra.formato} · extra</span>
@@ -382,12 +385,6 @@ function Checkout() {
               <span className="text-muted-foreground">Subtotale</span>
               <span>{formatEuro(subtotal)}</span>
             </div>
-            {scontoAbbonamento > 0 && (
-              <div className="flex justify-between text-terracotta">
-                <span>Sconto consegna ricorrente</span>
-                <span>−{formatEuro(scontoAbbonamento)}</span>
-              </div>
-            )}
             {discount > 0 && (
               <div className="flex justify-between text-terracotta">
                 <span>Sconto</span>
@@ -401,14 +398,22 @@ function Checkout() {
           </div>
           <Separator className="my-5" />
           <div className="flex items-baseline justify-between">
-            <span className="font-semibold">Totale</span>
+            <span className="font-semibold">Paghi oggi</span>
             <span className="text-2xl font-semibold text-primary">{formatEuro(total)}</span>
           </div>
           {ricorrenti > 0 && (
-            <p className="mt-4 rounded-2xl bg-secondary/60 p-4 text-xs text-muted-foreground">
-              Consegna ricorrente attiva: ricevi la cassetta con la cadenza scelta, sempre con prodotti raccolti
-              nelle 24 ore precedenti. Puoi saltare, spostare o annullare quando vuoi dall'area personale.
-            </p>
+            <>
+              {totaleRicorrente > 0 && (
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Dalla seconda consegna <strong className="text-foreground">{formatEuro(totaleRicorrente)}</strong>{" "}
+                  a consegna (risparmi {formatEuro(scontoAbbonamento)}).
+                </p>
+              )}
+              <p className="mt-4 rounded-2xl bg-secondary/60 p-4 text-xs text-muted-foreground">
+                Consegna ricorrente attiva: ricevi la cassetta con la cadenza scelta, sempre con prodotti raccolti
+                nelle 24 ore precedenti. Puoi saltare, spostare o annullare quando vuoi dall'area personale.
+              </p>
+            </>
           )}
         </aside>
       </section>
@@ -459,6 +464,19 @@ function Field({
         onChange={(e) => onChange(e.target.value)}
         className="h-12 rounded-full px-5"
       />
+    </div>
+  );
+}
+
+function BarraCheckout() {
+  return (
+    <div className="border-b border-border bg-background">
+      <div className="container-km flex h-16 items-center justify-between gap-3">
+        <Logo />
+        <Link to="/carrello" className="text-sm font-medium text-primary hover:underline">
+          Torna al carrello
+        </Link>
+      </div>
     </div>
   );
 }

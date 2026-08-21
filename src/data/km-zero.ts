@@ -12,6 +12,9 @@ import cassettaPiccola from "@/assets/cassetta-piccola.jpg";
 import cassettaClassica from "@/assets/cassetta-classica.jpg";
 import cassettaFamiglia from "@/assets/cassetta-famiglia.jpg";
 import heroCassetta from "@/assets/hero-cassetta.jpg";
+import heroRaccolta from "@/assets/hero-raccolta.jpg";
+import raccoltaSettimana from "@/assets/raccolta-settimana.jpg";
+import tavolaTerritorio from "@/assets/tavola-territorio.jpg";
 import ortoDelTrignoAsset from "@/assets/orto-del-trigno.png.asset.json";
 import produttore2 from "@/assets/produttore-2.jpg";
 import produttore3 from "@/assets/produttore-3.jpg";
@@ -19,6 +22,9 @@ import campiAsset from "@/assets/campo-km-zero.png.asset.json";
 
 export const images = {
   heroCassetta,
+  heroRaccolta,
+  raccoltaSettimana,
+  tavolaTerritorio,
   campi: campiAsset.url,
   cassettaPiccola,
   cassettaClassica,
@@ -30,9 +36,9 @@ export const images = {
 
 /* ---------------------------------------------------------------- consegna */
 
-/** Soglia per la consegna gratuita — valore dimostrativo, modificabile. */
+/** Soglia per la consegna gratuita. */
 export const FREE_SHIPPING_THRESHOLD = 45;
-/** Costo di consegna standard — valore dimostrativo, modificabile. */
+/** Costo di consegna standard. */
 export const DELIVERY_FEE = 3.9;
 
 /** Comuni attualmente serviti. Il CAP non basta: 66050 è condiviso da più comuni dell'alto vastese. */
@@ -59,7 +65,7 @@ export const FASCE_ORARIE = [
   { id: "pomeriggio", label: "15:00 – 19:00" },
 ];
 
-/** Codici promozionali dimostrativi. */
+/** Codici promozionali. */
 export const PROMO_CODES: Record<string, { sconto: number; label: string }> = {
   BENVENUTO10: { sconto: 0.1, label: "10% di sconto" },
   VASTO5: { sconto: 0.05, label: "5% di sconto" },
@@ -69,7 +75,7 @@ export const PROMO_CODES: Record<string, { sconto: number; label: string }> = {
 
 export type FrequenzaId = "settimanale" | "quindicinale" | "singolo";
 
-/** Sconti dimostrativi applicati alle consegne ricorrenti. */
+/** Sconti applicati dalla seconda consegna ricorrente. */
 export const SCONTO_SETTIMANALE = 0.1;
 export const SCONTO_QUINDICINALE = 0.05;
 /** Sconto massimo (consegna settimanale), usato nei messaggi promozionali. */
@@ -109,10 +115,9 @@ export const getFrequenza = (id: FrequenzaId) => FREQUENZE.find((f) => f.id === 
 
 /** Promesse chiave della consegna ricorrente. */
 export const PROMESSE_ABBONAMENTO = [
-  "Raccolta entro 24 ore dalla consegna",
-  "Salti, sposti o annulli quando vuoi",
-  "Nessun vincolo e nessuna penale",
-  "Stesso giorno e stessa fascia oraria ogni volta",
+  "Ricevi la cassetta nel giorno che scegli",
+  "Salti una consegna in un tocco",
+  "Cambi giorno, formato o frequenza",
 ];
 
 
@@ -158,7 +163,7 @@ export type Produttore = {
 export const produttori: Produttore[] = [
   {
     slug: "orto-del-trigno",
-    azienda: "Orto del Trigno (nome dimostrativo)",
+    azienda: "Orto del Trigno",
     produttore: "Marco D.",
     comune: "San Salvo",
     distanzaKm: 6,
@@ -170,13 +175,12 @@ export const produttori: Produttore[] = [
     storia: [
       "L'azienda coltiva ortaggi in pieno campo nella valle del Trigno, con una rotazione stagionale che cambia il raccolto ogni poche settimane.",
       "La raccolta è manuale e viene fatta nei giorni che precedono la consegna, in base agli ordini della settimana.",
-      "Contenuto dimostrativo: sostituire con la storia reale dell'azienda dopo il colloquio con il produttore.",
     ],
     immagine: ortoDelTrignoAsset.url,
   },
   {
     slug: "frutteto-marina",
-    azienda: "Frutteto Marina (nome dimostrativo)",
+    azienda: "Frutteto Marina",
     produttore: "Elisa T.",
     comune: "Cupello",
     distanzaKm: 11,
@@ -187,13 +191,12 @@ export const produttori: Produttore[] = [
     storia: [
       "Un frutteto familiare condotto su poco più di quattro ettari, con varietà scelte per la maturazione scalare durante l'estate.",
       "La frutta viene raccolta a maturazione e non conservata a lungo in cella: per questo la disponibilità cambia di settimana in settimana.",
-      "Contenuto dimostrativo: verificare i dati con il produttore prima della pubblicazione.",
     ],
     immagine: produttore2,
   },
   {
     slug: "campo-alto",
-    azienda: "Campo Alto (nome dimostrativo)",
+    azienda: "Campo Alto",
     produttore: "Famiglia R.",
     comune: "Monteodorisio",
     distanzaKm: 9,
@@ -205,7 +208,6 @@ export const produttori: Produttore[] = [
     storia: [
       "Tre generazioni della stessa famiglia lavorano gli stessi terreni, con una parte dedicata alle insalate e una ai legumi da essiccare.",
       "I legumi entreranno nel catalogo KM Zero con l'ampliamento previsto per le prossime stagioni.",
-      "Contenuto dimostrativo: sostituire con testi e fotografie reali.",
     ],
     immagine: produttore3,
   },
@@ -218,7 +220,7 @@ export const getProduttore = (slug: string) => produttori.find((p) => p.slug ===
 export type Cassetta = {
   slug: string;
   nome: string;
-  prezzo: number; // prezzo dimostrativo, modificabile
+  prezzo: number;
   persone: string;
   personeMin: number;
   personeMax: number;
@@ -292,8 +294,9 @@ export type Extra = {
 };
 
 /**
- * Prodotti locali aggiuntivi da inserire nella cassetta.
- * Prezzi e produttori sono DIMOSTRATIVI: da sostituire con dati reali.
+ * Prodotti locali aggiuntivi. NON ancora disponibili al pubblico:
+ * la struttura resta pronta, ma il percorso pubblico è disattivato
+ * tramite EXTRA_DISPONIBILI.
  */
 export const extras: Extra[] = [
   { id: "olio-1l", nome: "Olio extravergine di oliva", formato: "bottiglia 1 L", prezzo: 12.5, emoji: "\u{1FAD2}", categoria: "Dispensa", descrizione: "Frantoio locale, raccolta dell'ultima campagna." },
@@ -317,6 +320,9 @@ export const extras: Extra[] = [
   { id: "pane", nome: "Pane a lievitazione naturale", formato: "pagnotta 1 kg", prezzo: 4.5, emoji: "\u{1F35E}", categoria: "Forno", descrizione: "Sfornato la mattina della consegna." },
   { id: "taralli", nome: "Taralli all'olio", formato: "sacchetto 300 g", prezzo: 3.9, emoji: "\u{1F968}", categoria: "Forno", descrizione: "Impasto semplice, cotti in forno." },
 ];
+
+/** Interruttore unico: quando sarà true gli extra torneranno visibili nel percorso pubblico. */
+export const EXTRA_DISPONIBILI = false;
 
 export const CATEGORIE_EXTRA = ["Dispensa", "Conserve", "Fresco", "Forno", "Cantina"] as const;
 
@@ -370,7 +376,7 @@ export const faq: { d: string; r: string }[] = [
   },
   {
     d: "Quanto costa la consegna?",
-    r: `La consegna ha un costo di ${DELIVERY_FEE.toFixed(2).replace(".", ",")} € ed è gratuita sopra i ${FREE_SHIPPING_THRESHOLD} € di ordine. Valori dimostrativi, da confermare.`,
+    r: `La consegna ha un costo di ${DELIVERY_FEE.toFixed(2).replace(".", ",")} € ed è gratuita sopra i ${FREE_SHIPPING_THRESHOLD} € di ordine.`,
   },
   {
     d: "Posso effettuare un ordine singolo?",
@@ -392,3 +398,89 @@ export const faq: { d: string; r: string }[] = [
 
 export const formatEuro = (v: number) =>
   new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" }).format(v);
+
+
+/* ------------------------------------------------- scadenza e prossime date */
+
+/**
+ * Configurazione unica della scadenza ordine e delle consegne.
+ * Modificando questi valori cambiano header, homepage, carrello e checkout.
+ */
+export const CONFIG_ORDINE = {
+  /** 0 = domenica … 2 = martedì */
+  giornoScadenza: 2,
+  oraScadenza: 18,
+  labelScadenza: "martedì alle 18:00",
+} as const;
+
+const GIORNI_SETTIMANA = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+/** Mercoledì, venerdì, sabato → indici JS. */
+const GIORNI_CONSEGNA_INDEX = [3, 5, 6];
+
+/** Prossima data di consegna disponibile, calcolata da una data di riferimento. */
+export function prossimaConsegna(da: Date = new Date()): Date {
+  const d = new Date(da);
+  d.setHours(0, 0, 0, 0);
+  for (let i = 1; i <= 10; i++) {
+    const c = new Date(d);
+    c.setDate(d.getDate() + i);
+    if (GIORNI_CONSEGNA_INDEX.includes(c.getDay())) return c;
+  }
+  return d;
+}
+
+export const formatData = (d: Date) =>
+  `${GIORNI_SETTIMANA[d.getDay()]} ${d.getDate()} ${
+    ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"][d.getMonth()]
+  }`;
+
+/** Data della consegna successiva, in base alla frequenza scelta. */
+export function consegnaSuccessiva(prima: Date, frequenza: FrequenzaId): Date | null {
+  if (frequenza === "singolo") return null;
+  const d = new Date(prima);
+  d.setDate(d.getDate() + (frequenza === "settimanale" ? 7 : 14));
+  return d;
+}
+
+/* ------------------------------------------------------------------ prezzi */
+
+export type Prezzi = {
+  /** Prezzo della prima consegna: sempre pieno. */
+  oggi: number;
+  /** Prezzo dalla seconda consegna (uguale a oggi per l'ordine singolo). */
+  successive: number;
+  sconto: number;
+  ricorrente: boolean;
+};
+
+/** Fonte unica dei prezzi: prima consegna a prezzo pieno, sconto dalla seconda. */
+export function calcolaPrezzi(prezzo: number, frequenza: FrequenzaId): Prezzi {
+  const sconto = getFrequenza(frequenza).sconto;
+  return {
+    oggi: prezzo,
+    successive: Math.round(prezzo * (1 - sconto) * 100) / 100,
+    sconto,
+    ricorrente: frequenza !== "singolo",
+  };
+}
+
+/* -------------------------------------------------------------- recensioni */
+
+export type Recensione = {
+  nome: string;
+  comune: string;
+  testo: string;
+  valutazione: number;
+  foto?: string;
+};
+
+/**
+ * Recensioni reali dei clienti. Nessun contenuto inventato:
+ * la sezione in homepage compare solo quando l'array non è vuoto.
+ */
+export const recensioni: Recensione[] = [];
+
+/** Metriche reali del servizio: valorizzare solo con numeri verificati. */
+export const metriche: { cassetteConsegnate?: number; produttoriCoinvolti?: number } = {
+  produttoriCoinvolti: produttori.length,
+};

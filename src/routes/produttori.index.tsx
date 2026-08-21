@@ -143,8 +143,7 @@ function ProduttoriPage() {
         )}
 
         <p className="mt-8 text-sm text-muted-foreground">
-          Nomi aziendali, distanze e storie sono contenuti dimostrativi da sostituire con dati reali e verificati.
-          Le certificazioni vengono indicate solo quando documentate dal produttore.
+          Indichiamo le certificazioni solo quando sono documentate dal produttore.
         </p>
       </section>
     </>

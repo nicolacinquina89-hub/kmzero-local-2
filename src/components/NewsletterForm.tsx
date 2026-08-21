@@ -12,7 +12,7 @@ export function NewsletterForm() {
   if (fatto) {
     return (
       <p className="rounded-full bg-card px-5 py-3 text-sm font-medium text-primary" role="status">
-        Iscrizione registrata. Grazie per essere vicino al territorio.
+        Iscrizione registrata: ogni lunedì ti scriviamo cosa raccogliamo.
       </p>
     );
   }
@@ -45,7 +45,7 @@ export function NewsletterForm() {
         className="h-12 flex-1 rounded-full bg-background px-5 text-base"
       />
       <Button type="submit" disabled={loading} className="h-12 rounded-full px-6 text-base">
-        {loading ? "Invio…" : "Iscrivimi"}
+        {loading ? "Invio…" : "Avvisami ogni lunedì"}
       </Button>
     </form>
   );
