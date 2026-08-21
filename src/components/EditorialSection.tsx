@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 
 interface EditorialSectionProps {
+  id?: string;
   image: string;
   alt: string;
   reverse?: boolean;
@@ -8,9 +9,9 @@ interface EditorialSectionProps {
   children: React.ReactNode;
 }
 
-export function EditorialSection({ image, alt, reverse = false, className, children }: EditorialSectionProps) {
+export function EditorialSection({ id, image, alt, reverse = false, className, children }: EditorialSectionProps) {
   return (
-    <section className={cn("bg-secondary/50 py-14 md:py-20", className)}>
+    <section id={id} className={cn("bg-secondary/50 py-14 md:py-20", className)}>
       <div
         className={cn(
           "container-km grid items-center gap-10",
