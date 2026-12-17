@@ -1,39 +1,29 @@
 import { Link } from "@tanstack/react-router";
-import { Users, Weight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { PrezzoRicorrente } from "@/components/PrezzoRicorrente";
-import type { Cassetta } from "@/data/km-zero";
+import { Users, Weight, ArrowRight } from "lucide-react";
+import { calcolaPrezzi, formatEuro, type Cassetta } from "@/data/km-zero";
 
-/** Card cassetta essenziale: foto, nome, persone, peso, prezzo, una sola CTA. */
+/**
+ * Cassetta come cassetta di legno al banco: targhetta a stampino, cartello del
+ * prezzo in giallo, e un pannello di carta con contenuto e risparmio.
+ */
 export function CassettaCardCompact({ cassetta }: { cassetta: Cassetta }) {
   const nomeBreve = cassetta.nome.replace("Cassetta ", "");
+  const p = calcolaPrezzi(cassetta.prezzo, "settimanale");
+  const anteprima = cassetta.contenuto.slice(0, 4).join(" · ");
 
   return (
-    <article
-      className={`group relative flex flex-col overflow-hidden rounded-2xl bg-card transition-transform duration-300 hover:-translate-y-1 ${
-        cassetta.evidenza ? "ring-2 ring-terracotta" : "ring-1 ring-border"
-      }`}
-    >
-      <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
-        <img
-          src={cassetta.immagine}
-          alt={`${cassetta.nome} con frutta e verdura di stagione appena raccolta`}
-          loading="lazy"
-          width={1200}
-          height={900}
-          className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-        />
-        {cassetta.evidenza && (
-          <span className="absolute top-3 left-3 rounded-full bg-terracotta px-3 py-1 text-xs font-semibold text-terracotta-foreground">
-            {cassetta.evidenza}
-          </span>
-        )}
+    <article className="mkt-crate flex flex-col p-4 pt-6 sm:p-5 sm:pt-7">
+      <div className="flex items-start justify-between gap-3">
+        <span className="mkt-plate px-3 py-1.5 text-sm">{nomeBreve}</span>
+        <span className="mkt-price text-xl">{formatEuro(cassetta.prezzo)}</span>
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-xl text-foreground">{cassetta.nome}</h3>
+      {cassetta.evidenza && (
+        <span className="mkt-offerta mt-3 self-start text-sm">{cassetta.evidenza}</span>
+      )}
 
-        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
+      <div className="mt-4 flex flex-1 flex-col rounded-xl bg-cream p-4 text-mkt-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.55)]">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-mkt-ink/75">
           <span className="flex items-center gap-1.5">
             <Users className="size-4 shrink-0" aria-hidden="true" /> {cassetta.persone}
           </span>
@@ -42,13 +32,28 @@ export function CassettaCardCompact({ cassetta }: { cassetta: Cassetta }) {
           </span>
         </div>
 
-        <PrezzoRicorrente prezzo={cassetta.prezzo} compatto className="mt-4" />
+        {anteprima && (
+          <p className="mt-3 text-sm leading-relaxed text-mkt-ink/80">
+            Questa settimana: {anteprima}…
+          </p>
+        )}
 
-        <Button asChild className="mt-5 h-12 w-full rounded-full">
-          <Link to="/cassette/$slug" params={{ slug: cassetta.slug }}>
-            Scegli la {nomeBreve}
-          </Link>
-        </Button>
+        {p.ricorrente && (
+          <p className="mt-3 text-sm text-mkt-ink/80">
+            Dalla 2ª consegna{" "}
+            <strong className="text-mkt-green-deep">{formatEuro(p.successive)}</strong>{" "}
+            <span className="text-mkt-ink/60">(−{Math.round(p.sconto * 100)}%)</span>
+          </p>
+        )}
+
+        <Link
+          to="/cassette/$slug"
+          params={{ slug: cassetta.slug }}
+          className="mkt-btn mkt-btn-sun mt-4 w-full"
+        >
+          Scegli la {nomeBreve}
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </Link>
       </div>
     </article>
   );

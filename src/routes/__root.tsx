@@ -8,7 +8,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -97,7 +97,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "it_IT" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#3F5A3C" },
+      { name: "theme-color", content: "#2f6b3a" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -106,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap",
       },
     ],
   }),
@@ -136,6 +136,17 @@ function RootComponent() {
   // Checkout senza distrazioni: niente navigazione né footer.
   const chrome = !pathname.startsWith("/checkout");
 
+  // Su mobile il toast (es. "aggiunta al carrello" con azione "Vai al carrello")
+  // sta in basso, a portata di pollice; su desktop resta in alto.
+  const [toastPosition, setToastPosition] = useState<"top-center" | "bottom-center">("top-center");
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const sync = () => setToastPosition(mq.matches ? "bottom-center" : "top-center");
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <CartProvider>
@@ -153,7 +164,7 @@ function RootComponent() {
           </main>
           {chrome && <Footer />}
         </div>
-        <Toaster position="top-center" />
+        <Toaster position={toastPosition} />
       </CartProvider>
     </QueryClientProvider>
   );

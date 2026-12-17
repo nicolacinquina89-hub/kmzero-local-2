@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T00:00:00Z",
+  "title": "Design System: KM Zero",
+  "extensions": {
+    "colorMeta": {
+      "mkt-red": { "role": "tertiary", "displayName": "Awning Red", "canonical": "#d23b2e", "tonalRamp": ["#2a0b07", "#4f130d", "#7a1d14", "#a5281f", "#d23b2e", "#e06a5f", "#eca198", "#f8dcd7"] },
+      "mkt-green": { "role": "primary", "displayName": "Market Green", "canonical": "#2f6b3a", "tonalRamp": ["#0d1f12", "#15351f", "#1e4a28", "#2f6b3a", "#3f8a4d", "#6fb07a", "#a4cfab", "#dcecdf"] },
+      "mkt-sun": { "role": "secondary", "displayName": "Sun Yellow", "canonical": "#f2b01e", "tonalRamp": ["#3a2a04", "#705208", "#a6790b", "#d6930a", "#f2b01e", "#f6c44f", "#fadc8e", "#fdf0cf"] },
+      "mkt-wood": { "role": "neutral", "displayName": "Crate Wood", "canonical": "#8a5a33", "tonalRamp": ["#2b1a0c", "#432813", "#603c20", "#8a5a33", "#bd9161", "#d2b08c", "#e4cfb7", "#f3e8da"] },
+      "mkt-paper": { "role": "neutral", "displayName": "Market Paper", "canonical": "#f1e7cd", "tonalRamp": ["#3a3320", "#6b5f3c", "#9c8c5c", "#c7b784", "#e2d3a6", "#f1e7cd", "#f7f0dd", "#fbf6e7"] },
+      "mkt-ink": { "role": "neutral", "displayName": "Market Ink", "canonical": "#231a12", "tonalRamp": ["#120d08", "#231a12", "#3c2d1b", "#5a452c", "#6b5536", "#8a714c", "#b3a07e", "#ddd3bd"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero H1 only; mixes a Caveat line in Awning Red." },
+      "headline": { "displayName": "Headline", "purpose": "Section H2s, often with a mkt-brush red underline." },
+      "title": { "displayName": "Title", "purpose": "Card and step H3s." },
+      "body": { "displayName": "Body", "purpose": "Paragraph copy, usually 75-80% ink opacity, constrained measure." },
+      "label": { "displayName": "Label", "purpose": "Uppercase stencil plates, micro-headings, footer column heads." },
+      "hand": { "displayName": "Script", "purpose": "Caveat marker: prices, offers, tallies, step numerals, captions." }
+    },
+    "shadows": [
+      { "name": "soft", "value": "0 2px 10px -3px rgba(45,28,12,0.14)", "purpose": "Resting lift for signs, tags, awning band." },
+      { "name": "card", "value": "0 16px 34px -20px rgba(45,28,12,0.42)", "purpose": "Default crate and button resting shadow." },
+      { "name": "lift", "value": "0 24px 48px -22px rgba(45,28,12,0.5)", "purpose": "Crate-hover and button-hover elevation." }
+    ],
+    "motion": [
+      { "name": "ease-market", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Signature easing for every lift, press, and hero entrance." },
+      { "name": "drop", "value": "mkt-drop 0.6s both", "purpose": "Awning descends into place on hero load." },
+      { "name": "rise", "value": "mkt-rise 0.7s both, staggered 0.12s/0.24s/0.36s", "purpose": "Hero columns rise in sequence; disabled under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "container-max", "value": "80rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (Sun)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action colour; every main CTA ('Scegli la tua cassetta').",
+      "html": "<button class=\"ds-btn-sun\">Scegli la tua cassetta <svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-sun { display:inline-flex; align-items:center; justify-content:center; gap:0.55rem; font-family:'Hanken Grotesk',sans-serif; font-weight:600; font-size:1.02rem; line-height:1; border-radius:999px; padding:0.95rem 1.6rem; background:#f2b01e; color:#231a12; border:2px solid #d6930a; box-shadow:0 16px 34px -20px rgba(45,28,12,0.42); cursor:pointer; transition:transform .2s cubic-bezier(.16,1,.3,1), box-shadow .2s ease, background-color .2s ease; } .ds-btn-sun:hover { background:#ffc02f; transform:translateY(-2px); box-shadow:0 24px 48px -22px rgba(45,28,12,0.5); } .ds-btn-sun:active { transform:translateY(1px); } .ds-btn-sun:focus-visible { outline:2px solid #2f6b3a; outline-offset:2px; }"
+    },
+    {
+      "name": "Secondary Button (Green)",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Contextual CTA on paper ('Prenota questa raccolta').",
+      "html": "<button class=\"ds-btn-green\">Prenota questa raccolta</button>",
+      "css": ".ds-btn-green { display:inline-flex; align-items:center; justify-content:center; gap:0.55rem; font-family:'Hanken Grotesk',sans-serif; font-weight:600; font-size:1.02rem; line-height:1; border-radius:999px; padding:0.95rem 1.6rem; background:#2f6b3a; color:#fbf6e7; border:2px solid #1e4a28; box-shadow:0 16px 34px -20px rgba(45,28,12,0.42); cursor:pointer; transition:transform .2s cubic-bezier(.16,1,.3,1), box-shadow .2s ease, background-color .2s ease; } .ds-btn-green:hover { background:#357b43; transform:translateY(-2px); box-shadow:0 24px 48px -22px rgba(45,28,12,0.5); } .ds-btn-green:active { transform:translateY(1px); }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Tertiary/ghost action ('Conosci chi coltiva').",
+      "html": "<button class=\"ds-btn-outline\">Conosci chi coltiva</button>",
+      "css": ".ds-btn-outline { display:inline-flex; align-items:center; justify-content:center; gap:0.55rem; font-family:'Hanken Grotesk',sans-serif; font-weight:600; font-size:1.02rem; line-height:1; border-radius:999px; padding:0.95rem 1.6rem; background:#fbf6e7; color:#1e4a28; border:2px solid #2f6b3a; cursor:pointer; transition:transform .2s cubic-bezier(.16,1,.3,1), background-color .2s ease; } .ds-btn-outline:hover { background:#fff; transform:translateY(-2px); }"
+    },
+    {
+      "name": "Crate (Cassetta)",
+      "kind": "card",
+      "refersTo": "crate",
+      "description": "Signature wooden container that holds box formats, photos, and copy; lifts on hover.",
+      "html": "<article class=\"ds-crate\"><div class=\"ds-crate-row\"><span class=\"ds-plate\">CLASSICA</span><span class=\"ds-price\">13,99 &euro;</span></div><div class=\"ds-paper-panel\">Questa settimana</div></article>",
+      "css": ".ds-crate { position:relative; padding:1rem 1rem 1rem; padding-top:1.5rem; border:3px solid #603c20; border-radius:calc(0.8rem + 2px); background:repeating-linear-gradient(90deg, rgba(74,42,18,0.17) 0 2px, transparent 2px 11px), repeating-linear-gradient(90deg, rgba(60,34,14,0.32) 0 3px, transparent 3px, transparent 33.333%), linear-gradient(160deg,#bd9161,#8a5a33 55%,#603c20); box-shadow:0 16px 34px -20px rgba(45,28,12,0.42), inset 0 2px 0 rgba(255,255,255,0.14), inset 0 -4px 8px rgba(60,34,14,0.32); transition:transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s cubic-bezier(.16,1,.3,1); } .ds-crate:hover { transform:translateY(-6px); box-shadow:0 24px 48px -22px rgba(45,28,12,0.5), inset 0 2px 0 rgba(255,255,255,0.14), inset 0 -4px 8px rgba(60,34,14,0.32); } .ds-crate::before { content:''; position:absolute; inset:7px 9px auto 9px; height:9px; border-radius:999px; background:linear-gradient(180deg, rgba(60,34,14,0.7), rgba(189,145,97,0.25)); box-shadow:0 1px 0 rgba(255,255,255,0.18); opacity:.85; } .ds-crate-row { display:flex; align-items:flex-start; justify-content:space-between; gap:0.75rem; } .ds-plate { font-family:'Bricolage Grotesque',sans-serif; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#231a12; background:#fbf6e7; border:2px solid #603c20; border-radius:6px; box-shadow:inset 0 0 0 2px #fbf6e7, inset 0 0 0 3px rgba(96,60,32,0.25); padding:0.375rem 0.75rem; } .ds-price { display:inline-flex; align-items:baseline; font-family:'Caveat',cursive; font-weight:700; font-size:1.7rem; color:#231a12; background:#f2b01e; border:2px solid #d6930a; padding:0.35rem 0.9rem 0.3rem; border-radius:4px; transform:rotate(-2deg); box-shadow:0 2px 10px -3px rgba(45,28,12,0.14); } .ds-paper-panel { margin-top:1rem; border:2px solid #603c20; border-radius:0.6rem; background:#fbf6e7; padding:1rem; font-family:'Bricolage Grotesque',sans-serif; font-size:0.75rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#1e4a28; }"
+    },
+    {
+      "name": "Price Sign (Cartello)",
+      "kind": "custom",
+      "refersTo": "price-sign",
+      "description": "Hand-painted yellow price tag with punched hole; every price on the site uses it.",
+      "html": "<span class=\"ds-pricesign\">9,99 &euro;</span>",
+      "css": ".ds-pricesign { position:relative; display:inline-flex; align-items:baseline; gap:0.2em; font-family:'Caveat',cursive; font-weight:700; font-size:1.7rem; color:#231a12; background:#f2b01e; border:2px solid #d6930a; padding:0.35rem 0.9rem 0.3rem; border-radius:4px; transform:rotate(-2deg); box-shadow:0 2px 10px -3px rgba(45,28,12,0.14); } .ds-pricesign::before { content:''; position:absolute; top:50%; left:-9px; width:12px; height:12px; transform:translateY(-50%); background:#f1e7cd; border:2px solid #d6930a; border-radius:999px; }"
+    },
+    {
+      "name": "Paper Tag (Prodotto / Produttore)",
+      "kind": "chip",
+      "refersTo": "paper-tag",
+      "description": "Paper chip carrying producer name, town, and real distance.",
+      "html": "<span class=\"ds-tag\"><svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"#2f6b3a\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg><span class=\"ds-tag-name\">Zucchine</span><span class=\"ds-tag-meta\">San Salvo &middot; 6 km</span></span>",
+      "css": ".ds-tag { display:inline-flex; align-items:center; gap:0.4rem; background:#fbf6e7; border:1.5px solid #8a5a33; color:#231a12; border-radius:7px; padding:0.35rem 0.7rem; box-shadow:0 2px 10px -3px rgba(45,28,12,0.14); font-family:'Hanken Grotesk',sans-serif; font-size:0.875rem; } .ds-tag-name { font-weight:600; } .ds-tag-meta { color:rgba(35,26,18,0.7); }"
+    },
+    {
+      "name": "Offerta Burst",
+      "kind": "chip",
+      "refersTo": "crate",
+      "description": "Tilted sun-yellow flag pinned to a crate ('La piu scelta').",
+      "html": "<span class=\"ds-offerta\">La pi&ugrave; scelta</span>",
+      "css": ".ds-offerta { display:inline-block; font-family:'Caveat',cursive; font-weight:700; color:#231a12; background:#f2b01e; border:2px solid #d6930a; padding:0.25rem 0.75rem; border-radius:999px; transform:rotate(4deg); box-shadow:0 2px 10px -3px rgba(45,28,12,0.14); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Il Banco del Mercato (The Market Stall)",
+    "overview": "KM Zero is the weekly produce stall of Vasto and San Salvo rebuilt as a webpage - a banco, not a farm-to-table brochure. The whole system is assembled from three physical market props: a red-and-white scalloped awning (tenda) that caps the hero and major breaks, wooden crates (cassette) that physically hold the box formats and photography, and hand-painted sign-yellow price tags lettered in a marker script. These props carry the identity; the warm market paper behind them is only the reading substrate, never the brand. The tone is warm, tactile, and confidently un-corporate: fields of saturated colour do the work, separated by calm paper. It refuses the generic made-with-AI look, the farm-to-table cliche of cream ground plus elegant serif (the incumbent look this world replaced), and the slick corporate style of national box-delivery brands. Legibility outranks cleverness, because the primary visitor is a cautious, non-expert shopper on a phone.",
+    "keyCharacteristics": [
+      "Red scalloped awning + wooden crates + hand-lettered yellow price signs as the irreducible signature.",
+      "Saturated colour fields (red / green / wood) carried on warm market paper - paper is substrate, never identity.",
+      "Three-voice type: grotesque display, grotesque body, Caveat marker script for every price and flourish.",
+      "Role-locked colour: green = trust, yellow = price/action, red = awning/identity, wood = containers.",
+      "Tactile depth - crates lift on hover, signs sit at a hand-pinned tilt - with one authored hero entrance."
+    ],
+    "rules": [
+      { "name": "The Paper-Is-Substrate Rule", "body": "Warm paper is only the ground you read on. It never carries the brand - identity lives in the red awning, the wood crates, and the yellow signs. If a screen reads as 'cream background with elegant type,' the world has failed.", "section": "colors" },
+      { "name": "The Role-Lock Rule", "body": "Each hue owns one job: green = trust/role, sun-yellow = price and primary action, red = awning/identity flourish, wood = containers. Never paint a price green or a CTA red.", "section": "colors" },
+      { "name": "The Marker-For-Money Rule", "body": "Caveat is the hand of the market painter: use it for prices, offers, tallies, and short painted flourishes - never for body copy or UI labels. Every price on the site is Caveat on sun-yellow.", "section": "typography" },
+      { "name": "The Tight-Display Rule", "body": "Display and headline type is always set tight (-0.02em, line-height ~1.04) and heavy (700); this is the sign-painter weight, not an elegant serif.", "section": "typography" },
+      { "name": "The Warm-Shadow Rule", "body": "Every shadow is tinted with ink-brown rgba(45,28,12,...). A cool grey or pure-black shadow is foreign to this world.", "section": "elevation" },
+      { "name": "The Lift-On-Touch Rule", "body": "Crates and buttons rest with Card shadow and rise to Lift shadow with a -6px/-2px translate on hover (eased cubic-bezier(0.16,1,0.3,1)); it is the only interactive elevation change, and it is disabled under prefers-reduced-motion.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do build every surface from the three props - awning, wood crate, yellow sign - so it is recognisable with the copy removed.",
+      "Do letter every price, offer, and tally in Caveat on sun-yellow (the Marker-For-Money Rule).",
+      "Do keep colour role-locked: green = trust, yellow = price/action, red = awning/identity, wood = containers.",
+      "Do tint every shadow ink-brown rgba(45,28,12,...) and rest crates/buttons on Card shadow, lifting to Lift on hover.",
+      "Do author mobile-first with large, high-contrast type and generous tap targets; paper is the calm substrate between saturated fields.",
+      "Do keep the one authored hero entrance (awning drop, staggered rises on cubic-bezier(0.16,1,0.3,1)) and honour prefers-reduced-motion."
+    ],
+    "donts": [
+      "Don't let paper become the identity - no 'cream ground + elegant serif' farm-to-table look (this world was built to replace exactly that).",
+      "Don't set display or body type in a serif; Fraunces and all serifs are retired here.",
+      "Don't use Caveat for body copy, UI labels, or navigation - only for money and short painted flourishes.",
+      "Don't introduce cool-grey, pure-black, or hard offset shadows; this world has no neobrutalist drop-shadows.",
+      "Don't fabricate proof - producer names, prices, distances, and reviews are placeholder; the reviews section renders only when real reviews exist."
+    ]
+  }
+}

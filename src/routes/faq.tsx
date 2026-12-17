@@ -38,7 +38,6 @@ function FaqPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Assistenza"
         title="Domande frequenti"
         subtitle="Le risposte alle domande che riceviamo più spesso su cassette, consegna e provenienza dei prodotti."
       />

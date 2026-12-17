@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ShoppingBasket, User, MapPin, Menu } from "lucide-react";
+import { ShoppingBasket, User, Menu } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,7 +12,6 @@ import {
   SheetClose,
 } from "@/components/ui/sheet";
 import { useCart } from "@/lib/cart";
-import { COMUNI_SERVITI, CONFIG_ORDINE } from "@/data/km-zero";
 
 const nav = [
   { to: "/cassette", label: "Cassette" },
@@ -51,21 +50,7 @@ export function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur">
-      <div
-        className={`overflow-hidden bg-primary text-primary-foreground transition-all duration-300 ${
-          scrolled ? "max-h-0 opacity-0" : "max-h-16 opacity-100"
-        }`}
-      >
-        <p className="container-km flex items-center justify-center gap-2 py-2 text-center text-xs sm:text-sm">
-          <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
-          <span>
-            Consegniamo a {COMUNI_SERVITI.join(" e ")} · Ordina entro {CONFIG_ORDINE.labelScadenza} per la prossima
-            consegna
-          </span>
-        </p>
-      </div>
-
+    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur">
       <div
         className={`container-km flex items-center gap-2 transition-all duration-300 ${
           scrolled ? "h-14" : "h-16 md:h-20"
@@ -104,7 +89,7 @@ export function Header() {
           </SheetTrigger>
           <SheetContent side="right" className="w-3/4 max-w-xs">
             <SheetHeader>
-              <SheetTitle className="text-left font-heading text-xl">Menu</SheetTitle>
+              <SheetTitle className="text-left font-display text-xl">Menu</SheetTitle>
             </SheetHeader>
             <nav aria-label="Navigazione mobile" className="mt-8 flex flex-col gap-2">
               {nav.map((l) => (
@@ -119,7 +104,20 @@ export function Header() {
                 </SheetClose>
               ))}
               <SheetClose asChild>
-                <Button asChild className="mt-4 h-12 w-full rounded-full">
+                <Link
+                  to="/area-personale"
+                  className="mt-2 flex items-center gap-2 rounded-xl border-t border-border px-3 pt-4 pb-3 text-base font-medium text-foreground/80 transition-colors hover:text-primary"
+                  activeProps={{ className: "text-primary font-semibold" }}
+                >
+                  <User className="size-5" aria-hidden="true" />
+                  Area personale
+                </Link>
+              </SheetClose>
+              <SheetClose asChild>
+                <Button
+                  asChild
+                  className="mt-4 h-12 w-full rounded-full border-2 border-mkt-sun-deep !bg-mkt-sun !text-mkt-ink hover:!bg-[#ffc02f]"
+                >
                   <Link to="/cassette">Ordina ora</Link>
                 </Button>
               </SheetClose>
@@ -137,11 +135,16 @@ export function Header() {
 
           <CartButton />
 
-          <Button asChild className="ml-1 hidden h-11 rounded-full md:inline-flex">
+          <Button
+            asChild
+            className="ml-1 hidden h-11 rounded-full border-2 border-mkt-sun-deep !bg-mkt-sun !text-mkt-ink shadow-[var(--shadow-card)] hover:!bg-[#ffc02f] md:inline-flex"
+          >
             <Link to="/cassette">Ordina ora</Link>
           </Button>
         </div>
       </div>
+
+      <div className="mkt-awning h-1.5" aria-hidden="true" />
     </header>
   );
 }

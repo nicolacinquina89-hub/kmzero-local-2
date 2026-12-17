@@ -8,22 +8,18 @@
  * verificate presso il produttore.
  */
 
-import cassettaPiccolaAsset from "@/assets/cassetta-piccola.png.asset.json";
-import cassettaClassicaAsset from "@/assets/cassetta-classica.png.asset.json";
-import cassettaFamigliaAsset from "@/assets/cassetta-famiglia.png.asset.json";
-
-const cassettaPiccola = cassettaPiccolaAsset.url;
-const cassettaClassica = cassettaClassicaAsset.url;
-const cassettaFamiglia = cassettaFamigliaAsset.url;
+import cassettaPiccola from "@/assets/cassetta-piccola.png";
+import cassettaClassica from "@/assets/cassetta-classica.png";
+import cassettaFamiglia from "@/assets/cassetta-famiglia.webp";
 import heroCassetta from "@/assets/hero-cassetta.jpg";
 import heroRaccolta from "@/assets/hero-raccolta.jpg";
 import raccoltaSettimanaAsset from "@/assets/raccolta-settimana.png.asset.json";
 import tavolaTerritorio from "@/assets/tavola-territorio.jpg";
 
 const raccoltaSettimana = raccoltaSettimanaAsset.url;
-import ortoDelTrignoAsset from "@/assets/orto-del-trigno.png.asset.json";
-import fruttetoMarinaAsset from "@/assets/frutteto-marina.png.asset.json";
-import cynaraAsset from "@/assets/cynara.png.asset.json";
+import ortoDelTrigno from "@/assets/orto-del-trigno.png";
+import fruttetoMarina from "@/assets/frutteto-marina.png";
+import cynara from "@/assets/cynara.png";
 import produttore3 from "@/assets/produttore-3.jpg";
 import campiAsset from "@/assets/consegna-km-zero.png.asset.json";
 
@@ -36,8 +32,8 @@ export const images = {
   cassettaPiccola,
   cassettaClassica,
   cassettaFamiglia,
-  produttore1: ortoDelTrignoAsset.url,
-  produttore2: fruttetoMarinaAsset.url,
+  produttore1: ortoDelTrigno,
+  produttore2: fruttetoMarina,
   produttore3,
 };
 
@@ -179,7 +175,7 @@ export const produttori: Produttore[] = [
       "L'azienda coltiva ortaggi in pieno campo nella valle del Trigno, con una rotazione stagionale che cambia il raccolto ogni poche settimane.",
       "La raccolta è manuale e viene fatta nei giorni che precedono la consegna, in base agli ordini della settimana.",
     ],
-    immagine: ortoDelTrignoAsset.url,
+    immagine: ortoDelTrigno,
   },
   {
     slug: "frutteto-marina",
@@ -195,7 +191,7 @@ export const produttori: Produttore[] = [
       "Un frutteto familiare condotto su poco più di quattro ettari, con varietà scelte per la maturazione scalare durante l'estate.",
       "La frutta viene raccolta a maturazione e non conservata a lungo in cella: per questo la disponibilità cambia di settimana in settimana.",
     ],
-    immagine: fruttetoMarinaAsset.url,
+    immagine: fruttetoMarina,
   },
   {
     slug: "campo-alto",
@@ -229,7 +225,7 @@ export const produttori: Produttore[] = [
       "A Cupello, tra le colline e il mare, l'azienda segue la rotazione naturale delle stagioni: carciofi in primavera e meloni estivi.",
       "La raccolta è manuale e avviene quando il frutto ha raggiunto la giusta maturazione, senza anticipare i tempi.",
     ],
-    immagine: cynaraAsset.url,
+    immagine: cynara,
   },
 ];
 
@@ -342,7 +338,7 @@ export const extras: Extra[] = [
 ];
 
 /** Interruttore unico: quando sarà true gli extra torneranno visibili nel percorso pubblico. */
-export const EXTRA_DISPONIBILI = false;
+export const EXTRA_DISPONIBILI = true;
 
 export const CATEGORIE_EXTRA = ["Dispensa", "Conserve", "Fresco", "Forno", "Cantina"] as const;
 
@@ -418,6 +414,30 @@ export const faq: { d: string; r: string }[] = [
 
 export const formatEuro = (v: number) =>
   new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" }).format(v);
+
+
+/* ------------------------------------------------ assistenza e garanzia */
+
+/**
+ * Contatto WhatsApp mostrato nel percorso d'acquisto (header, dettaglio,
+ * carrello, checkout). Inserire il numero REALE in formato internazionale,
+ * solo cifre, senza "+" né spazi (es. "393331234567").
+ * Finché WHATSAPP_NUMERO è vuoto i link WhatsApp non vengono mostrati:
+ * nessun recapito inventato.
+ */
+export const WHATSAPP_NUMERO = "393466984132";
+export const WHATSAPP_MESSAGGIO_DEFAULT = "Ciao! Ho una domanda sulle cassette KM Zero.";
+
+/** Costruisce il link wa.me, oppure null se il numero non è configurato. */
+export const whatsappLink = (testo: string = WHATSAPP_MESSAGGIO_DEFAULT): string | null =>
+  WHATSAPP_NUMERO ? `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(testo)}` : null;
+
+/**
+ * Garanzia sulla qualità del fresco, mostrata vicino alle CTA.
+ * Variante scelta: solo sostituzione (nessun rimborso promesso).
+ */
+export const GARANZIA_QUALITA =
+  "Se qualcosa non ti convince, lo sostituiamo alla consegna successiva.";
 
 
 /* ------------------------------------------------- scadenza e prossime date */
@@ -512,3 +532,18 @@ export const recensioni: Recensione[] = [];
 export const metriche: { cassetteConsegnate?: number; produttoriCoinvolti?: number } = {
   produttoriCoinvolti: produttori.length,
 };
+
+/* -------------------------------------------------------- famiglie servite */
+
+/**
+ * Contatore "famiglie servite" (prova sociale).
+ * FAMIGLIE_SERVITE_BASE va impostato con il numero REALE corrente di famiglie
+ * abbonate: finché resta 0 il contatore NON viene mostrato (nessun dato
+ * inventato).
+ *
+ * Ogni abbonamento confermato incrementa il contatore (vedi src/lib/famiglie.ts).
+ * Attenzione: senza backend l'incremento è registrato solo sul dispositivo
+ * (localStorage) e sommato alla base; per un conteggio globale reale e condiviso
+ * tra tutti i visitatori serve un endpoint lato server.
+ */
+export const FAMIGLIE_SERVITE_BASE = 9;

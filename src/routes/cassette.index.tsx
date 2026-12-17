@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CalendarDays } from "lucide-react";
+import { CalendarDays, Sprout } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { CassettaCardCompact } from "@/components/CassettaCardCompact";
+import { StickyMobileCta } from "@/components/StickyMobileCta";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import {
   cassette,
@@ -17,7 +18,7 @@ import {
 export const Route = createFileRoute("/cassette/")({
   head: () => ({
     meta: [
-      { title: "Cassette frutta e verdura a Vasto e San Salvo | KM Zero" },
+      { title: "Cassette di frutta e verdura di stagione | KM Zero" },
       {
         name: "description",
         content:
@@ -57,24 +58,30 @@ function CassettePage() {
 
   return (
     <>
-      <PageHeader
-        eyebrow="Scegli"
-        title="In quanti siete?"
-        subtitle="Tre formati, la stessa selezione stagionale. Pensiamo noi a comporre la cassetta con il raccolto della settimana e a consegnarla a casa tua."
-      />
+      <PageHeader title="In quanti siete?" />
 
       <section className="container-km py-10 md:py-14">
-        <p className="flex items-center gap-2 text-sm text-muted-foreground">
-          <CalendarDays className="size-4 text-terracotta" aria-hidden="true" />
-          Prossima consegna disponibile: <strong className="text-foreground">{formatData(prima)}</strong> — ordina
-          entro {CONFIG_ORDINE.labelScadenza}.
+        <p className="flex items-start gap-3 rounded-2xl border border-mkt-green/30 bg-secondary/40 p-4 text-sm text-muted-foreground">
+          <Sprout className="mt-0.5 size-5 shrink-0 text-mkt-green" aria-hidden="true" />
+          <span>
+            L'OMS consiglia almeno <strong className="text-foreground">400&nbsp;g</strong> di frutta e verdura al giorno
+            per un adulto — <strong className="text-foreground">250&nbsp;g</strong> sotto i 6 anni,{" "}
+            <strong className="text-foreground">350&nbsp;g</strong> fino ai 9. Conta chi siete a tavola e scegli la
+            cassetta che vi copre la settimana.
+          </span>
         </p>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+        <div id="formati" className="mt-8 grid scroll-mt-24 gap-6 md:grid-cols-3">
           {cassette.map((c) => (
             <CassettaCardCompact key={c.slug} cassetta={c} />
           ))}
         </div>
+
+        <p className="mt-8 flex items-center gap-2 text-sm text-muted-foreground">
+          <CalendarDays className="size-4 text-terracotta" aria-hidden="true" />
+          Prossima consegna disponibile: <strong className="text-foreground">{formatData(prima)}</strong> — ordina
+          entro {CONFIG_ORDINE.labelScadenza}.
+        </p>
 
         <p className="mt-6 text-sm text-muted-foreground">{NOTA_VARIAZIONI}</p>
       </section>
@@ -125,6 +132,8 @@ function CassettePage() {
           ))}
         </Accordion>
       </section>
+
+      <StickyMobileCta to="#formati" label="Scegli il formato" />
     </>
   );
 }

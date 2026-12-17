@@ -5,9 +5,11 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * KM Zero — design system
- * Palette: verde oliva, verde salvia, crema, terracotta, giallo tenue, antracite.
- * Tutti i colori in oklch. Nessun colore hardcoded nei componenti.
+ * KM Zero — "Il Mercato" design system
+ * Il banco del mercato settimanale di Vasto e San Salvo, consegnato a casa.
+ * Material: tenda a righe rosso/bianco, cassette di legno, cartelli dipinti.
+ * Roles: rosso = tenda/identità · verde = brand/fiducia · giallo = azione/prezzo · legno = cassette.
+ * La carta è solo il supporto di lettura, mai l'identità.
  */
 
 @theme inline {
@@ -19,8 +21,9 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
 
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", ui-serif, cursive;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -52,6 +55,19 @@
   --color-sun-foreground: var(--sun-foreground);
   --color-surface: var(--surface);
 
+  --color-mkt-red: var(--mkt-red);
+  --color-mkt-red-deep: var(--mkt-red-deep);
+  --color-mkt-green: var(--mkt-green);
+  --color-mkt-green-deep: var(--mkt-green-deep);
+  --color-mkt-wood: var(--mkt-wood);
+  --color-mkt-wood-deep: var(--mkt-wood-deep);
+  --color-mkt-wood-light: var(--mkt-wood-light);
+  --color-mkt-sun: var(--mkt-sun);
+  --color-mkt-sun-deep: var(--mkt-sun-deep);
+  --color-mkt-paper: var(--mkt-paper);
+  --color-mkt-paper-light: var(--mkt-paper-light);
+  --color-mkt-ink: var(--mkt-ink);
+
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -66,108 +82,117 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --shadow-soft: 0 2px 8px -2px oklch(0.27 0.015 152 / 0.08);
-  --shadow-card: 0 10px 30px -18px oklch(0.27 0.015 152 / 0.35);
-  --shadow-lift: 0 18px 40px -22px oklch(0.27 0.015 152 / 0.45);
+  --shadow-soft: 0 2px 10px -3px rgba(45, 28, 12, 0.14);
+  --shadow-card: 0 16px 34px -20px rgba(45, 28, 12, 0.42);
+  --shadow-lift: 0 24px 48px -22px rgba(45, 28, 12, 0.5);
 }
 
 :root {
-  --radius: 1rem;
+  --radius: 0.8rem;
 
-  /* crema caldo */
-  --background: oklch(0.963 0.018 91);
-  /* antracite */
-  --foreground: oklch(0.275 0.015 152);
+  /* Market palette — raw */
+  --mkt-red: #d23b2e;
+  --mkt-red-deep: #a5281f;
+  --mkt-green: #2f6b3a;
+  --mkt-green-deep: #1e4a28;
+  --mkt-wood: #8a5a33;
+  --mkt-wood-deep: #603c20;
+  --mkt-wood-light: #bd9161;
+  --mkt-sun: #f2b01e;
+  --mkt-sun-deep: #d6930a;
+  --mkt-paper: #f1e7cd;
+  --mkt-paper-light: #fbf6e7;
+  --mkt-ink: #231a12;
 
-  --surface: oklch(0.985 0.008 91);
-  --cream: oklch(0.963 0.018 91);
+  /* Semantic tokens */
+  --background: #f1e7cd;
+  --foreground: #231a12;
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.275 0.015 152);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.275 0.015 152);
+  --surface: #f7f0dd;
+  --cream: #fbf6e7;
 
-  /* verde oliva scuro */
-  --primary: oklch(0.427 0.052 143);
-  --primary-foreground: oklch(0.985 0.008 91);
+  --card: #fbf6e7;
+  --card-foreground: #231a12;
+  --popover: #fbf6e7;
+  --popover-foreground: #231a12;
 
-  /* verde salvia */
-  --sage: oklch(0.756 0.038 129);
-  --sage-foreground: oklch(0.275 0.015 152);
+  --primary: #2f6b3a;
+  --primary-foreground: #fbf6e7;
 
-  /* terracotta */
-  --terracotta: oklch(0.624 0.115 43);
-  --terracotta-foreground: oklch(0.99 0.005 91);
+  --sage: #7d9a6a;
+  --sage-foreground: #231a12;
 
-  /* giallo tenue */
-  --sun: oklch(0.845 0.098 89);
-  --sun-foreground: oklch(0.275 0.015 152);
+  --terracotta: #c5342b;
+  --terracotta-foreground: #fbf6e7;
 
-  --secondary: oklch(0.925 0.024 120);
-  --secondary-foreground: oklch(0.36 0.04 145);
-  --muted: oklch(0.935 0.016 95);
-  --muted-foreground: oklch(0.5 0.017 145);
-  --accent: oklch(0.624 0.115 43);
-  --accent-foreground: oklch(0.99 0.005 91);
-  --destructive: oklch(0.55 0.19 27);
-  --destructive-foreground: oklch(0.99 0.005 91);
+  --sun: #f2b01e;
+  --sun-foreground: #231a12;
 
-  --border: oklch(0.89 0.017 105);
-  --input: oklch(0.89 0.017 105);
-  --ring: oklch(0.427 0.052 143);
+  --secondary: #e7dcbf;
+  --secondary-foreground: #3c2d1b;
+  --muted: #e9dec2;
+  --muted-foreground: #6b5536;
+  --accent: #c5342b;
+  --accent-foreground: #fbf6e7;
+  --destructive: #b5281f;
+  --destructive-foreground: #fbf6e7;
 
-  --chart-1: oklch(0.427 0.052 143);
-  --chart-2: oklch(0.624 0.115 43);
-  --chart-3: oklch(0.756 0.038 129);
-  --chart-4: oklch(0.845 0.098 89);
-  --chart-5: oklch(0.5 0.017 145);
+  --border: #d8c69d;
+  --input: #d8c69d;
+  --ring: #2f6b3a;
 
-  --sidebar: oklch(0.985 0.008 91);
-  --sidebar-foreground: oklch(0.275 0.015 152);
-  --sidebar-primary: oklch(0.427 0.052 143);
-  --sidebar-primary-foreground: oklch(0.985 0.008 91);
-  --sidebar-accent: oklch(0.925 0.024 120);
-  --sidebar-accent-foreground: oklch(0.36 0.04 145);
-  --sidebar-border: oklch(0.89 0.017 105);
-  --sidebar-ring: oklch(0.427 0.052 143);
+  --chart-1: #2f6b3a;
+  --chart-2: #c5342b;
+  --chart-3: #f2b01e;
+  --chart-4: #8a5a33;
+  --chart-5: #6b5536;
+
+  --sidebar: #f7f0dd;
+  --sidebar-foreground: #231a12;
+  --sidebar-primary: #2f6b3a;
+  --sidebar-primary-foreground: #fbf6e7;
+  --sidebar-accent: #e7dcbf;
+  --sidebar-accent-foreground: #3c2d1b;
+  --sidebar-border: #d8c69d;
+  --sidebar-ring: #2f6b3a;
 }
 
 .dark {
-  --background: oklch(0.22 0.014 152);
-  --foreground: oklch(0.955 0.012 91);
-  --surface: oklch(0.26 0.016 150);
-  --cream: oklch(0.26 0.016 150);
-  --card: oklch(0.27 0.017 150);
-  --card-foreground: oklch(0.955 0.012 91);
-  --popover: oklch(0.27 0.017 150);
-  --popover-foreground: oklch(0.955 0.012 91);
-  --primary: oklch(0.72 0.06 140);
-  --primary-foreground: oklch(0.2 0.014 152);
-  --sage: oklch(0.6 0.035 129);
-  --sage-foreground: oklch(0.98 0.008 91);
-  --terracotta: oklch(0.67 0.12 43);
-  --terracotta-foreground: oklch(0.2 0.014 152);
-  --sun: oklch(0.82 0.1 89);
-  --sun-foreground: oklch(0.2 0.014 152);
-  --secondary: oklch(0.32 0.02 150);
-  --secondary-foreground: oklch(0.955 0.012 91);
-  --muted: oklch(0.32 0.02 150);
-  --muted-foreground: oklch(0.72 0.02 130);
-  --accent: oklch(0.67 0.12 43);
-  --accent-foreground: oklch(0.2 0.014 152);
-  --destructive: oklch(0.65 0.18 27);
-  --destructive-foreground: oklch(0.98 0.008 91);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.72 0.06 140);
-  --sidebar: oklch(0.26 0.016 150);
-  --sidebar-foreground: oklch(0.955 0.012 91);
-  --sidebar-primary: oklch(0.72 0.06 140);
-  --sidebar-primary-foreground: oklch(0.2 0.014 152);
-  --sidebar-accent: oklch(0.32 0.02 150);
-  --sidebar-accent-foreground: oklch(0.955 0.012 91);
-  --sidebar-border: oklch(1 0 0 / 12%);
-  --sidebar-ring: oklch(0.72 0.06 140);
+  --background: #211a12;
+  --foreground: #f6efdd;
+  --surface: #2a2217;
+  --cream: #2a2217;
+  --card: #2d2419;
+  --card-foreground: #f6efdd;
+  --popover: #2d2419;
+  --popover-foreground: #f6efdd;
+  --primary: #6fb07a;
+  --primary-foreground: #18140d;
+  --sage: #7d9a6a;
+  --sage-foreground: #f6efdd;
+  --terracotta: #e0564b;
+  --terracotta-foreground: #18140d;
+  --sun: #f2b01e;
+  --sun-foreground: #18140d;
+  --secondary: #352a1c;
+  --secondary-foreground: #f6efdd;
+  --muted: #352a1c;
+  --muted-foreground: #c3af8a;
+  --accent: #e0564b;
+  --accent-foreground: #18140d;
+  --destructive: #e0564b;
+  --destructive-foreground: #f6efdd;
+  --border: rgba(246, 239, 221, 0.14);
+  --input: rgba(246, 239, 221, 0.18);
+  --ring: #6fb07a;
+  --sidebar: #2a2217;
+  --sidebar-foreground: #f6efdd;
+  --sidebar-primary: #6fb07a;
+  --sidebar-primary-foreground: #18140d;
+  --sidebar-accent: #352a1c;
+  --sidebar-accent-foreground: #f6efdd;
+  --sidebar-border: rgba(246, 239, 221, 0.14);
+  --sidebar-ring: #6fb07a;
 }
 
 @layer base {
@@ -187,13 +212,40 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.015em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--mkt-green);
     outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  /* Browser surfaces themed from the palette */
+  ::selection {
+    background: var(--mkt-sun);
+    color: var(--mkt-ink);
+  }
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--mkt-paper);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--mkt-wood);
+    border: 3px solid var(--mkt-paper);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--mkt-wood-deep);
+  }
+  html {
+    scrollbar-color: var(--mkt-wood) var(--mkt-paper);
+    scroll-behavior: smooth;
   }
 }
 
@@ -202,4 +254,379 @@
   margin-inline: auto;
   max-width: 80rem;
   padding-inline: 1.25rem;
+}
+
+/* ============================================================
+   IL MERCATO — homepage world
+   ============================================================ */
+
+/* --- Tenda (awning): striped band + hanging valance --------- */
+.mkt-awning {
+  --stripe: 48px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--mkt-red) 0 var(--stripe),
+    var(--mkt-paper-light) var(--stripe) calc(var(--stripe) * 2)
+  );
+  box-shadow: inset 0 -6px 12px -8px rgba(0, 0, 0, 0.35), var(--shadow-soft);
+}
+.mkt-valance {
+  height: 26px;
+  background:
+    radial-gradient(26px at 24px -4px, var(--mkt-red) 0 99%, transparent 100%) 0 0 / 96px 26px repeat-x,
+    radial-gradient(26px at 72px -4px, var(--mkt-paper-light) 0 99%, transparent 100%) 0 0 / 96px 26px repeat-x;
+  filter: drop-shadow(0 4px 3px rgba(45, 28, 12, 0.22));
+}
+
+/* --- Cassetta (wooden crate) -------------------------------- */
+.mkt-crate {
+  position: relative;
+  background:
+    repeating-linear-gradient(90deg, rgba(74, 42, 18, 0.17) 0 2px, transparent 2px 11px),
+    repeating-linear-gradient(90deg, rgba(60, 34, 14, 0.32) 0 3px, transparent 3px, transparent 33.333%),
+    linear-gradient(160deg, var(--mkt-wood-light), var(--mkt-wood) 55%, var(--mkt-wood-deep));
+  border: 3px solid var(--mkt-wood-deep);
+  border-radius: calc(var(--radius) + 2px);
+  box-shadow: var(--shadow-card), inset 0 2px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -4px 8px rgba(60, 34, 14, 0.32);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mkt-crate:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift), inset 0 2px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -4px 8px rgba(60, 34, 14, 0.32);
+}
+.mkt-crate::before {
+  /* top slat */
+  content: "";
+  position: absolute;
+  inset: 7px 9px auto 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(60, 34, 14, 0.7), rgba(189, 145, 97, 0.25));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18);
+  opacity: 0.85;
+}
+
+/* Stencil name plate stamped on the crate */
+.mkt-plate {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mkt-ink);
+  background: var(--mkt-paper-light);
+  border: 2px solid var(--mkt-wood-deep);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px var(--mkt-paper-light), inset 0 0 0 3px rgba(96, 60, 32, 0.25);
+}
+
+/* --- Cartello del prezzo (hand-painted price sign) ---------- */
+.mkt-price {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2em;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  color: var(--mkt-ink);
+  background: var(--mkt-sun);
+  border: 2px solid var(--mkt-sun-deep);
+  padding: 0.35rem 0.9rem 0.3rem;
+  border-radius: 4px;
+  transform: rotate(-2deg);
+  box-shadow: var(--shadow-soft);
+}
+.mkt-price::before {
+  /* punched hole */
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -9px;
+  width: 12px;
+  height: 12px;
+  transform: translateY(-50%);
+  background: var(--mkt-paper);
+  border: 2px solid var(--mkt-sun-deep);
+  border-radius: 999px;
+}
+
+/* --- Tag "offerta" (market burst) --------------------------- */
+.mkt-offerta {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  color: var(--mkt-ink);
+  background: var(--mkt-sun);
+  border: 2px solid var(--mkt-sun-deep);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  transform: rotate(4deg);
+  box-shadow: var(--shadow-soft);
+}
+
+/* --- Tag di carta (produce / producer) ---------------------- */
+.mkt-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--mkt-paper-light);
+  border: 1.5px solid var(--mkt-wood);
+  color: var(--mkt-ink);
+  border-radius: 7px;
+  padding: 0.35rem 0.7rem;
+  box-shadow: var(--shadow-soft);
+}
+
+/* --- Painted sign heading underline ------------------------- */
+.mkt-brush {
+  position: relative;
+  display: inline-block;
+}
+.mkt-brush::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -0.28em;
+  height: 0.26em;
+  background: var(--mkt-red);
+  border-radius: 999px 999px 999px 999px / 999px;
+  transform: skewX(-12deg) rotate(-0.6deg);
+  clip-path: polygon(1% 40%, 100% 0, 99% 70%, 0% 100%);
+}
+
+/* --- Buttons in the market vocabulary ----------------------- */
+.mkt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.02rem;
+  line-height: 1;
+  border-radius: 999px;
+  padding: 0.95rem 1.6rem;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+  border: 2px solid transparent;
+}
+.mkt-btn:active {
+  transform: translateY(1px);
+}
+.mkt-btn-sun {
+  background: var(--mkt-sun);
+  color: var(--mkt-ink);
+  border-color: var(--mkt-sun-deep);
+  box-shadow: var(--shadow-card);
+}
+.mkt-btn-sun:hover {
+  background: #ffc02f;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+.mkt-btn-green {
+  background: var(--mkt-green);
+  color: var(--mkt-paper-light);
+  border-color: var(--mkt-green-deep);
+  box-shadow: var(--shadow-card);
+}
+.mkt-btn-green:hover {
+  background: #357b43;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+.mkt-btn-outline {
+  background: var(--mkt-paper-light);
+  color: var(--mkt-green-deep);
+  border-color: var(--mkt-green);
+}
+.mkt-btn-outline:hover {
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+/* --- Hero entrance: one authored moment --------------------- */
+@keyframes mkt-drop {
+  from { opacity: 0; transform: translateY(-14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mkt-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.mkt-anim-awning { animation: mkt-drop 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.mkt-anim-1 { animation: mkt-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
+.mkt-anim-2 { animation: mkt-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both; }
+.mkt-anim-3 { animation: mkt-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mkt-anim-awning,
+  .mkt-anim-1,
+  .mkt-anim-2,
+  .mkt-anim-3 {
+    animation: none;
+  }
+  html { scroll-behavior: auto; }
+  .mkt-crate { transition: none; }
+}
+
+/* --- Itinerario: campo → banco → casa ----------------------- */
+/* The path raccolta → preparazione → consegna, drawn as one
+   hand-painted market route that connects three stops. */
+.mkt-itin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.mkt-itin-stop {
+  --d: 0s;
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  column-gap: 1rem;
+  padding-bottom: 2.25rem;
+}
+.mkt-itin-stop:last-child { padding-bottom: 0; }
+.mkt-itin-stop:nth-child(2) { --d: 0.16s; }
+.mkt-itin-stop:nth-child(3) { --d: 0.32s; }
+.mkt-itin-stop:nth-child(4) { --d: 0.48s; }
+
+/* painted route — vertical on phones */
+.mkt-itin-stop:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 1.5rem;
+  top: 3rem;
+  bottom: 0.3rem;
+  width: 3px;
+  background: repeating-linear-gradient(180deg, var(--mkt-red) 0 9px, transparent 9px 18px);
+  transform: translateX(-50%) scaleY(1);
+  transform-origin: top center;
+}
+
+.mkt-itin-disc {
+  position: relative;
+  z-index: 1;
+  grid-row: 1;
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--mkt-green);
+  color: var(--mkt-paper-light);
+  border: 3px solid var(--mkt-green-deep);
+  box-shadow: var(--shadow-soft), inset 0 2px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* market lot number pinned to a station (Caveat = the painter's tally) */
+.mkt-itin-num {
+  position: absolute;
+  top: -0.55rem;
+  right: -0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 0.35rem;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--mkt-ink);
+  background: var(--mkt-sun);
+  border: 2px solid var(--mkt-sun-deep);
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+}
+
+.mkt-itin-body { align-self: start; }
+
+/* reveal — hidden state applies only once JS marks the list ready,
+   so without JS (or on first SSR paint) everything stays visible.
+   Keyframes with fill-mode: both run once and hold, so a dev
+   fast-refresh re-mount can't leave the route stuck half-drawn. */
+@keyframes mkt-pop {
+  from { opacity: 0; transform: scale(0.82); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mkt-fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mkt-route-v {
+  from { transform: translateX(-50%) scaleY(0); }
+  to { transform: translateX(-50%) scaleY(1); }
+}
+@keyframes mkt-route-h {
+  from { transform: translateY(-50%) scaleX(0); }
+  to { transform: translateY(-50%) scaleX(1); }
+}
+
+.mkt-itin.anim-ready .mkt-itin-disc,
+.mkt-itin.anim-ready .mkt-itin-body { opacity: 0; }
+.mkt-itin.anim-ready .mkt-itin-stop:not(:last-child)::before {
+  transform: translateX(-50%) scaleY(0);
+}
+.mkt-itin.anim-ready.is-in .mkt-itin-disc {
+  animation: mkt-pop 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--d) both;
+}
+.mkt-itin.anim-ready.is-in .mkt-itin-body {
+  animation: mkt-fade 0.5s ease var(--d) both;
+}
+.mkt-itin.anim-ready.is-in .mkt-itin-stop:not(:last-child)::before {
+  animation: mkt-route-v 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d) both;
+}
+
+/* horizontal route — tablet and up */
+@media (min-width: 640px) {
+  .mkt-itin { flex-direction: row; }
+  .mkt-itin-stop {
+    flex: 1;
+    display: block;
+    padding-bottom: 0;
+  }
+  .mkt-itin-disc { margin-bottom: 1rem; }
+  .mkt-itin-stop:not(:last-child)::before {
+    left: 3.25rem;
+    right: -1.5rem;
+    top: 1.5rem;
+    bottom: auto;
+    width: auto;
+    height: 3px;
+    background: repeating-linear-gradient(90deg, var(--mkt-red) 0 9px, transparent 9px 18px);
+    transform: translateY(-50%) scaleX(1);
+    transform-origin: left center;
+  }
+  .mkt-itin.anim-ready .mkt-itin-stop:not(:last-child)::before {
+    transform: translateY(-50%) scaleX(0);
+  }
+  .mkt-itin.anim-ready.is-in .mkt-itin-stop:not(:last-child)::before {
+    animation: mkt-route-h 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d) both;
+  }
+  .mkt-itin-body { max-width: 18rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mkt-itin.anim-ready .mkt-itin-disc,
+  .mkt-itin.anim-ready .mkt-itin-body {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+  .mkt-itin.anim-ready .mkt-itin-stop:not(:last-child)::before,
+  .mkt-itin.anim-ready.is-in .mkt-itin-stop:not(:last-child)::before {
+    animation: none;
+    transform: translateX(-50%) scaleY(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 640px) {
+  .mkt-itin.anim-ready .mkt-itin-stop:not(:last-child)::before,
+  .mkt-itin.anim-ready.is-in .mkt-itin-stop:not(:last-child)::before {
+    transform: translateY(-50%) scaleX(1);
+  }
 }

@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 export const Route = createFileRoute("/contatti")({
   head: () => ({
     meta: [
-      { title: "Contatta KM Zero — Vasto e San Salvo" },
+      { title: "Contatta KM Zero" },
       {
         name: "description",
         content: "Scrivi a KM Zero per informazioni su ordini, consegne a Vasto e San Salvo o per proporti come produttore locale.",
@@ -31,7 +31,6 @@ function Contatti() {
   return (
     <>
       <PageHeader
-        eyebrow="Contatti"
         title="Parliamone"
         subtitle="Hai una domanda su un ordine, sulla consegna o vuoi proporci la tua azienda agricola? Scrivici."
       />

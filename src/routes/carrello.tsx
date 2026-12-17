@@ -1,20 +1,23 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { Minus, Plus, ShoppingBasket, Trash2, Truck, TicketPercent, X, RotateCcw } from "lucide-react";
+import { Minus, Plus, ShoppingBasket, Trash2, Truck, TicketPercent, X, RotateCcw, ShieldCheck, Lock, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
 import { PageHeader } from "@/components/PageHeader";
+import { CassettaMiniatura } from "@/components/CassettaMiniatura";
 import {
   DELIVERY_FEE,
   formatEuro,
   FREE_SHIPPING_THRESHOLD,
   FREQUENZE,
+  GARANZIA_QUALITA,
   getCassetta,
   PROMO_CODES,
+  whatsappLink,
 } from "@/data/km-zero";
 import { useCart } from "@/lib/cart";
 
@@ -44,9 +47,11 @@ function Carrello() {
     setFrequenza,
     setEsclusi,
     remove,
+    add,
     detailedExtras,
     setExtraQty,
     removeExtra,
+    addExtra,
     applyPromo,
     promo,
     removePromo,
@@ -58,6 +63,21 @@ function Carrello() {
   const base = subtotal - discount - scontoAbbonamento;
   const mancante = Math.max(0, FREE_SHIPPING_THRESHOLD - base);
   const progresso = Math.min(100, (base / FREE_SHIPPING_THRESHOLD) * 100);
+  const waLink = whatsappLink("Ciao! Ho una domanda sul mio carrello KM Zero.");
+
+  // Finché il carrello non è idratato dal localStorage evitiamo di mostrare
+  // totali a 0,00 € e il pulsante di checkout attivo (sembrerebbe un bug).
+  if (!ready) {
+    return (
+      <>
+        <PageHeader title="Il tuo carrello" subtitle="Un istante, recupero il tuo ordine…" />
+        <div className="container-km py-16 text-center text-muted-foreground" role="status" aria-live="polite">
+          <ShoppingBasket className="mx-auto size-10 animate-pulse text-sage" aria-hidden="true" />
+          <p className="mt-4">Carico il tuo carrello…</p>
+        </div>
+      </>
+    );
+  }
 
   if (ready && detailed.length === 0 && detailedExtras.length === 0) {
     return (
@@ -100,14 +120,7 @@ function Carrello() {
 
           {detailed.map(({ item, cassetta }) => (
             <article key={item.slug} className="flex gap-4 rounded-3xl border border-border bg-card p-4 sm:p-5">
-              <img
-                src={cassetta.immagine}
-                alt={cassetta.nome}
-                loading="lazy"
-                width={200}
-                height={200}
-                className="size-24 shrink-0 rounded-2xl object-cover sm:size-28"
-              />
+              <CassettaMiniatura className="size-24 sm:size-28" />
               <div className="flex-1">
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -167,7 +180,7 @@ function Carrello() {
                       );
                     })()}
                   </div>
-                  <p className="font-semibold text-primary">{formatEuro(cassetta.prezzo * item.qty)}</p>
+                  <p className="font-semibold text-mkt-ink">{formatEuro(cassetta.prezzo * item.qty)}</p>
                 </div>
 
                 <div className="mt-3 flex flex-wrap gap-1.5">
@@ -215,8 +228,14 @@ function Carrello() {
                     size="sm"
                     className="rounded-full text-muted-foreground hover:text-destructive"
                     onClick={() => {
+                      const snapshot = { ...item };
                       remove(item.slug);
-                      toast(`${cassetta.nome} rimossa dal carrello`);
+                      toast(`${cassetta.nome} rimossa dal carrello`, {
+                        action: {
+                          label: "Annulla",
+                          onClick: () => add(snapshot.slug, snapshot.qty, snapshot.esclusi, snapshot.frequenza),
+                        },
+                      });
                     }}
                   >
                     <Trash2 className="mr-1.5 size-4" aria-hidden="true" />
@@ -260,7 +279,7 @@ function Carrello() {
                         <Plus className="size-4" />
                       </Button>
                     </div>
-                    <p className="w-20 text-right text-sm font-semibold text-primary">
+                    <p className="w-20 text-right text-sm font-semibold text-mkt-ink">
                       {formatEuro(extra.prezzo * item.qty)}
                     </p>
                     <Button
@@ -269,8 +288,11 @@ function Carrello() {
                       className="size-8 rounded-full text-muted-foreground hover:text-destructive"
                       aria-label={`Rimuovi ${extra.nome}`}
                       onClick={() => {
+                        const q = item.qty;
                         removeExtra(item.id);
-                        toast(`${extra.nome} rimosso dal carrello`);
+                        toast(`${extra.nome} rimosso dal carrello`, {
+                          action: { label: "Annulla", onClick: () => addExtra(item.id, q) },
+                        });
                       }}
                     >
                       <Trash2 className="size-4" />
@@ -293,7 +315,7 @@ function Carrello() {
               <span className="font-medium">{formatEuro(subtotal)}</span>
             </div>
             {discount > 0 && (
-              <div className="flex justify-between text-terracotta">
+              <div className="flex justify-between text-mkt-green-deep">
                 <span>Sconto {promo}</span>
                 <span className="font-medium">−{formatEuro(discount)}</span>
               </div>
@@ -308,7 +330,7 @@ function Carrello() {
 
           <div className="flex items-baseline justify-between">
             <span className="text-base font-semibold">Paghi oggi</span>
-            <span className="text-2xl font-semibold text-primary">{formatEuro(total)}</span>
+            <span className="rounded-lg bg-mkt-sun px-2.5 py-1 text-2xl font-semibold text-mkt-ink">{formatEuro(total)}</span>
           </div>
           {totaleRicorrente > 0 && (
             <p className="mt-2 text-sm text-muted-foreground">
@@ -348,7 +370,11 @@ function Carrello() {
                   placeholder="Es. BENVENUTO10"
                   className="h-11 rounded-full px-4"
                 />
-                <Button type="submit" variant="secondary" className="h-11 rounded-full px-5">
+                <Button
+                  type="submit"
+                  variant="outline"
+                  className="h-11 rounded-full border-2 border-mkt-green/60 px-5 font-medium text-mkt-green-deep hover:bg-mkt-green hover:text-white"
+                >
                   Applica
                 </Button>
               </form>
@@ -360,9 +386,37 @@ function Carrello() {
             )}
           </div>
 
-          <Button asChild size="lg" className="mt-6 h-13 w-full rounded-full text-base">
+          <Button asChild size="lg" className="mt-6 h-13 w-full rounded-full border-2 border-mkt-sun-deep !bg-mkt-sun text-base !text-mkt-ink shadow-[var(--shadow-card)] hover:!bg-[#ffc02f]">
             <Link to="/checkout">Procedi al checkout</Link>
           </Button>
+
+          <ul className="mt-5 space-y-2.5 border-t border-border pt-4 text-xs text-muted-foreground">
+            <li className="flex gap-2">
+              <Lock className="mt-0.5 size-4 shrink-0 text-mkt-green" aria-hidden="true" />
+              <span>Nessun addebito ora: paghi al momento della conferma, in modo sicuro.</span>
+            </li>
+            <li className="flex gap-2">
+              <ShieldCheck className="mt-0.5 size-4 shrink-0 text-mkt-green" aria-hidden="true" />
+              <span>{GARANZIA_QUALITA}</span>
+            </li>
+            {waLink && (
+              <li className="flex gap-2">
+                <MessageCircle className="mt-0.5 size-4 shrink-0 text-mkt-green" aria-hidden="true" />
+                <span>
+                  Un dubbio prima di ordinare?{" "}
+                  <a
+                    href={waLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-mkt-green-deep underline-offset-2 hover:underline"
+                  >
+                    Scrivici su WhatsApp
+                  </a>
+                  .
+                </span>
+              </li>
+            )}
+          </ul>
 
           <p className="mt-4 text-xs text-muted-foreground">
             Consegna {formatEuro(DELIVERY_FEE)}, gratuita sopra {formatEuro(FREE_SHIPPING_THRESHOLD)}. Il carrello

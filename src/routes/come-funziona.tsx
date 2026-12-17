@@ -1,8 +1,29 @@
+import { useEffect } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import {
+  ShoppingBasket,
+  CalendarDays,
+  Sprout,
+  Truck,
+  Leaf,
+  Sun,
+  Carrot,
+  Citrus,
+  Handshake,
+  BadgeCheck,
+  Repeat,
+  Ban,
+  ArrowRight,
+} from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
-import { Button } from "@/components/ui/button";
 import { CapChecker } from "@/components/CapChecker";
-import { GIORNI_CONSEGNA, FASCE_ORARIE, COMUNI_SERVITI, NOTA_VARIAZIONI } from "@/data/km-zero";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { CONFIG_ORDINE, GIORNI_CONSEGNA, COMUNI_SERVITI, NOTA_VARIAZIONI } from "@/data/km-zero";
 
 export const Route = createFileRoute("/come-funziona")({
   head: () => ({
@@ -22,6 +43,61 @@ export const Route = createFileRoute("/come-funziona")({
   }),
   component: ComeFunziona,
 });
+
+const giornoConsegna = GIORNI_CONSEGNA[0]!.label.toLowerCase();
+
+const passi = [
+  {
+    icon: ShoppingBasket,
+    t: "Scegli la cassetta",
+    d: "Piccola, Classica o Famiglia. Puoi escludere fino a 2 prodotti che non ti piacciono.",
+  },
+  {
+    icon: CalendarDays,
+    t: "Ordina entro domenica",
+    d: `Gli ordini si chiudono ${CONFIG_ORDINE.labelScadenza}.`,
+  },
+  {
+    icon: Sprout,
+    t: "La prepariamo fresca",
+    d: `Il ${giornoConsegna} componiamo la cassetta con il raccolto della settimana.`,
+  },
+  {
+    icon: Truck,
+    t: "La ricevi a casa",
+    d: `Il ${giornoConsegna} dalle 17:00. In giornata ti scriviamo su WhatsApp l'orario esatto.`,
+  },
+];
+
+const stagioni = [
+  { icon: Leaf, n: "Primavera", d: "Più verdure a foglia." },
+  { icon: Sun, n: "Estate", d: "Pomodori, zucchine e frutta da mangiare fresca." },
+  { icon: Carrot, n: "Autunno", d: "Ortaggi da radice e cavoli." },
+  { icon: Citrus, n: "Inverno", d: "Cavoli, radici e agrumi." },
+];
+
+const regole = [
+  {
+    icon: Handshake,
+    t: "Produttori visitati di persona",
+    d: "Aziende agricole della zona di Vasto e San Salvo.",
+  },
+  {
+    icon: BadgeCheck,
+    t: "Solo informazioni confermate",
+    d: "Nessuna certificazione dichiarata se non è documentata.",
+  },
+  {
+    icon: Repeat,
+    t: "Sostituzioni di pari valore",
+    d: "Se un prodotto manca, ne ricevi uno equivalente.",
+  },
+  {
+    icon: Ban,
+    t: "Fino a 2 prodotti esclusi",
+    d: "Li indichi nella pagina della cassetta.",
+  },
+];
 
 const sezioni = [
   {
@@ -48,7 +124,7 @@ const sezioni = [
   {
     t: "Come funziona la consegna",
     p: [
-      `Consegniamo una volta a settimana, il ${GIORNI_CONSEGNA[0]!.label.toLowerCase()} ${FASCE_ORARIE[0]!.label}. Gli ordini si chiudono la domenica alle 18:00.`,
+      `Consegniamo una volta a settimana, il ${giornoConsegna}. In giornata, intorno alle 17:00, ti scriviamo su WhatsApp l'orario esatto del tuo passaggio. Gli ordini si chiudono ${CONFIG_ORDINE.labelScadenza}.`,
       "Prepariamo la cassetta il giorno stesso della consegna. Se non sei in casa puoi indicare nelle note un luogo sicuro o il nominativo di un vicino.",
     ],
   },
@@ -75,43 +151,156 @@ const sezioni = [
 ];
 
 function ComeFunziona() {
+  // Draw the four-step market week when it scrolls into view.
+  useEffect(() => {
+    const el = document.getElementById("come-steps");
+    if (!el) return;
+    const reveal = () => el.classList.add("is-in");
+    if (!("IntersectionObserver" in window)) {
+      reveal();
+      return;
+    }
+    el.classList.add("anim-ready");
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.9) {
+      reveal();
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            reveal();
+            io.disconnect();
+          }
+        }
+      },
+      { threshold: 0.3, rootMargin: "0px 0px -10% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <>
       <PageHeader
-        eyebrow="Come funziona"
         title="Scegli la cassetta, scopri da dove arrivano i prodotti e ricevila a casa."
-        subtitle="Tutto quello che succede tra il campo e la tua porta, spiegato senza giri di parole."
+        subtitle="Tutto quello che succede tra il campo e la tua porta, in quattro passi."
       />
 
-      <section className="container-km grid gap-10 py-12 lg:grid-cols-[2fr_1fr] lg:py-16">
-        <div className="space-y-10">
-          {sezioni.map((s) => (
-            <article key={s.t}>
-              <h2 className="text-2xl md:text-3xl">{s.t}</h2>
-              <div className="mt-3 space-y-3 text-muted-foreground">
-                {s.p.map((par, i) => (
-                  <p key={i}>{par}</p>
-                ))}
+      {/* ===================== I QUATTRO PASSI ====================== */}
+      <section className="container-km py-14 md:py-20">
+        <h2 className="sr-only">Come funziona, in quattro passi</h2>
+        <ol id="come-steps" className="mkt-itin">
+          {passi.map((p, i) => (
+            <li key={p.t} className="mkt-itin-stop">
+              <span className="mkt-itin-disc" aria-hidden="true">
+                <p.icon className="size-6" />
+                <span className="mkt-itin-num">{i + 1}</span>
+              </span>
+              <div className="mkt-itin-body">
+                <h3 className="text-xl text-mkt-ink">{p.t}</h3>
+                <p className="mt-1.5 text-[0.95rem] leading-relaxed text-mkt-ink/70">{p.d}</p>
               </div>
-            </article>
+            </li>
           ))}
+        </ol>
+      </section>
 
-          <div className="flex flex-wrap gap-3">
-            <Button asChild size="lg" className="rounded-full">
-              <Link to="/cassette">Scopri le cassette</Link>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="rounded-full bg-card">
-              <Link to="/faq">Leggi le FAQ</Link>
-            </Button>
+      {/* ===================== DI STAGIONE (almanacco) ============== */}
+      <section className="border-y-2 border-mkt-wood/20 bg-secondary/30">
+        <div className="container-km py-14 md:py-20">
+          <div className="max-w-2xl">
+            <h2 className="text-3xl text-mkt-ink md:text-4xl">
+              Nella cassetta trovi quello che è di <span className="mkt-brush">stagione</span>.
+            </h2>
+            <p className="mt-4 text-lg text-mkt-ink/75">
+              Il contenuto cambia durante l'anno perché seguiamo il raccolto. Più grande è la cassetta, più varietà
+              trovi.
+            </p>
+          </div>
+
+          <div className="mt-10 overflow-hidden rounded-2xl border-2 border-mkt-wood/40 bg-mkt-wood/15 shadow-[var(--shadow-soft)]">
+            <div className="grid grid-cols-1 gap-px bg-mkt-wood/15 lg:grid-cols-4">
+              {stagioni.map((s) => (
+                <div key={s.n} className="flex items-start gap-4 bg-mkt-paper-light p-5 sm:p-6">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-mkt-green/12 text-mkt-green-deep">
+                    <s.icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="text-lg text-mkt-ink">{s.n}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-mkt-ink/70">{s.d}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
+      </section>
 
-        <aside className="h-fit lg:sticky lg:top-24">
-          <h2 className="text-xl">Consegniamo a casa tua?</h2>
-          <div className="mt-4">
-            <CapChecker />
+      {/* ===================== LE REGOLE ============================ */}
+      <section className="container-km py-14 md:py-20">
+        <div className="max-w-2xl">
+          <h2 className="text-3xl text-mkt-ink md:text-4xl">
+            Le nostre <span className="mkt-brush">regole</span>, in breve.
+          </h2>
+        </div>
+        <ul className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {regole.map((r) => (
+            <li key={r.t} className="flex items-start gap-4">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-mkt-green/12 text-mkt-green-deep">
+                <r.icon className="size-5" aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="text-lg text-mkt-ink">{r.t}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-mkt-ink/70">{r.d}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ===================== DETTAGLI + CONSEGNA ================== */}
+      <section className="border-t-2 border-mkt-wood/20 bg-mkt-paper-light">
+        <div className="container-km grid gap-10 py-14 md:py-20 lg:grid-cols-[1.8fr_1fr] lg:gap-14">
+          <div className="min-w-0">
+            <h2 className="text-3xl text-mkt-ink md:text-4xl">
+              Vuoi tutti i <span className="mkt-brush">dettagli</span>?
+            </h2>
+            <p className="mt-4 text-lg text-mkt-ink/75">Apri solo la domanda che ti interessa.</p>
+
+            <Accordion type="single" collapsible className="mt-8">
+              {sezioni.map((s, i) => (
+                <AccordionItem key={s.t} value={`s${i}`} className="border-mkt-wood/25">
+                  <AccordionTrigger className="py-5 text-left text-base text-mkt-ink hover:no-underline">
+                    {s.t}
+                  </AccordionTrigger>
+                  <AccordionContent className="space-y-3 pb-5 text-[0.95rem] leading-relaxed text-mkt-ink/70">
+                    {s.p.map((par, j) => (
+                      <p key={j}>{par}</p>
+                    ))}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link to="/cassette" className="mkt-btn mkt-btn-sun w-full justify-center sm:w-auto">
+                Scopri le cassette
+                <ArrowRight className="size-5" aria-hidden="true" />
+              </Link>
+              <Link to="/faq" className="mkt-btn mkt-btn-outline w-full justify-center sm:w-auto">
+                Leggi le FAQ
+              </Link>
+            </div>
           </div>
-        </aside>
+
+          <aside className="h-fit lg:sticky lg:top-28">
+            <h2 className="text-xl text-mkt-ink">Consegniamo a casa tua?</h2>
+            <div className="mt-4">
+              <CapChecker />
+            </div>
+          </aside>
+        </div>
       </section>
     </>
   );

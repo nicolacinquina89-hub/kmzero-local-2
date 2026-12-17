@@ -57,13 +57,23 @@ function DettaglioProduttore() {
       </div>
 
       <section className="container-km grid gap-10 py-8 lg:grid-cols-2 lg:py-12">
-        <img
-          src={p.immagine}
-          alt={`${p.produttore} dell'azienda ${p.azienda} a ${p.comune}`}
-          width={1200}
-          height={900}
-          className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-[var(--shadow-card)]"
-        />
+        {p.immagine.startsWith("/__l5e") ? (
+          <div className="mkt-crate flex aspect-[4/3] w-full flex-col items-center justify-center gap-4 p-8">
+            <span className="mkt-plate px-5 py-2.5 text-center text-base">{p.azienda}</span>
+            <span className="mkt-tag text-sm">
+              <MapPin className="size-4 text-mkt-red" aria-hidden="true" />
+              {p.comune}
+            </span>
+          </div>
+        ) : (
+          <img
+            src={p.immagine}
+            alt={`${p.produttore} dell'azienda ${p.azienda} a ${p.comune}`}
+            width={1200}
+            height={900}
+            className="aspect-[4/3] w-full rounded-[2rem] object-cover shadow-[var(--shadow-card)]"
+          />
+        )}
         <div>
           <h1 className="text-3xl md:text-4xl">{p.azienda}</h1>
           <p className="mt-2 text-lg text-muted-foreground">{p.produttore}</p>

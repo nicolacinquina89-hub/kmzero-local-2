@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { CalendarClock, MapPin, Package, RefreshCw, Salad, User } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
+import { CassettaMiniatura } from "@/components/CassettaMiniatura";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -35,7 +36,6 @@ function AreaPersonale() {
   return (
     <>
       <PageHeader
-        eyebrow="Interfaccia dimostrativa"
         title="La tua area personale"
         subtitle="Questa sezione mostra come funzionerà l'account cliente. I dati visualizzati sono di esempio e non sono collegati a un sistema di accesso reale."
       />
@@ -55,7 +55,7 @@ function AreaPersonale() {
               const c = cassette.find((x) => x.slug === o.cassetta)!;
               return (
                 <article key={o.id} className="flex flex-wrap items-center gap-4 rounded-3xl border border-border bg-card p-5">
-                  <img src={c.immagine} alt="" loading="lazy" width={100} height={100} className="size-16 rounded-2xl object-cover" />
+                  <CassettaMiniatura className="size-16" />
                   <div className="min-w-40 flex-1">
                     <p className="flex items-center gap-2 font-medium">
                       <Package className="size-4 text-primary" aria-hidden="true" />
@@ -151,7 +151,7 @@ function AreaPersonale() {
                 settimana, cambiare formato o annullare, senza vincoli.
               </p>
               <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
-                {["Cadenza: ogni settimana", "Prossima consegna: mercoledì, 9:00 – 13:00", "Cassetta Classica × 1"].map(
+                {["Cadenza: ogni settimana", "Prossima consegna: lunedì, dalle 17:00", "Cassetta Classica × 1"].map(
                   (v) => (
                     <li key={v}>· {v}</li>
                   ),

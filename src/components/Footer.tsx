@@ -31,11 +31,12 @@ const colonne = [
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-border bg-primary text-primary-foreground">
+    <footer className="relative mt-24 bg-primary text-primary-foreground">
+      <div className="mkt-valance" aria-hidden="true" />
       <div className="container-km grid gap-10 py-14 md:grid-cols-4">
         <div>
           <LogoMark />
-          <p className="mt-3 text-sm text-primary-foreground/80">Il buono di qui, a casa tua.</p>
+          <p className="mt-2 font-hand text-2xl leading-none text-primary-foreground">Il buono di qui, a casa tua.</p>
           <p className="mt-4 max-w-xs text-sm text-primary-foreground/70">
             Il mercato digitale dei produttori locali di Vasto e San Salvo.
           </p>

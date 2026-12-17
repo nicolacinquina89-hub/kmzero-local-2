@@ -9,7 +9,7 @@ import { produttori } from "@/data/km-zero";
 export const Route = createFileRoute("/produttori/")({
   head: () => ({
     meta: [
-      { title: "I produttori locali di Vasto e San Salvo | KM Zero" },
+      { title: "I nostri produttori locali | KM Zero" },
       {
         name: "description",
         content:
@@ -41,7 +41,6 @@ function ProduttoriPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Territorio"
         title="Conosci chi coltiva ciò che mangi."
         subtitle="Dietro ogni prodotto c'è un'azienda, una famiglia e un territorio. Per questo mostriamo sempre chi lo produce e da dove arriva."
       />
@@ -86,15 +85,21 @@ function ProduttoriPage() {
 
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {visibili.map((p) => (
-            <article key={p.slug} className="overflow-hidden rounded-3xl bg-card shadow-[var(--shadow-card)]">
-              <img
-                src={p.immagine}
-                alt={`${p.produttore} dell'azienda ${p.azienda} nel comune di ${p.comune}`}
-                loading="lazy"
-                width={1200}
-                height={900}
-                className="aspect-[4/3] w-full object-cover"
-              />
+            <article key={p.slug} className="overflow-hidden rounded-3xl bg-card shadow-[var(--shadow-card)] ring-1 ring-border">
+              {p.immagine.startsWith("/__l5e") ? (
+                <div className="mkt-crate flex aspect-[4/3] w-full items-center justify-center rounded-none border-x-0 border-t-0 p-6">
+                  <span className="mkt-plate px-4 py-2 text-center text-base">{p.azienda}</span>
+                </div>
+              ) : (
+                <img
+                  src={p.immagine}
+                  alt={`${p.produttore} dell'azienda ${p.azienda} nel comune di ${p.comune}`}
+                  loading="lazy"
+                  width={1200}
+                  height={900}
+                  className="aspect-[4/3] w-full object-cover"
+                />
+              )}
               <div className="p-6">
                 <h2 className="text-lg">{p.azienda}</h2>
                 <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">

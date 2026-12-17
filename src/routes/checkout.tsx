@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { Check, CheckCircle2, CreditCard, Wallet, Banknote, Loader2, ArrowLeft, ArrowRight } from "lucide-react";
+import { Check, CheckCircle2, CreditCard, Wallet, Banknote, Loader2, ArrowLeft, ArrowRight, Lock, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,8 +10,10 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Separator } from "@/components/ui/separator";
 import { PageHeader } from "@/components/PageHeader";
 import { Logo } from "@/components/Logo";
-import { COMUNI_SERVITI, comuneServito, FASCE_ORARIE, formatEuro, getFrequenza, GIORNI_CONSEGNA } from "@/data/km-zero";
+import { CassettaMiniatura } from "@/components/CassettaMiniatura";
+import { COMUNI_SERVITI, comuneServito, FASCE_ORARIE, formatEuro, getFrequenza, GIORNI_CONSEGNA, whatsappLink } from "@/data/km-zero";
 import { useCart } from "@/lib/cart";
+import { registraAbbonamento } from "@/lib/famiglie";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -43,12 +45,47 @@ type Dati = {
 
 const steps = ["Dati", "Consegna", "Pagamento", "Riepilogo"];
 
+const EMAIL_RE = /^\S+@\S+\.\S+$/;
+
+// Quali campi vengono validati in ogni passo (per errori inline + riepilogo).
+const CAMPI_STEP: Record<number, (keyof Dati)[]> = {
+  0: ["nome", "cognome", "email", "telefono"],
+  1: ["indirizzo", "civico", "cap", "citta"],
+};
+
+// Messaggio d'errore per singolo campo ("" = valido).
+function messaggioCampo(k: keyof Dati, d: Dati): string {
+  switch (k) {
+    case "nome":
+      return d.nome.trim() ? "" : "Inserisci il nome.";
+    case "cognome":
+      return d.cognome.trim() ? "" : "Inserisci il cognome.";
+    case "email":
+      return EMAIL_RE.test(d.email) ? "" : "Inserisci un'e-mail valida.";
+    case "telefono":
+      return d.telefono.trim().length >= 6 ? "" : "Inserisci un numero di telefono valido.";
+    case "indirizzo":
+      return d.indirizzo.trim() ? "" : "Inserisci l'indirizzo.";
+    case "civico":
+      return d.civico.trim() ? "" : "Inserisci il numero civico.";
+    case "cap":
+      return /^\d{5}$/.test(d.cap.trim()) ? "" : "Inserisci un CAP di 5 cifre.";
+    case "citta":
+      if (!d.citta.trim()) return "Inserisci la città.";
+      if (!comuneServito(d.citta)) return `Consegniamo solo nei comuni di ${COMUNI_SERVITI.join(" e ")}.`;
+      return "";
+    default:
+      return "";
+  }
+}
+
 function Checkout() {
   const { detailed, detailedExtras, subtotal, shipping, discount, scontoAbbonamento, ricorrenti, total, totaleRicorrente, clear } = useCart();
   const [step, setStep] = useState(0);
   const [loading, setLoading] = useState(false);
   const [ordineFatto, setOrdineFatto] = useState(false);
-  const [errori, setErrori] = useState<string[]>([]);
+  const [avvisatoZona, setAvvisatoZona] = useState(false);
+  const [errori, setErrori] = useState<Partial<Record<keyof Dati, string>>>({});
   const [d, setD] = useState<Dati>({
     nome: "",
     cognome: "",
@@ -64,40 +101,84 @@ function Checkout() {
     pagamento: "carta",
   });
 
-  const set = (k: keyof Dati, v: string) => setD((prev) => ({ ...prev, [k]: v }));
+  const set = (k: keyof Dati, v: string) => {
+    setD((prev) => ({ ...prev, [k]: v }));
+    if (k === "citta") setAvvisatoZona(false);
+    // Se il campo mostrava già un errore, azzeralo appena ridiventa valido (feedback live,
+    // non solo al blur o al submit). La città resta affidata al messaggio live sotto il campo.
+    setErrori((prev) => {
+      if (!prev[k]) return prev;
+      const n = { ...prev };
+      if (k === "citta") {
+        delete n[k];
+        return n;
+      }
+      const m = messaggioCampo(k, { ...d, [k]: v });
+      if (m) n[k] = m;
+      else delete n[k];
+      return n;
+    });
+  };
   const cittaServita = comuneServito(d.citta);
 
-  const valida = (s: number): string[] => {
-    const e: string[] = [];
-    if (s === 0) {
-      if (!d.nome.trim()) e.push("Inserisci il nome.");
-      if (!d.cognome.trim()) e.push("Inserisci il cognome.");
-      if (!/^\S+@\S+\.\S+$/.test(d.email)) e.push("Inserisci un'e-mail valida.");
-      if (d.telefono.trim().length < 6) e.push("Inserisci un numero di telefono valido.");
-    }
-    if (s === 1) {
-      if (!d.indirizzo.trim()) e.push("Inserisci l'indirizzo.");
-      if (!d.civico.trim()) e.push("Inserisci il numero civico.");
-      if (!/^\d{5}$/.test(d.cap.trim())) e.push("Inserisci un CAP di 5 cifre.");
-      if (!d.citta.trim()) e.push("Inserisci la città.");
-      else if (!cittaServita) e.push(`Consegniamo solo nei comuni di ${COMUNI_SERVITI.join(" e ")}.`);
+  const alertErrori = useRef<HTMLDivElement>(null);
+
+  const valida = (s: number): Partial<Record<keyof Dati, string>> => {
+    const e: Partial<Record<keyof Dati, string>> = {};
+    for (const k of CAMPI_STEP[s] ?? []) {
+      const m = messaggioCampo(k, d);
+      if (m) e[k] = m;
     }
     return e;
+  };
+
+  // Valida al blur solo se l'utente ha scritto qualcosa (niente errori prematuri
+  // su un campo ancora intatto). Per la città la copertura del comune resta
+  // affidata al messaggio live sotto il campo e al controllo finale su "Continua".
+  const onBlurCampo = (k: keyof Dati) => {
+    const val = d[k].trim();
+    setErrori((prev) => {
+      const n = { ...prev };
+      if (!val || k === "citta") {
+        delete n[k];
+        return n;
+      }
+      const m = messaggioCampo(k, d);
+      if (m) n[k] = m;
+      else delete n[k];
+      return n;
+    });
+  };
+
+  const vaiAlCampo = (id: string) => {
+    const el = document.getElementById(id);
+    el?.scrollIntoView({ block: "center", behavior: "smooth" });
+    el?.focus({ preventScroll: true });
   };
 
   const avanti = () => {
     const e = valida(step);
     setErrori(e);
-    if (e.length === 0) setStep((s) => Math.min(steps.length - 1, s + 1));
+    if (Object.keys(e).length === 0) {
+      setStep((s) => Math.min(steps.length - 1, s + 1));
+    } else {
+      requestAnimationFrame(() => alertErrori.current?.focus());
+    }
   };
+
+  const waLink = whatsappLink("Ciao! Ho una domanda sul mio ordine KM Zero.");
 
   const conferma = () => {
     setLoading(true);
     // Solo interfaccia: nessuna transazione reale.
     // Struttura pronta per una futura integrazione con Stripe (createServerFn -> PaymentIntent).
+    // Incrementa il contatore "famiglie servite" solo se l'ordine contiene
+    // almeno un abbonamento (consegna ricorrente), non per gli ordini singoli.
+    const haAbbonamento = detailed.some(({ item }) => item.frequenza !== "singolo");
     window.setTimeout(() => {
       setLoading(false);
       setOrdineFatto(true);
+      if (haAbbonamento) registraAbbonamento();
       clear();
       toast.success("Ordine dimostrativo confermato");
     }, 900);
@@ -169,11 +250,25 @@ function Checkout() {
             ))}
           </ol>
 
-          {errori.length > 0 && (
-            <div role="alert" className="mb-6 rounded-2xl border border-destructive/40 bg-destructive/10 p-4 text-sm">
-              <ul className="list-inside list-disc space-y-1">
-                {errori.map((e) => (
-                  <li key={e}>{e}</li>
+          {Object.keys(errori).length > 0 && (
+            <div
+              ref={alertErrori}
+              tabIndex={-1}
+              role="alert"
+              className="mb-6 rounded-2xl border border-destructive/40 bg-destructive/10 p-4 text-sm outline-none"
+            >
+              <p className="font-medium text-destructive">C'è un problema. Controlla questi campi:</p>
+              <ul className="mt-2 space-y-1">
+                {(Object.entries(errori) as [keyof Dati, string][]).map(([id, msg]) => (
+                  <li key={id}>
+                    <button
+                      type="button"
+                      onClick={() => vaiAlCampo(id)}
+                      className="text-left text-destructive underline underline-offset-2 hover:no-underline"
+                    >
+                      {msg}
+                    </button>
+                  </li>
                 ))}
               </ul>
             </div>
@@ -184,10 +279,10 @@ function Checkout() {
               <fieldset>
                 <legend className="text-xl">Dati personali</legend>
                 <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                  <Field id="nome" label="Nome" value={d.nome} onChange={(v) => set("nome", v)} autoComplete="given-name" />
-                  <Field id="cognome" label="Cognome" value={d.cognome} onChange={(v) => set("cognome", v)} autoComplete="family-name" />
-                  <Field id="email" label="E-mail" type="email" value={d.email} onChange={(v) => set("email", v)} autoComplete="email" />
-                  <Field id="telefono" label="Telefono" type="tel" value={d.telefono} onChange={(v) => set("telefono", v)} autoComplete="tel" />
+                  <Field id="nome" label="Nome" value={d.nome} onChange={(v) => set("nome", v)} onBlur={() => onBlurCampo("nome")} error={errori.nome} autoComplete="given-name" />
+                  <Field id="cognome" label="Cognome" value={d.cognome} onChange={(v) => set("cognome", v)} onBlur={() => onBlurCampo("cognome")} error={errori.cognome} autoComplete="family-name" />
+                  <Field id="email" label="E-mail" type="email" value={d.email} onChange={(v) => set("email", v)} onBlur={() => onBlurCampo("email")} error={errori.email} helper="Ti inviamo qui la conferma dell'ordine." autoComplete="email" />
+                  <Field id="telefono" label="Telefono" type="tel" value={d.telefono} onChange={(v) => set("telefono", v)} onBlur={() => onBlurCampo("telefono")} error={errori.telefono} helper="Lo usiamo solo per avvisarti sulla consegna." autoComplete="tel" />
                 </div>
               </fieldset>
             )}
@@ -196,18 +291,49 @@ function Checkout() {
               <fieldset>
                 <legend className="text-xl">Indirizzo e consegna</legend>
                 <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                  <Field id="indirizzo" label="Indirizzo" value={d.indirizzo} onChange={(v) => set("indirizzo", v)} autoComplete="address-line1" />
-                  <Field id="civico" label="Numero civico" value={d.civico} onChange={(v) => set("civico", v)} />
-                  <Field id="cap" label="CAP" value={d.cap} onChange={(v) => set("cap", v.replace(/\D/g, "").slice(0, 5))} autoComplete="postal-code" />
-                  <Field id="citta" label="Città" value={d.citta} onChange={(v) => set("citta", v)} autoComplete="address-level2" />
+                  <Field id="indirizzo" label="Indirizzo" value={d.indirizzo} onChange={(v) => set("indirizzo", v)} onBlur={() => onBlurCampo("indirizzo")} error={errori.indirizzo} autoComplete="address-line1" />
+                  <Field id="civico" label="Numero civico" value={d.civico} onChange={(v) => set("civico", v)} onBlur={() => onBlurCampo("civico")} error={errori.civico} />
+                  <Field id="cap" label="CAP" value={d.cap} onChange={(v) => set("cap", v.replace(/\D/g, "").slice(0, 5))} onBlur={() => onBlurCampo("cap")} error={errori.cap} autoComplete="postal-code" />
+                  <Field id="citta" label="Città" value={d.citta} onChange={(v) => set("citta", v)} onBlur={() => onBlurCampo("citta")} error={d.citta.trim() ? undefined : errori.citta} autoComplete="address-level2" />
                 </div>
 
-                {d.citta.trim() && (
-                  <p className={`mt-3 text-sm ${cittaServita ? "text-primary" : "text-destructive"}`} aria-live="polite">
-                    {cittaServita
-                      ? "Consegniamo nel tuo comune."
-                      : `Non consegniamo ancora qui. Serviamo ${COMUNI_SERVITI.join(" e ")}.`}
+                {d.citta.trim() && cittaServita && (
+                  <p className="mt-3 text-sm text-primary" aria-live="polite">
+                    Consegniamo nel tuo comune.
                   </p>
+                )}
+
+                {d.citta.trim() && !cittaServita && (
+                  <div className="mt-3 rounded-2xl border border-mkt-sun-deep/30 bg-mkt-sun/10 p-4" aria-live="polite">
+                    {avvisatoZona ? (
+                      <p className="flex items-start gap-2 text-sm font-medium text-mkt-green-deep">
+                        <CheckCircle2 className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+                        Perfetto: ti scriviamo appena arriviamo a {d.citta.trim()}.
+                      </p>
+                    ) : (
+                      <>
+                        <p className="text-sm">
+                          Stiamo allargando le consegne zona per zona. Ti avvisiamo appena arriviamo da te — e nessun
+                          ordine parte finché la tua zona non è coperta.
+                        </p>
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          className="mt-3 h-11 rounded-full px-5"
+                          onClick={() => {
+                            if (!EMAIL_RE.test(d.email)) {
+                              toast.error("Aggiungi la tua e-mail nel passo precedente per essere avvisato.");
+                              return;
+                            }
+                            setAvvisatoZona(true);
+                            toast.success("Ti avviseremo appena arriviamo nella tua zona.");
+                          }}
+                        >
+                          Avvisami quando arrivo nella tua zona
+                        </Button>
+                      </>
+                    )}
+                  </div>
                 )}
 
                 <div className="mt-6">
@@ -224,10 +350,10 @@ function Checkout() {
                 </div>
 
                 <div className="mt-6 rounded-2xl border border-border bg-secondary/40 p-4 text-sm">
-                  <p className="font-medium">Consegna il {GIORNI_CONSEGNA[0]!.label.toLowerCase()} {FASCE_ORARIE[0]!.label}</p>
+                  <p className="font-medium">Consegna il {GIORNI_CONSEGNA[0]!.label.toLowerCase()}</p>
                   <p className="mt-1 text-muted-foreground">
-                    Consegniamo una volta a settimana, il lunedì dalle 17:00 in poi. Gli ordini si chiudono la domenica
-                    alle 18:00.
+                    Consegniamo una volta a settimana, il lunedì. In giornata, intorno alle 17:00, ti scriviamo su
+                    WhatsApp l'orario esatto del tuo passaggio. Gli ordini si chiudono la domenica alle 18:00.
                   </p>
                 </div>
               </fieldset>
@@ -306,16 +432,36 @@ function Checkout() {
 
                 <Button
                   size="lg"
-                  className="mt-8 h-13 w-full rounded-full text-base"
+                  className="mt-8 h-13 w-full rounded-full border-2 border-mkt-sun-deep !bg-mkt-sun text-base !text-mkt-ink shadow-[var(--shadow-card)] hover:!bg-[#ffc02f]"
                   onClick={conferma}
                   disabled={loading}
                 >
                   {loading && <Loader2 className="mr-2 size-4 animate-spin" aria-hidden="true" />}
                   Conferma ordine
                 </Button>
-                <p className="mt-3 text-center text-xs text-muted-foreground">
-                  Checkout dimostrativo: nessun pagamento verrà addebitato.
-                </p>
+                <div className="mt-4 space-y-2 text-center text-xs text-muted-foreground">
+                  <p className="flex items-center justify-center gap-2">
+                    <Lock className="size-3.5 shrink-0 text-mkt-green" aria-hidden="true" />
+                    Nessun pagamento verrà addebitato · i tuoi dati non vengono condivisi.
+                  </p>
+                  {waLink && (
+                    <p className="flex items-center justify-center gap-2">
+                      <MessageCircle className="size-3.5 shrink-0 text-mkt-green" aria-hidden="true" />
+                      <span>
+                        Un dubbio prima di confermare?{" "}
+                        <a
+                          href={waLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium text-mkt-green-deep underline-offset-2 hover:underline"
+                        >
+                          Scrivici su WhatsApp
+                        </a>
+                        .
+                      </span>
+                    </p>
+                  )}
+                </div>
               </div>
             )}
 
@@ -329,7 +475,7 @@ function Checkout() {
                 <ArrowLeft className="mr-2 size-4" aria-hidden="true" /> Indietro
               </Button>
               {step < steps.length - 1 && (
-                <Button className="rounded-full" onClick={avanti}>
+                <Button className="rounded-full border-2 border-mkt-sun-deep !bg-mkt-sun !text-mkt-ink hover:!bg-[#ffc02f]" onClick={avanti}>
                   Continua <ArrowRight className="ml-2 size-4" aria-hidden="true" />
                 </Button>
               )}
@@ -340,18 +486,26 @@ function Checkout() {
         <aside className="h-fit rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-card)] lg:sticky lg:top-24">
           <h2 className="text-lg">Il tuo ordine</h2>
           <ul className="mt-4 space-y-3 text-sm">
-            {detailed.map(({ item, cassetta }) => (
-              <li key={item.slug} className="flex items-center gap-3">
-                <img src={cassetta.immagine} alt="" loading="lazy" width={100} height={100} className="size-12 rounded-xl object-cover" />
-                <span className="flex-1">
-                  {cassetta.nome} × {item.qty}
-                  <span className="block text-xs text-muted-foreground">
-                    Consegna {getFrequenza(item.frequenza).breve}
+            {detailed.map(({ item, cassetta }) => {
+              const contenuto = cassetta.contenuto.filter((p) => !(item.esclusi ?? []).includes(p));
+              return (
+                <li key={item.slug} className="flex items-start gap-3">
+                  <CassettaMiniatura className="size-12 shrink-0 rounded-xl" />
+                  <span className="flex-1">
+                    {cassetta.nome} × {item.qty}
+                    <span className="block text-xs text-muted-foreground">
+                      Consegna {getFrequenza(item.frequenza).breve}
+                    </span>
+                    {contenuto.length > 0 && (
+                      <span className="mt-1 block text-xs text-muted-foreground">
+                        <span className="font-medium text-foreground/70">Questa settimana:</span> {contenuto.join(" · ")}
+                      </span>
+                    )}
                   </span>
-                </span>
-                <span className="font-medium">{formatEuro(cassetta.prezzo * item.qty)}</span>
-              </li>
-            ))}
+                  <span className="shrink-0 font-medium">{formatEuro(cassetta.prezzo * item.qty)}</span>
+                </li>
+              );
+            })}
             {detailedExtras.map(({ item, extra }) => (
               <li key={item.id} className="flex items-center gap-3">
                 <span className="flex-1">
@@ -369,7 +523,7 @@ function Checkout() {
               <span>{formatEuro(subtotal)}</span>
             </div>
             {discount > 0 && (
-              <div className="flex justify-between text-terracotta">
+              <div className="flex justify-between text-mkt-green-deep">
                 <span>Sconto</span>
                 <span>−{formatEuro(discount)}</span>
               </div>
@@ -382,7 +536,7 @@ function Checkout() {
           <Separator className="my-5" />
           <div className="flex items-baseline justify-between">
             <span className="font-semibold">Paghi oggi</span>
-            <span className="text-2xl font-semibold text-primary">{formatEuro(total)}</span>
+            <span className="rounded-lg bg-mkt-sun px-2.5 py-1 text-2xl font-semibold text-mkt-ink">{formatEuro(total)}</span>
           </div>
           {ricorrenti > 0 && (
             <>
@@ -422,6 +576,9 @@ function Field({
   autoComplete,
   placeholder,
   disabled,
+  error,
+  onBlur,
+  helper,
 }: {
   id: string;
   label: string;
@@ -431,7 +588,13 @@ function Field({
   autoComplete?: string;
   placeholder?: string;
   disabled?: boolean;
+  error?: string;
+  onBlur?: () => void;
+  helper?: string;
 }) {
+  const errId = `${id}-error`;
+  const helpId = `${id}-help`;
+  const describedBy = [helper ? helpId : null, error ? errId : null].filter(Boolean).join(" ") || undefined;
   return (
     <div>
       <Label htmlFor={id} className="mb-2 block text-sm font-medium">
@@ -445,8 +608,21 @@ function Field({
         autoComplete={autoComplete ?? "off"}
         disabled={disabled ?? false}
         onChange={(e) => onChange(e.target.value)}
-        className="h-12 rounded-full px-5"
+        onBlur={onBlur}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy}
+        className={`h-12 rounded-full px-5 ${error ? "border-destructive" : ""}`}
       />
+      {helper && (
+        <p id={helpId} className="mt-1.5 px-1 text-sm text-muted-foreground">
+          {helper}
+        </p>
+      )}
+      {error && (
+        <p id={errId} className="mt-0.5 px-1 text-sm text-destructive">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
