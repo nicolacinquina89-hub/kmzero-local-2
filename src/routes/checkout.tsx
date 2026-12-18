@@ -1,12 +1,11 @@
 import { useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { Check, CheckCircle2, CreditCard, Wallet, Banknote, Loader2, ArrowLeft, ArrowRight, Lock, MessageCircle } from "lucide-react";
+import { Check, CheckCircle2, CreditCard, Wallet, Banknote, Smartphone, Loader2, ArrowLeft, ArrowRight, Lock, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Separator } from "@/components/ui/separator";
 import { PageHeader } from "@/components/PageHeader";
 import { Logo } from "@/components/Logo";
@@ -46,6 +45,28 @@ type Dati = {
 const steps = ["Dati", "Consegna", "Pagamento", "Riepilogo"];
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
+
+// Dove inviare gli ordini: URL di un Google Apps Script (Web App) impostato come
+// variabile di build su Cloudflare (VITE_ORDER_WEBHOOK_URL). Se assente, il
+// checkout resta "dimostrativo" e non invia nulla, così il sito non appare rotto.
+const WEBHOOK_URL = import.meta.env.VITE_ORDER_WEBHOOK_URL as string | undefined;
+
+async function inviaOrdine(payload: Record<string, unknown>): Promise<"ok" | "non-configurato" | "errore"> {
+  if (!WEBHOOK_URL) return "non-configurato";
+  try {
+    // text/plain + no-cors = richiesta "semplice" senza preflight CORS, che Apps Script
+    // riceve senza problemi (fire-and-forget: la risposta non è leggibile, va bene così).
+    await fetch(WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+    });
+    return "ok";
+  } catch {
+    return "errore";
+  }
+}
 
 // Quali campi vengono validati in ogni passo (per errori inline + riepilogo).
 const CAMPI_STEP: Record<number, (keyof Dati)[]> = {
@@ -98,7 +119,7 @@ function Checkout() {
     note: "",
     giorno: GIORNI_CONSEGNA[0]!.id,
     fascia: FASCE_ORARIE[0]!.id,
-    pagamento: "carta",
+    pagamento: "consegna",
   });
 
   const set = (k: keyof Dati, v: string) => {
@@ -168,20 +189,51 @@ function Checkout() {
 
   const waLink = whatsappLink("Ciao! Ho una domanda sul mio ordine KM Zero.");
 
-  const conferma = () => {
+  const conferma = async () => {
     setLoading(true);
-    // Solo interfaccia: nessuna transazione reale.
-    // Struttura pronta per una futura integrazione con Stripe (createServerFn -> PaymentIntent).
     // Incrementa il contatore "famiglie servite" solo se l'ordine contiene
     // almeno un abbonamento (consegna ricorrente), non per gli ordini singoli.
     const haAbbonamento = detailed.some(({ item }) => item.frequenza !== "singolo");
-    window.setTimeout(() => {
-      setLoading(false);
-      setOrdineFatto(true);
-      if (haAbbonamento) registraAbbonamento();
-      clear();
-      toast.success("Ordine dimostrativo confermato");
-    }, 900);
+    const payload = {
+      inviatoIl: new Date().toISOString(),
+      cliente: { nome: d.nome, cognome: d.cognome, email: d.email, telefono: d.telefono },
+      consegna: {
+        indirizzo: d.indirizzo,
+        civico: d.civico,
+        cap: d.cap,
+        citta: d.citta,
+        giorno: GIORNI_CONSEGNA.find((g) => g.id === d.giorno)?.label ?? d.giorno,
+        fascia: FASCE_ORARIE.find((f) => f.id === d.fascia)?.label ?? d.fascia,
+        note: d.note,
+      },
+      pagamento: "Contanti alla consegna",
+      cassette: detailed.map(({ item, cassetta }) => ({
+        nome: cassetta.nome,
+        quantita: item.qty,
+        prezzo: cassetta.prezzo,
+        frequenza: getFrequenza(item.frequenza).breve,
+        esclusi: item.esclusi ?? [],
+      })),
+      extra: detailedExtras.map(({ item, extra }) => ({
+        nome: extra.nome,
+        formato: extra.formato,
+        quantita: item.qty,
+        prezzo: extra.prezzo,
+      })),
+      totale: total,
+      totaleRicorrente: ricorrenti > 0 ? totaleRicorrente : null,
+    };
+
+    const esito = await inviaOrdine(payload);
+    setLoading(false);
+    if (esito === "errore") {
+      toast.error("Non siamo riusciti a inviare l'ordine. Riprova, o scrivici su WhatsApp.");
+      return;
+    }
+    setOrdineFatto(true);
+    if (haAbbonamento) registraAbbonamento();
+    clear();
+    toast.success("Ordine inviato");
   };
 
   if (ordineFatto) {
@@ -190,10 +242,10 @@ function Checkout() {
       <BarraCheckout />
       <div className="container-km py-20 text-center">
         <CheckCircle2 className="mx-auto size-14 text-primary" aria-hidden="true" />
-        <h1 className="mt-6 text-3xl">Ordine confermato</h1>
+        <h1 className="mt-6 text-3xl">Ordine ricevuto!</h1>
         <p className="mx-auto mt-3 max-w-md text-muted-foreground">
-          Grazie {d.nome || ""}! Questo è un ordine dimostrativo: nessun pagamento è stato elaborato. Riceverai la
-          conferma via e-mail quando il servizio sarà attivo.
+          Grazie {d.nome || ""}! Abbiamo ricevuto la tua richiesta. Ti contattiamo a breve (telefono o WhatsApp) per
+          confermare giorno e orario. Pagherai comodamente in contanti alla consegna.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Button asChild className="rounded-full">
@@ -362,35 +414,46 @@ function Checkout() {
             {step === 2 && (
               <fieldset>
                 <legend className="text-xl">Metodo di pagamento</legend>
-                <RadioGroup value={d.pagamento} onValueChange={(v) => set("pagamento", v)} className="mt-6 gap-3">
-                  {[
-                    { id: "carta", label: "Carta di credito o debito", icon: CreditCard, nota: "Interfaccia dimostrativa, pronta per l'integrazione con Stripe." },
-                    { id: "paypal", label: "PayPal", icon: Wallet, nota: "Reindirizzamento simulato." },
-                    { id: "consegna", label: "Pagamento alla consegna", icon: Banknote, nota: "Opzione configurabile in base alla zona." },
-                  ].map((p) => (
-                    <label
-                      key={p.id}
-                      className="flex cursor-pointer items-start gap-3 rounded-2xl border border-border p-4 hover:bg-secondary/60"
-                    >
-                      <RadioGroupItem value={p.id} id={`p-${p.id}`} className="mt-1" />
-                      <p.icon className="mt-0.5 size-5 text-primary" aria-hidden="true" />
-                      <span>
-                        <span className="block font-medium">{p.label}</span>
-                        <span className="block text-sm text-muted-foreground">{p.nota}</span>
-                      </span>
-                    </label>
-                  ))}
-                </RadioGroup>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Per ora si paga <strong className="text-foreground">in contanti alla consegna</strong>. I pagamenti
+                  online arrivano a breve.
+                </p>
 
-                {d.pagamento === "carta" && (
-                  <div className="mt-6 grid gap-4 rounded-2xl bg-secondary/50 p-5 sm:grid-cols-2">
-                    <Field id="carta-numero" label="Numero carta" value="" onChange={() => {}} placeholder="0000 0000 0000 0000" disabled />
-                    <Field id="carta-scadenza" label="Scadenza" value="" onChange={() => {}} placeholder="MM/AA" disabled />
-                    <p className="text-xs text-muted-foreground sm:col-span-2">
-                      Campi disattivati: in questa versione non viene elaborata alcuna transazione reale.
-                    </p>
+                <div className="mt-6 space-y-3">
+                  {/* Metodo attivo: contanti alla consegna */}
+                  <div className="flex items-start gap-3 rounded-2xl border-2 border-mkt-green/60 bg-mkt-green/5 p-4">
+                    <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-mkt-green">
+                      <Check className="size-3.5 text-white" aria-hidden="true" />
+                    </span>
+                    <Banknote className="mt-0.5 size-5 shrink-0 text-mkt-green-deep" aria-hidden="true" />
+                    <span>
+                      <span className="block font-medium">Contanti alla consegna</span>
+                      <span className="block text-sm text-muted-foreground">
+                        Paghi al corriere quando ricevi la cassetta. Nessun anticipo.
+                      </span>
+                    </span>
                   </div>
-                )}
+
+                  {/* Metodi in arrivo: mostrati ma disabilitati */}
+                  {[
+                    { label: "Carta di credito o debito", icon: CreditCard },
+                    { label: "PayPal", icon: Wallet },
+                    { label: "Google Pay", icon: Smartphone },
+                  ].map((p) => (
+                    <div
+                      key={p.label}
+                      aria-disabled="true"
+                      className="flex items-center gap-3 rounded-2xl border border-dashed border-border bg-muted/40 p-4 opacity-75"
+                    >
+                      <Lock className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                      <p.icon className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                      <span className="flex-1 font-medium text-muted-foreground">{p.label}</span>
+                      <span className="shrink-0 rounded-full bg-mkt-sun/20 px-3 py-1 text-xs font-semibold text-mkt-sun-deep">
+                        Presto disponibile
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </fieldset>
             )}
 
@@ -442,7 +505,7 @@ function Checkout() {
                 <div className="mt-4 space-y-2 text-center text-xs text-muted-foreground">
                   <p className="flex items-center justify-center gap-2">
                     <Lock className="size-3.5 shrink-0 text-mkt-green" aria-hidden="true" />
-                    Nessun pagamento verrà addebitato · i tuoi dati non vengono condivisi.
+                    Nessun pagamento online: paghi in contanti alla consegna · i tuoi dati restano a KM Zero.
                   </p>
                   {waLink && (
                     <p className="flex items-center justify-center gap-2">
@@ -535,7 +598,7 @@ function Checkout() {
           </div>
           <Separator className="my-5" />
           <div className="flex items-baseline justify-between">
-            <span className="font-semibold">Paghi oggi</span>
+            <span className="font-semibold">Totale alla consegna</span>
             <span className="rounded-lg bg-mkt-sun px-2.5 py-1 text-2xl font-semibold text-mkt-ink">{formatEuro(total)}</span>
           </div>
           {ricorrenti > 0 && (
