@@ -46,10 +46,14 @@ const steps = ["Dati", "Consegna", "Pagamento", "Riepilogo"];
 
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 
-// Dove inviare gli ordini: URL di un Google Apps Script (Web App) impostato come
-// variabile di build su Cloudflare (VITE_ORDER_WEBHOOK_URL). Se assente, il
-// checkout resta "dimostrativo" e non invia nulla, così il sito non appare rotto.
-const WEBHOOK_URL = import.meta.env.VITE_ORDER_WEBHOOK_URL as string | undefined;
+// Dove inviare gli ordini: Web App di Google Apps Script. Di norma si legge dalla
+// variabile di build VITE_ORDER_WEBHOOK_URL (così è sovrascrivibile senza toccare il
+// codice); in mancanza si usa l'URL predefinito qui sotto. È un endpoint "solo
+// scrittura": aggiunge una riga al foglio ordini e invia un'email al titolare.
+const DEFAULT_WEBHOOK_URL =
+  "https://script.google.com/macros/s/AKfycbxNPlHZ91da1ndEoAGR24ILZ2806l84wfYORYpOFjhWQXMn33IQeu7UcSpzErWZV6C1/exec";
+const WEBHOOK_URL =
+  (import.meta.env.VITE_ORDER_WEBHOOK_URL as string | undefined) || DEFAULT_WEBHOOK_URL;
 
 async function inviaOrdine(payload: Record<string, unknown>): Promise<"ok" | "non-configurato" | "errore"> {
   if (!WEBHOOK_URL) return "non-configurato";
