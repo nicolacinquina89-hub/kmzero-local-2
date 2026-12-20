@@ -60,13 +60,13 @@ export function Header() {
 
         <nav
           aria-label="Navigazione principale"
-          className="ml-4 hidden flex-1 items-center gap-3 overflow-x-auto lg:flex lg:ml-8 lg:gap-6"
+          className="ml-4 hidden flex-1 items-center gap-3 xl:flex xl:ml-8 xl:gap-6"
         >
           {nav.map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className="shrink-0 text-sm font-medium text-foreground/80 transition-colors hover:text-primary lg:text-base"
+              className="shrink-0 text-sm font-medium text-foreground/80 transition-colors hover:text-primary xl:text-base"
               activeProps={{ className: "text-primary font-semibold" }}
             >
               {l.label}
@@ -74,14 +74,14 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex flex-1 lg:hidden" aria-hidden="true" />
+        <div className="flex flex-1 xl:hidden" aria-hidden="true" />
 
         <Sheet>
           <SheetTrigger asChild>
             <Button
               variant="ghost"
               size="icon"
-              className="h-11 w-11 rounded-full lg:hidden"
+              className="h-11 w-11 rounded-full xl:hidden"
               aria-label="Apri menu"
             >
               <Menu className="size-5" />

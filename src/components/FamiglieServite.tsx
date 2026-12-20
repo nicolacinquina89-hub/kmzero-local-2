@@ -21,29 +21,36 @@ export function FamiglieServite() {
     setTotale(target);
     if (target <= 0) return;
 
-    const entra = window.setTimeout(() => setVisibile(true), 1400);
-
+    const timers: number[] = [];
     const riduciMovimento = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+    timers.push(window.setTimeout(() => setVisibile(true), 1400));
+
     if (riduciMovimento) {
-      setDisplay(target);
+      timers.push(window.setTimeout(() => setDisplay(target), 1400));
     } else {
       const durata = 1100;
-      const avvio = window.setTimeout(() => {
-        const inizio = performance.now();
-        const tick = (ora: number) => {
-          const t = Math.min(1, (ora - inizio) / durata);
-          setDisplay(Math.round(target * (1 - Math.pow(1 - t, 3))));
-          if (t < 1) rafRef.current = requestAnimationFrame(tick);
-        };
-        rafRef.current = requestAnimationFrame(tick);
-      }, 1500);
-      return () => {
-        window.clearTimeout(entra);
-        window.clearTimeout(avvio);
-        if (rafRef.current) cancelAnimationFrame(rafRef.current);
-      };
+      timers.push(
+        window.setTimeout(() => {
+          const inizio = performance.now();
+          const tick = (ora: number) => {
+            const t = Math.min(1, (ora - inizio) / durata);
+            setDisplay(Math.round(target * (1 - Math.pow(1 - t, 3))));
+            if (t < 1) rafRef.current = requestAnimationFrame(tick);
+          };
+          rafRef.current = requestAnimationFrame(tick);
+        }, 1500),
+      );
     }
-    return () => window.clearTimeout(entra);
+
+    // Si ritira da solo dopo il conteggio, così non resta a coprire il contenuto.
+    timers.push(window.setTimeout(() => setVisibile(false), 7000));
+    timers.push(window.setTimeout(() => setChiuso(true), 7600));
+
+    return () => {
+      timers.forEach((t) => window.clearTimeout(t));
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
   }, []);
 
   if (totale === null || totale <= 0 || chiuso) return null;

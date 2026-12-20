@@ -12,8 +12,19 @@ export function CassettaCardCompact({ cassetta }: { cassetta: Cassetta }) {
   const anteprima = cassetta.contenuto.slice(0, 4).join(" · ");
 
   return (
-    <article className="mkt-crate flex flex-col p-4 pt-6 sm:p-5 sm:pt-7">
-      <div className="flex items-start justify-between gap-3">
+    <article className="mkt-crate flex flex-col p-4 pt-5 sm:p-5 sm:pt-6">
+      <div className="overflow-hidden rounded-[0.6rem] border-2 border-mkt-wood-deep">
+        <img
+          src={cassetta.immagine}
+          alt={`${cassetta.nome}: frutta e verdura di stagione appena raccolta`}
+          loading="lazy"
+          width={1254}
+          height={1254}
+          className="aspect-[4/3] w-full object-cover"
+        />
+      </div>
+
+      <div className="mt-4 flex items-start justify-between gap-3">
         <span className="mkt-plate px-3 py-1.5 text-sm">{nomeBreve}</span>
         <span className="mkt-price text-xl">{formatEuro(cassetta.prezzo)}</span>
       </div>
