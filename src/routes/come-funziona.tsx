@@ -23,7 +23,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { CONFIG_ORDINE, GIORNI_CONSEGNA, COMUNI_SERVITI, NOTA_VARIAZIONI } from "@/data/km-zero";
+import { CONFIG_ORDINE, GIORNI_CONSEGNA, FASCE_ORARIE, COMUNI_SERVITI, NOTA_VARIAZIONI } from "@/data/km-zero";
 
 export const Route = createFileRoute("/come-funziona")({
   head: () => ({
@@ -45,6 +45,8 @@ export const Route = createFileRoute("/come-funziona")({
 });
 
 const giornoConsegna = GIORNI_CONSEGNA[0]!.label.toLowerCase();
+const scadenzaCap =
+  CONFIG_ORDINE.labelScadenza.charAt(0).toUpperCase() + CONFIG_ORDINE.labelScadenza.slice(1);
 
 const passi = [
   {
@@ -70,10 +72,10 @@ const passi = [
 ];
 
 const stagioni = [
-  { icon: Leaf, n: "Primavera", d: "Più verdure a foglia." },
-  { icon: Sun, n: "Estate", d: "Pomodori, zucchine e frutta da mangiare fresca." },
-  { icon: Carrot, n: "Autunno", d: "Ortaggi da radice e cavoli." },
-  { icon: Citrus, n: "Inverno", d: "Cavoli, radici e agrumi." },
+  { icon: Leaf, n: "Primavera", d: "Più verdure a foglia.", tint: "text-mkt-green", strip: "bg-mkt-green" },
+  { icon: Sun, n: "Estate", d: "Pomodori, zucchine e frutta da mangiare fresca.", tint: "text-mkt-sun-deep", strip: "bg-mkt-sun" },
+  { icon: Carrot, n: "Autunno", d: "Ortaggi da radice e cavoli.", tint: "text-mkt-wood", strip: "bg-mkt-wood" },
+  { icon: Citrus, n: "Inverno", d: "Cavoli, radici e agrumi.", tint: "text-mkt-green-deep", strip: "bg-mkt-green-deep" },
 ];
 
 const regole = [
@@ -219,21 +221,21 @@ function ComeFunziona() {
             </p>
           </div>
 
-          <div className="mt-10 overflow-hidden rounded-2xl border-2 border-mkt-wood/40 bg-mkt-wood/15 shadow-[var(--shadow-soft)]">
-            <div className="grid grid-cols-1 gap-px bg-mkt-wood/15 lg:grid-cols-4">
-              {stagioni.map((s) => (
-                <div key={s.n} className="flex items-start gap-4 bg-mkt-paper-light p-5 sm:p-6">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-mkt-green/12 text-mkt-green-deep">
-                    <s.icon className="size-5" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h3 className="text-lg text-mkt-ink">{s.n}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-mkt-ink/70">{s.d}</p>
-                  </div>
+          <ul className="mt-10 grid grid-cols-1 gap-4 rounded-2xl border-2 border-mkt-wood/40 bg-mkt-wood/15 p-4 shadow-[var(--shadow-soft)] sm:grid-cols-2 sm:p-5 lg:grid-cols-4">
+            {stagioni.map((s) => (
+              <li
+                key={s.n}
+                className="relative overflow-hidden rounded-[0.7rem] border-2 border-mkt-wood-deep/45 bg-mkt-paper-light p-5 pt-6 shadow-[var(--shadow-soft)]"
+              >
+                <span className={`absolute inset-x-0 top-0 h-1.5 ${s.strip}`} aria-hidden="true" />
+                <div className="flex items-center gap-2.5">
+                  <s.icon className={`size-6 shrink-0 ${s.tint}`} aria-hidden="true" />
+                  <h3 className="text-lg text-mkt-ink">{s.n}</h3>
                 </div>
-              ))}
-            </div>
-          </div>
+                <p className="mt-2 text-sm leading-relaxed text-mkt-ink/70">{s.d}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -244,10 +246,10 @@ function ComeFunziona() {
             Le nostre <span className="mkt-brush">regole</span>, in breve.
           </h2>
         </div>
-        <ul className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        <ul className="mt-10 grid gap-x-10 gap-y-7 rounded-2xl border-2 border-mkt-wood/40 bg-mkt-paper-light p-6 shadow-[var(--shadow-soft)] sm:grid-cols-2 sm:gap-y-8 sm:p-8">
           {regole.map((r) => (
             <li key={r.t} className="flex items-start gap-4">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-mkt-green/12 text-mkt-green-deep">
+              <span className="mkt-plate flex size-11 shrink-0 items-center justify-center text-mkt-green-deep">
                 <r.icon className="size-5" aria-hidden="true" />
               </span>
               <div>
@@ -299,6 +301,23 @@ function ComeFunziona() {
             <div className="mt-4">
               <CapChecker />
             </div>
+
+            <dl className="mt-5 divide-y divide-mkt-wood/20 rounded-2xl border-2 border-mkt-wood/40 bg-mkt-paper-light px-5 text-sm shadow-[var(--shadow-soft)]">
+              <div className="flex items-start justify-between gap-4 py-3.5">
+                <dt className="text-mkt-ink/60">Consegna</dt>
+                <dd className="text-right font-medium text-mkt-ink">
+                  {GIORNI_CONSEGNA[0]!.label} {FASCE_ORARIE[0]!.label}
+                </dd>
+              </div>
+              <div className="flex items-start justify-between gap-4 py-3.5">
+                <dt className="text-mkt-ink/60">Ordini entro</dt>
+                <dd className="text-right font-medium text-mkt-ink">{scadenzaCap}</dd>
+              </div>
+              <div className="flex items-start justify-between gap-4 py-3.5">
+                <dt className="text-mkt-ink/60">Zone servite</dt>
+                <dd className="text-right font-medium text-mkt-ink">{COMUNI_SERVITI.join(" e ")}</dd>
+              </div>
+            </dl>
           </aside>
         </div>
       </section>
