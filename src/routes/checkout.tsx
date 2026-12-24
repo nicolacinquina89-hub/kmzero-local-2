@@ -55,6 +55,12 @@ const DEFAULT_WEBHOOK_URL =
 const WEBHOOK_URL =
   (import.meta.env.VITE_ORDER_WEBHOOK_URL as string | undefined) || DEFAULT_WEBHOOK_URL;
 
+// Token condiviso inviato nel payload: lo script scarta le richieste che non lo
+// contengono. Non è sicurezza perfetta (è visibile nel bundle), ma blocca bot e
+// abusi casuali contro l'endpoint pubblico. Sovrascrivibile con VITE_ORDER_TOKEN.
+const ORDER_TOKEN =
+  (import.meta.env.VITE_ORDER_TOKEN as string | undefined) || "kmz_8sPq2Lf9Rv3Xy7Nm4Kd6Tb1Wz5Hc0Jg";
+
 async function inviaOrdine(payload: Record<string, unknown>): Promise<"ok" | "non-configurato" | "errore"> {
   if (!WEBHOOK_URL) return "non-configurato";
   try {
@@ -199,6 +205,7 @@ function Checkout() {
     // almeno un abbonamento (consegna ricorrente), non per gli ordini singoli.
     const haAbbonamento = detailed.some(({ item }) => item.frequenza !== "singolo");
     const payload = {
+      token: ORDER_TOKEN,
       inviatoIl: new Date().toISOString(),
       cliente: { nome: d.nome, cognome: d.cognome, email: d.email, telefono: d.telefono },
       consegna: {
