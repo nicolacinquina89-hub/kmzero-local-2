@@ -132,11 +132,15 @@ function Home() {
 
         <ol id="itinerario" className="mkt-itin mt-12 md:mt-16">
           {[
-            { icon: Sprout, t: "Raccolta", d: "Raccolta al punto giusto, poco prima della consegna." },
+            {
+              icon: Sprout,
+              t: "Raccolta",
+              d: "Solo quando il prodotto è veramente maturo viene raccolto, per arrivare sulle vostre tavole.",
+            },
             {
               icon: PackageCheck,
               t: "Preparazione",
-              d: "Preparata in giornata, in un solo passaggio.",
+              d: "Con un solo passaggio, avviene tutto in giornata.",
             },
             { icon: Truck, t: "Consegna", d: "Consegnata a casa tua in meno di un giorno." },
           ].map((s) => (
