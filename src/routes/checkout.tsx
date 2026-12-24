@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
+import { Checkbox } from "@/components/ui/checkbox";
 import { PageHeader } from "@/components/PageHeader";
 import { Logo } from "@/components/Logo";
 import { CassettaMiniatura } from "@/components/CassettaMiniatura";
@@ -116,6 +117,7 @@ function Checkout() {
   const [loading, setLoading] = useState(false);
   const [ordineFatto, setOrdineFatto] = useState(false);
   const [avvisatoZona, setAvvisatoZona] = useState(false);
+  const [privacyOk, setPrivacyOk] = useState(false);
   const [errori, setErrori] = useState<Partial<Record<keyof Dati, string>>>({});
   const [d, setD] = useState<Dati>({
     nome: "",
@@ -200,6 +202,10 @@ function Checkout() {
   const waLink = whatsappLink("Ciao! Ho una domanda sul mio ordine KM Zero.");
 
   const conferma = async () => {
+    if (!privacyOk) {
+      toast.error("Per procedere accetta l'informativa sulla privacy.");
+      return;
+    }
     setLoading(true);
     // Incrementa il contatore "famiglie servite" solo se l'ordine contiene
     // almeno un abbonamento (consegna ricorrente), non per gli ordini singoli.
@@ -504,11 +510,33 @@ function Checkout() {
                   ))}
                 </ul>
 
+                <div className="mt-8 flex items-start gap-3 rounded-2xl border border-border bg-secondary/40 p-4">
+                  <Checkbox
+                    id="privacy-consenso"
+                    checked={privacyOk}
+                    onCheckedChange={(v) => setPrivacyOk(v === true)}
+                    className="mt-0.5"
+                    aria-describedby="privacy-consenso-desc"
+                  />
+                  <Label htmlFor="privacy-consenso" id="privacy-consenso-desc" className="text-sm font-normal leading-relaxed">
+                    Ho letto l'
+                    <a
+                      href="/privacy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-mkt-green-deep underline underline-offset-2 hover:no-underline"
+                    >
+                      informativa sulla privacy
+                    </a>{" "}
+                    e acconsento al trattamento dei miei dati per la gestione e la consegna dell'ordine.
+                  </Label>
+                </div>
+
                 <Button
                   size="lg"
-                  className="mt-8 h-13 w-full rounded-full border-2 border-mkt-sun-deep !bg-mkt-sun text-base !text-mkt-ink shadow-[var(--shadow-card)] hover:!bg-[#ffc02f]"
+                  className="mt-4 h-13 w-full rounded-full border-2 border-mkt-sun-deep !bg-mkt-sun text-base !text-mkt-ink shadow-[var(--shadow-card)] hover:!bg-[#ffc02f]"
                   onClick={conferma}
-                  disabled={loading}
+                  disabled={loading || !privacyOk}
                 >
                   {loading && <Loader2 className="mr-2 size-4 animate-spin" aria-hidden="true" />}
                   Conferma ordine
@@ -516,7 +544,7 @@ function Checkout() {
                 <div className="mt-4 space-y-2 text-center text-xs text-muted-foreground">
                   <p className="flex items-center justify-center gap-2">
                     <Lock className="size-3.5 shrink-0 text-mkt-green" aria-hidden="true" />
-                    Nessun pagamento online: paghi in contanti alla consegna · i tuoi dati restano a KM Zero.
+                    Nessun pagamento online: paghi in contanti alla consegna · usiamo i tuoi dati solo per l'ordine.
                   </p>
                   {waLink && (
                     <p className="flex items-center justify-center gap-2">
