@@ -102,8 +102,7 @@ function Home() {
               direttamente a casa tua.
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-mkt-ink/80">
-              Frutta e verdura di stagione raccolte dai produttori qui intorno e consegnate a casa entro 24 ore. Per
-              chi vuole mangiare bene ogni settimana, senza doverci pensare.
+              Per chi vuole mangiare bene ogni settimana, senza doverci pensare.
             </p>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -127,19 +126,19 @@ function Home() {
             Dal campo a casa in <span className="mkt-brush">meno di 24 ore</span>.
           </h2>
           <p className="mt-4 text-lg text-mkt-ink/75">
-            Più corta è la strada, più la freschezza resta intatta.
+            Meno distanza, più freschezza.
           </p>
         </div>
 
         <ol id="itinerario" className="mkt-itin mt-12 md:mt-16">
           {[
-            { icon: Sprout, t: "Raccolta", d: "Colta sulla pianta nei giorni prima della consegna." },
+            { icon: Sprout, t: "Raccolta", d: "Raccolta al punto giusto, poco prima della consegna." },
             {
               icon: PackageCheck,
               t: "Preparazione",
-              d: "Smistata in giornata, in un solo passaggio. Niente celle frigorifere.",
+              d: "Preparata in giornata, in un solo passaggio.",
             },
-            { icon: Truck, t: "Consegna", d: "Dalla raccolta a casa tua entro 24 ore." },
+            { icon: Truck, t: "Consegna", d: "Consegnata a casa tua in meno di un giorno." },
           ].map((s) => (
             <li key={s.t} className="mkt-itin-stop">
               <span className="mkt-itin-disc" aria-hidden="true">
@@ -206,7 +205,7 @@ function Home() {
                     {extra > 0 ? ` e altri ${extra}` : ""}.
                   </p>
                   <p className="mt-3 border-t border-mkt-wood/30 pt-2.5 text-xs font-semibold text-mkt-green-deep">
-                    a consegna · risparmi il {scontoPct}% dalla seconda
+                    Dalla seconda consegna risparmi il {scontoPct}%
                   </p>
                 </div>
 
@@ -346,7 +345,7 @@ function Home() {
               <br />
               Direttamente dal produttore.
               <br />
-              Raccolta seguendo le stagioni.
+              Raccolto ovviamente di stagione.
             </p>
             <Link to="/cassette" className="mkt-btn mkt-btn-sun mt-7">
               Scegli la tua cassetta
